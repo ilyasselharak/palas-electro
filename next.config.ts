@@ -24,7 +24,11 @@ const nextConfig: NextConfig = {
     // Product images use a custom Cloudinary loader (see src/components/shared/store-image.tsx).
     formats: ["image/avif", "image/webp"],
     qualities: [75, 80],
-    remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com" }],
+    // Cloudinary (custom loader) and Palas's own Convex file storage (products cloned from Electro Darna).
+    remotePatterns: [
+      { protocol: "https", hostname: "res.cloudinary.com" },
+      { protocol: "https", hostname: "*.convex.cloud", pathname: "/api/storage/**" },
+    ],
   },
   experimental: {
     serverActions: { bodySizeLimit: "1mb" },

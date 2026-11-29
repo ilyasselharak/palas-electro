@@ -2,7 +2,7 @@
 
 import Image, { type ImageLoader, type ImageProps } from "next/image";
 import { ImageIcon } from "lucide-react";
-import { imageUrl } from "@/lib/images";
+import { imageUrl, isUrlKey } from "@/lib/images";
 import { cn } from "@/lib/utils";
 
 const loader: ImageLoader = ({ src, width, quality }) => imageUrl(src, width, quality ?? 80);
@@ -21,5 +21,7 @@ export function StoreImage({ imageKey, alt, className, ...props }: Props) {
       </div>
     );
   }
+  // Convex-storage URLs use Next's built-in optimizer (AVIF/WebP, resized); Cloudinary keys its own CDN.
+  if (isUrlKey(imageKey)) return <Image src={imageKey} alt={alt ?? ""} className={className} {...props} />;
   return <Image loader={loader} src={imageKey} alt={alt ?? ""} className={className} {...props} />;
 }

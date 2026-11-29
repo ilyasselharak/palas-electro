@@ -213,7 +213,7 @@ export const linkedIds = internalQuery({
 export const createClone = internalMutation({
   args: {
     remote: v.any(),
-    images: v.array(v.object({ key: v.string(), width: v.number(), height: v.number(), size: v.number(), mimeType: v.string() })),
+    images: v.array(v.object({ key: v.string(), width: v.optional(v.number()), height: v.optional(v.number()), size: v.optional(v.number()), mimeType: v.optional(v.string()) })),
     status: v.union(v.literal("DRAFT"), v.literal("ACTIVE")),
     userId: v.string(),
     userName: v.string(),
@@ -371,8 +371,71 @@ async function runSync(ctx: ActionCtx, user?: { id: string; name: string }): Pro
   return { checked: linked.length, updated, outOfStock: levels.filter((l) => l.stock === 0).length };
 }
 
-/** Scheduled from crons.ts. */
-export const syncStock = internalAction({ args: {}, handler: (ctx): Promise<SyncResult> => runSync(ctx) });
+/** Scheduled from crons.ts. Skipped quietly while the Electro Darna feed is not configured. */
+export const syncStock = internalAction({
+  args: {},
+  handler: async (ctx): Promise<SyncResult> => {
+    if (!process.env.ELECTRODARNA_API_URL || !process.env.ELECTRODARNA_API_KEY) return { checked: 0, updated: 0, outOfStock: 0 };
+    return runSync(ctx);
+  },
+});
+
+// ── Import from an exported catalogue (no feed key, no Cloudinary) ─────────
+//   node scripts/import-darna.mjs
+// Items are Electro Darna's `catalogShare:list` output (same shape as the feed). Photos are copied into
+// Palas's own Convex file storage, so the store does not depend on Electro Darna or Cloudinary for images.
+
+async function storeImage(ctx: ActionCtx, url: string) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const blob = await res.blob();
+  if (!blob.type.startsWith("image/")) throw new Error(`not an image (${blob.type})`);
+  if (blob.size > 15 * 1024 * 1024) throw new Error("image too large");
+  const storageId = await ctx.storage.store(blob);
+  const key = await ctx.storage.getUrl(storageId);
+  if (!key) throw new Error("no URL for stored image");
+  return { storageId, image: { key, size: blob.size, mimeType: blob.type } };
+}
+
+export const importItems = internalAction({
+  args: { items: v.array(v.any()), status: v.optional(v.union(v.literal("DRAFT"), v.literal("ACTIVE"))) },
+  handler: async (ctx, { items, status }): Promise<{ created: number; skipped: number; failed: string[]; images: number }> => {
+    const linked = new Set((await ctx.runQuery(internal.electrodarna.linkedIds, {})).map((l) => l.sourceId));
+    let created = 0;
+    let skipped = 0;
+    let imageCount = 0;
+    const failed: string[] = [];
+    for (const p of items as RemoteProduct[]) {
+      if (linked.has(p.id)) {
+        skipped++;
+        continue;
+      }
+      const stored: Awaited<ReturnType<typeof storeImage>>[] = [];
+      try {
+        for (const url of p.imageUrls.slice(0, MAX_IMAGES)) {
+          try {
+            stored.push(await storeImage(ctx, url));
+          } catch (err) {
+            console.warn("Electro Darna image copy failed", p.id, url, err);
+          }
+        }
+        const res = await ctx.runMutation(internal.electrodarna.createClone, { remote: p, images: stored.map((s) => s.image), status: status ?? "ACTIVE", userId: "import", userName: "Import Electro Darna" });
+        if (res.created) {
+          created++;
+          imageCount += stored.length;
+        } else {
+          skipped++;
+          await Promise.all(stored.map((s) => ctx.storage.delete(s.storageId)));
+        }
+      } catch (err) {
+        console.error("Electro Darna clone failed", p.id, err);
+        await Promise.all(stored.map((s) => ctx.storage.delete(s.storageId)));
+        failed.push(p.name);
+      }
+    }
+    return { created, skipped, failed, images: imageCount };
+  },
+});
 
 /** "Synchroniser le stock" button. */
 export const syncNow = action({
