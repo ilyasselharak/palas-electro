@@ -1,11 +1,11 @@
 import { v } from "convex/values";
 import type { Doc, Id } from "./_generated/dataModel";
-import { mutation, query, type MutationCtx } from "./_generated/server";
+import { internalMutation, mutation, query, type MutationCtx } from "./_generated/server";
 import { requireAdmin, requireStaff } from "./lib/auth";
 import { fail } from "./lib/errors";
 import { opt, refreshSearchText } from "./lib/products";
 import { cleanSeo, readSeoSettings, recordSlugRedirect, seoOut } from "./lib/seo";
-import { onlyEmpty, RESERVED_REDIRECT_PREFIXES, suggestForCategory, suggestForProduct, type SeoMetaValues } from "./lib/seoRules";
+import { DEFAULT_SEO, onlyEmpty, RESERVED_REDIRECT_PREFIXES, suggestForCategory, suggestForProduct, type SeoMetaValues } from "./lib/seoRules";
 import { readSettings } from "./lib/settings";
 import { seoMeta, seoSettingsFields } from "./schema";
 
@@ -135,6 +135,20 @@ export const entity = query({
       isPublic: p.status === "ACTIVE",
       updatedAt: p.updatedAt,
     };
+  },
+});
+
+/**
+ * Creates the SEO settings document from DEFAULT_SEO when none exists yet (a fresh deployment runs on
+ * code defaults), so bulk SEO edits have a document to patch and log. No-op otherwise.
+ *   npx convex run seo:initSettings
+ */
+export const initSettings = internalMutation({
+  args: {},
+  handler: async (ctx) => {
+    if (await ctx.db.query("seoSettings").first()) return { created: false };
+    await ctx.db.insert("seoSettings", { ...DEFAULT_SEO, updatedAt: Date.now() } as never);
+    return { created: true };
   },
 });
 

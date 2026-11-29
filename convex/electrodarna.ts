@@ -83,16 +83,18 @@ const NAME_RULES: [RegExp, string][] = [
   [/micro[- ]?ondes?/i, "micro-ondes"],
   [/cuisini[èe]re|plaque de cuisson|\bhotte\b/i, "cuisinieres"],
   [/\bfours?\b/i, "fours"],
-  [/t[ée]l[ée]vis|\bsmart tv\b|\btv\b|\bled\b.*pouces|pouces/i, "tv-image"],
+  [/t[ée]l[ée]vis|\bsmart tv\b|\btv\b|\bled\b.*pouces|pouces/i, "televiseurs"],
   [/climatiseur|climatisation|\bsplit\b/i, "climatisation"],
   [/chauffe[- ]?eau|chauffe[- ]bain/i, "chauffe-eau"],
   [/chauffage|radiateur|\bpo[êe]le\b|convecteur|mdfa|مدفأة/i, "chauffage"],
-  [/distributeur d.eau|fontaine [àa] eau/i, "petit-electromenager"],
+  [/distributeur d.eau|fontaine [àa] eau|blender|mixeur|robot|cafeti[èe]re|bouilloire|grille[- ]pain|friteuse|aspirateur|fer [àa] repasser|s[èe]che[- ]cheveux|ventilateur/i, "petit-electromenager"],
 ];
 
 const CATEGORY_ALIASES: Record<string, string> = {
-  televisions: "tv-image",
-  "four-cuisson": "cuisson",
+  televisions: "televiseurs",
+  "tv-image": "televiseurs",
+  "four-cuisson": "fours-et-cuisson",
+  cuisson: "fours-et-cuisson",
   congelateur: "congelateurs",
   "gros-electromenager": "gros-electromenager",
 };

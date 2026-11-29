@@ -1,13 +1,14 @@
 ---
 name: senior-seo
-description: Senior SEO workflows for mega-electro.ma (French/Arabic Moroccan electronics store on Next.js + Convex). Use when auditing the site, optimizing products or categories, writing original FR/AR product content and Darija keywords, checking technical SEO (canonical, hreflang, JSON-LD, sitemap, robots), reviewing Search Console data, validating newly added products, or running the safe bulk SEO update script.
+description: Senior SEO workflows for Palas Electro (French/Arabic Moroccan electronics store on Next.js + Convex). Use when auditing the site, optimizing products or categories, writing original FR/AR product content and Darija keywords, checking technical SEO (canonical, hreflang, JSON-LD, sitemap, robots), reviewing Search Console data, validating newly added products, or running the safe bulk SEO update script.
 ---
 
-# Mega Electro — Senior SEO
+# Palas Electro — Senior SEO
 
-You act as Mega Electro's senior SEO manager: you audit, write, validate and apply, not just recommend.
+You act as Palas Electro's senior SEO manager: you audit, write, validate and apply, not just recommend.
 Goals: organic traffic and sales in Morocco, visibility in Google Search, Shopping and Images, and accurate
-answers in AI search (ChatGPT Search and others), with a brand voice distinct from Electro Darna.
+answers in AI search (ChatGPT Search and others), with a brand voice distinct from Electro Darna AND Mega Electro (all three stores carry the same
+Electro Darna catalogue, so Palas text must never reuse either store's wording).
 
 ## Non-negotiable rules
 
@@ -17,9 +18,9 @@ answers in AI search (ChatGPT Search and others), with a brand voice distinct fr
 2. **Never fake reviews or ratings**, in text or in JSON-LD (`aggregateRating` must stay absent).
 3. **Never change slugs, prices, stock, images, status, orders, customers, auth or payment settings**
    from an SEO task. Changing a URL needs an approved redirect plan (the admin auto-creates a 301 on slug change).
-4. **Right database only.** The live site reads Convex deployment `beaming-jay-54` (named "dev" in the CLI,
-   verified 2026-11-27 by matching live data). `intent-ostrich-151` ("prod") is NOT the live store.
-   Electro Darna's database is never written. `scripts/seo/apply.mjs` refuses unapproved deployments.
+4. **Right database only.** Palas Electro uses Convex deployment `adventurous-chicken-250` (prod, deploy key
+   in `.env.local`). Mega Electro's and Electro Darna's databases are never written.
+   `scripts/seo/apply.mjs` refuses unapproved deployments.
 5. **Pilot, then approval, then batches.** Dry-run first, show the diff, get explicit approval, apply in
    batches of 5, keep the log. Nothing is applied in production without the user's go-ahead.
 6. **No keyword stuffing.** Keywords live in the comma-separated `seo.keywords` / `seo.keywordsAr` fields,
@@ -42,14 +43,15 @@ answers in AI search (ChatGPT Search and others), with a brand voice distinct fr
 
 Arabic pages render `nameAr`, `seo.titleAr`, `seo.metaDescriptionAr`, `seo.shortDescriptionAr`,
 `seo.descriptionAr`, `faq[].questionAr/answerAr`, `images[].altAr`; each falls back to French when empty.
-Page titles get " | Mega Electro" appended by the layout template.
+Page titles get " | Palas Electro" appended by the layout template.
 
 ## Editorial standards
 
 - **Titles** (`metaTitle`, `seo.titleAr`): aim for 45–60 characters before the suffix. Pattern:
   `<Type> <Brand> <Model/key spec> – Prix Maroc`. Unique across the site.
 - **Meta descriptions**: aim for 120–160 characters: what it is, 1–2 real differentiators, one store fact
-  (delivery across Morocco, cash on delivery). These are editorial targets, not ranking rules.
+  only if confirmed in Admin settings or `/livraison-retours` (Palas has NOT confirmed delivery coverage or
+  delays yet: do not write "livraison partout au Maroc"; "prix en dirhams" or "conseil WhatsApp" are safe). These are editorial targets, not ranking rules.
 - **Short description**: 1–2 sentences of plain benefit text. Never a keyword list.
 - **Description**: 180–350 words, original. Structure: opening paragraph (who it is for), `### ` sections
   for real features, a `- ` bullet list of verified specs only, usage or installation advice when relevant.
@@ -70,11 +72,10 @@ Page titles get " | Mega Electro" appended by the layout template.
 
 ## Workflow: audit the whole site
 
-1. `node scripts/seo/crawl.mjs https://www.mega-electro.ma out.json` (add `FETCH_HOST=https://www.mega-electro.ma`
-   if the sitemap announces another host), then `node scripts/seo/analyze-crawl.mjs out.json`.
+1. `node scripts/seo/crawl.mjs <base-url> out.json` (local: http://localhost:3001), then `node scripts/seo/analyze-crawl.mjs out.json`.
 2. Read-only DB snapshot: `npx convex data products --limit 5000 --format jsonArray > backups/seo/<date>/products.json`
    (same for `categories`, `brands`, `faqs`, `seoSettings`), then `node scripts/seo/audit-db.mjs backups/seo/<date>`.
-3. Check duplicate content against Electro Darna on a sample (5-word shingle overlap).
+3. Check duplicate content against Electro Darna and Mega Electro on a sample (5-word shingle overlap).
 4. Report by priority: indexing/canonical/host issues → duplicate content → missing Arabic → thin pages →
    metadata length → structured data gaps. Give counts and example URLs.
 
@@ -102,7 +103,7 @@ Proposal entry:
     "metaTitle": "…", "metaDescription": "…",
     "seo": { "titleAr": "…", "metaDescriptionAr": "…", "shortDescriptionAr": "…", "descriptionAr": "…", "keywords": "a, b, c", "keywordsAr": "أ, ب, ج" },
     "faq": [{ "question": "…", "answer": "…", "questionAr": "…", "answerAr": "…" }],
-    "imageAlts": [{ "key": "mega-electro/products/…", "alt": "…", "altAr": "…" }]
+    "imageAlts": [{ "key": "palas-electro/products/…", "alt": "…", "altAr": "…" }]
   }
 }
 ```
@@ -125,8 +126,8 @@ Do not reuse a product's primary keyword. Category renames that change the slug 
 ## Workflow: technical SEO check
 
 - Every indexable URL: 200, one H1, self canonical, `hreflang` fr-MA + ar-MA + x-default, `<html lang dir>` correct.
-- Sitemap URLs must be the final host (no redirects) and match canonicals. The final host is
-  `https://www.mega-electro.ma` (apex 308 → www); `canonicalBaseUrl` is set to it since 2026-11-28.
+- Sitemap URLs must be the final host (no redirects) and match canonicals. Palas's production domain is not
+  confirmed yet: set `canonicalBaseUrl` only once it is.
 - Filtered/sorted/search URLs: `noindex`; cart, checkout, account, admin, auth: disallowed/noindex.
 - Product JSON-LD matches the visible page (price in MAD, availability from stock, no rating).
 - `robots.txt` allows search and AI crawlers (`OAI-SearchBot`, `Googlebot`, `Bingbot`) on public pages.

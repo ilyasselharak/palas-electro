@@ -1,0 +1,40 @@
+[
+  {
+    "kind": "settings",
+    "slug": "site-settings",
+    "source": "launch-site-settings",
+    "verify": [
+      "Store facts deliberately left out (delivery coverage, delays, payment methods) until Palas confirms them on /livraison-retours.",
+      "canonicalBaseUrl stays empty until the production domain is confirmed."
+    ],
+    "changes": {
+      "defaultTitle": "Palas Electro — Électroménager & high-tech au Maroc",
+      "defaultDescription": "Palas Electro, boutique marocaine d'électroménager et de high-tech : froid, lavage, TV, climatisation, chauffage et cuisson. Prix en dirhams, conseil WhatsApp.",
+      "defaultKeywords": "électroménager Maroc, magasin électroménager en ligne, high-tech Maroc, réfrigérateur Maroc, machine à laver Maroc, téléviseur Maroc, climatiseur Maroc, chauffe-eau Maroc",
+      "defaultTitleAr": "بالاس إلكترو — الأجهزة المنزلية والإلكترونيات في المغرب",
+      "defaultDescriptionAr": "بالاس إلكترو، متجر مغربي للأجهزة المنزلية والإلكترونيات: ثلاجات، آلات غسيل، تلفزيونات، مكيفات، تدفئة وأجهزة الطبخ. أسعار بالدرهم ونصائح عبر واتساب.",
+      "defaultKeywordsAr": "أجهزة منزلية المغرب, متجر أجهزة منزلية, إلكترونيات المغرب, ثلاجة, فريكو, غسالة, ماكينة التصبين, تلفاز, مكيف, سخان الماء",
+      "ogTitle": "Palas Electro — Équipez votre maison au meilleur prix",
+      "ogDescription": "Réfrigérateurs, machines à laver, téléviseurs, climatiseurs et chauffe-eau des grandes marques, avec des prix clairs en dirhams.",
+      "ogTitleAr": "بالاس إلكترو — جهز دارك بأفضل الأثمنة",
+      "ogDescriptionAr": "ثلاجات، آلات غسيل، تلفزيونات، مكيفات وسخانات الماء من الماركات الكبرى، بأسعار واضحة بالدرهم.",
+      "orgDescription": "Palas Electro est une boutique marocaine d'électroménager et de high-tech : réfrigérateurs, congélateurs, machines à laver, téléviseurs, chauffe-eau, chauffage, climatisation, cuisson et petit électroménager.",
+      "homeTitle": "Palas Electro : électroménager et high-tech au Maroc",
+      "homeDescription": "Réfrigérateurs, machines à laver, téléviseurs, climatiseurs et chauffe-eau des grandes marques. Prix clairs en dirhams et conseil par WhatsApp.",
+      "homeKeywords": "électroménager Maroc, magasin électroménager Maroc, prix électroménager Maroc, réfrigérateur prix Maroc, machine à laver prix Maroc, smart TV Maroc, climatiseur inverter Maroc, chauffe-eau prix Maroc",
+      "homeH1": "Équipez votre maison au meilleur prix",
+      "homeSeoHeading": "Palas Electro, l'électroménager et le high-tech pour la maison",
+      "homeSeoText": "Palas Electro réunit en un seul endroit les appareils dont une maison marocaine a besoin au quotidien : réfrigérateurs et congélateurs pour la conservation, machines à laver et lave-vaisselle, cuisinières, fours et micro-ondes, téléviseurs, climatiseurs, chauffe-eau, chauffages d'appoint et petit électroménager.\n\nChaque fiche produit affiche le prix en dirhams, la disponibilité et les caractéristiques techniques connues, pour comparer sereinement avant d'acheter. Une question sur les dimensions, la consommation ou l'installation ? Notre équipe vous répond par téléphone et sur WhatsApp, avant et après votre commande.",
+      "homeOgTitle": "Palas Electro — Équipez votre maison au meilleur prix",
+      "homeOgDescription": "L'électroménager et le high-tech des grandes marques au Maroc, avec des prix clairs en dirhams.",
+      "homeTitleAr": "بالاس إلكترو: الأجهزة المنزلية والإلكترونيات في المغرب",
+      "homeDescriptionAr": "ثلاجات، آلات غسيل، تلفزيونات، مكيفات وسخانات الماء من الماركات الكبرى. أسعار واضحة بالدرهم ونصائح عبر واتساب قبل الشراء وبعده.",
+      "homeKeywordsAr": "أجهزة منزلية المغرب, ثمن الثلاجة في المغرب, فريكو, ماكينة التصبين, غسالة, تلفاز سمارت, مكيف, كليماتيزور, سخان الماء, شوفو, شوفاج",
+      "homeH1Ar": "جهز دارك بأفضل الأثمنة",
+      "homeSeoHeadingAr": "بالاس إلكترو، الأجهزة المنزلية والإلكترونيات لبيتك",
+      "homeSeoTextAr": "تجمع بالاس إلكترو في مكان واحد الأجهزة التي يحتاجها البيت المغربي كل يوم: ثلاجات ومجمدات لحفظ الأطعمة، آلات غسيل الملابس والأواني، طباخات وأفران وميكروويف، تلفزيونات، مكيفات، سخانات الماء، أجهزة التدفئة والأجهزة المنزلية الصغيرة.\n\nتعرض كل صفحة منتج الثمن بالدرهم، ومدى التوفر، والخصائص التقنية المعروفة، لتقارنوا بهدوء قبل الشراء. عندكم سؤال على المقاسات أو الاستهلاك أو التركيب؟ فريقنا يجيبكم عبر الهاتف وواتساب، قبل الطلب وبعده.",
+      "homeOgTitleAr": "بالاس إلكترو — جهز دارك بأفضل الأثمنة",
+      "homeOgDescriptionAr": "الأجهزة المنزلية والإلكترونيات من الماركات الكبرى في المغرب، بأسعار واضحة بالدرهم."
+    }
+  }
+]
