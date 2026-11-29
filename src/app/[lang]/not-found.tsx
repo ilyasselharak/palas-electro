@@ -7,9 +7,9 @@ import { getDictionary } from "@/i18n/server";
 export default async function NotFound() {
   const t = await getDictionary();
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center gap-6 p-6 text-center">
+    <div className="theme-2030 showroom-grid flex min-h-dvh flex-col items-center justify-center gap-6 p-6 text-center">
       <Logo />
-      <p className="font-heading text-7xl font-extrabold text-brand-strong">404</p>
+      <p className="font-display text-metal text-7xl font-bold">404</p>
       <div className="space-y-2">
         <h1 className="text-2xl font-bold">{t.notFound.title}</h1>
         <p className="text-muted-foreground">{t.notFound.text}</p>

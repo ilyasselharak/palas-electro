@@ -23,7 +23,7 @@ export function OrderSummary({ quote, loading }: { quote?: CartQuote; loading?: 
       <ul className="divide-y">
         {quote.lines.map((l) => (
           <li key={l.productId} className="flex items-center gap-3 py-3">
-            <span className="relative size-16 shrink-0 overflow-hidden rounded-xl border bg-white">
+            <span className="relative size-16 shrink-0 overflow-hidden rounded-xl border stage">
               <StoreImage imageKey={l.imageKey} alt={l.name} fill sizes="64px" className="object-contain p-1" />
               <span className="absolute end-0 top-0 flex size-5 items-center justify-center rounded-es-lg bg-primary text-[11px] font-bold text-primary-foreground tabular-nums">{l.quantity}</span>
             </span>

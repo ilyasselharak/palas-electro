@@ -45,7 +45,7 @@ export function ProductBuyBox({ product, whatsapp, url }: Props) {
               <AddToCartButton product={product} quantity={qty} className="flex-1" />
               <WishlistButton productId={product.productId} name={product.name} size="lg" />
             </div>
-            <Button type="button" onClick={buyNow} variant="outline" className="h-12 w-full rounded-xl border-foreground/20 text-base font-semibold hover:bg-muted">
+            <Button type="button" onClick={buyNow} variant="outline" className="h-12 w-full rounded-lg border-brand-strong/40 bg-transparent text-base font-semibold text-foreground hover:bg-accent">
               {t.product.buyNow}
             </Button>
           </>
@@ -55,14 +55,14 @@ export function ProductBuyBox({ product, whatsapp, url }: Props) {
             <WishlistButton productId={product.productId} name={product.name} size="lg" />
           </div>
         )}
-        <a href={waHref(qty)} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center justify-center gap-2 rounded-xl bg-success-strong text-base font-semibold text-white transition-colors hover:bg-success-strong/90">
+        <a href={waHref(qty)} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center justify-center gap-2 rounded-lg bg-success-strong text-base font-semibold text-white transition-colors hover:bg-success-strong/90">
           <WhatsAppIcon className="size-5" /> {outOfStock ? t.product.askWhatsapp : t.product.orderWhatsapp}
         </a>
       </div>
 
       {/* Sticky purchase bar on mobile (the floating WhatsApp bubble hides while it is present). */}
       {!outOfStock ? (
-        <div className="has-sticky-cta fixed inset-x-0 bottom-0 z-40 border-t bg-card/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_-16px_rgb(15_23_42/0.3)] backdrop-blur lg:hidden">
+        <div className="has-sticky-cta fixed inset-x-0 bottom-0 z-40 !m-0 border-t bg-popover/90 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-16px_40px_-16px_rgb(0_0_0/0.8)] backdrop-blur lg:hidden">
           <div className="flex items-center gap-2">
             <div className="min-w-0 flex-1">
               <p className="truncate text-xs text-muted-foreground">{product.name}</p>

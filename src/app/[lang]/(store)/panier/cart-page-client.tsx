@@ -35,7 +35,7 @@ export function CartPageClient({ whatsapp, freeShippingThreshold }: { whatsapp: 
       <ul className="divide-y rounded-3xl border bg-card px-4 sm:px-6">
         {lines.map((l) => (
           <li key={l.productId} className="flex gap-4 py-5">
-            <Link href={`/produit/${l.slug}`} className="relative size-24 shrink-0 overflow-hidden rounded-2xl border bg-white">
+            <Link href={`/produit/${l.slug}`} className="relative size-24 shrink-0 overflow-hidden rounded-2xl border stage">
               <StoreImage imageKey={l.imageKey} alt={l.name} fill sizes="96px" className="object-contain p-2" />
             </Link>
             <div className="flex min-w-0 flex-1 flex-col gap-2">
@@ -61,7 +61,7 @@ export function CartPageClient({ whatsapp, freeShippingThreshold }: { whatsapp: 
           <div className="flex justify-between gap-4"><dt className="text-muted-foreground">{t.cart.shipping}</dt><dd className="text-end">{t.cart.shippingAtCheckout}</dd></div>
         </dl>
         <Button asChild className="h-12 w-full rounded-xl text-base"><Link href="/commande">{t.cart.checkout}</Link></Button>
-        <Button asChild variant="outline" className="h-11 w-full rounded-xl border-[#25D366]/50 text-[#0f7a5a] hover:bg-[#25D366]/10 hover:text-[#0f7a5a]">
+        <Button asChild variant="outline" className="h-11 w-full rounded-xl border-[#25D366]/50 text-success hover:bg-[#25D366]/10 hover:text-success">
           <a href={waLink(lines)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon className="size-4" /> {t.cart.orderWhatsapp}</a>
         </Button>
         <p className="text-center text-xs text-muted-foreground">{t.trust.codText}</p>

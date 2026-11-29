@@ -33,7 +33,7 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
 
   if (!images.length) {
     return (
-      <div className="relative flex aspect-square flex-col items-center justify-center gap-2 overflow-hidden rounded-2xl bg-white ring-1 ring-border/70 text-sm text-muted-foreground">
+      <div className="relative flex aspect-square flex-col items-center justify-center gap-2 overflow-hidden rounded-xl stage ring-1 ring-border text-sm text-muted-foreground">
         <StoreImage imageKey={null} alt={name} />
         <span className="absolute bottom-6">{t.product.noImage}</span>
       </div>
@@ -52,7 +52,7 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
               onClick={() => goTo(i)}
               aria-label={fmt(t.product.imageN, { n: i + 1 })}
               aria-current={i === index}
-              className={cn("relative size-16 shrink-0 overflow-hidden rounded-xl border-2 bg-white transition-opacity sm:size-20", i === index ? "border-foreground" : "border-transparent opacity-70 hover:opacity-100")}
+              className={cn("relative size-16 shrink-0 overflow-hidden rounded-xl border-2 stage transition-opacity sm:size-20", i === index ? "border-foreground" : "border-transparent opacity-70 hover:opacity-100")}
             >
               <StoreImage imageKey={img.key} alt="" fill sizes="80px" className="object-contain p-1" />
             </button>
@@ -67,7 +67,7 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
             const i = Math.round(Math.abs(el.scrollLeft) / el.clientWidth);
             if (i !== index) setIndex(i);
           }}
-          className="flex aspect-square snap-x snap-mandatory overflow-x-auto overflow-y-hidden rounded-2xl bg-white ring-1 ring-border/70 scrollbar-none"
+          className="flex aspect-square snap-x snap-mandatory overflow-x-auto overflow-y-hidden rounded-xl stage ring-1 ring-border scrollbar-none"
         >
           {images.map((img, i) => (
             <button key={img.key} type="button" onClick={() => { setIndex(i); setZoom(true); }} className="relative size-full shrink-0 cursor-zoom-in snap-center" aria-label={t.product.zoom}>
@@ -94,7 +94,7 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
       </div>
 
       <Dialog open={zoom} onOpenChange={(o) => { setZoom(o); setMagnified(false); }}>
-        <DialogContent className="max-w-[min(96vw,1100px)] border-0 bg-white p-2 sm:p-4">
+        <DialogContent className="max-w-[min(96vw,1100px)] border-0 stage p-2 sm:p-4">
           <DialogTitle className="sr-only">{name}</DialogTitle>
           <DialogDescription className="sr-only">{fmt(t.product.imageN, { n: index + 1 })}</DialogDescription>
           <button

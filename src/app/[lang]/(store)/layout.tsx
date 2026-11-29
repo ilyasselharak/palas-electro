@@ -12,7 +12,7 @@ export default async function StoreLayout({ children }: LayoutProps<"/[lang]">) 
   const [settings, seo, t] = await Promise.all([getSettings(), getSeoSettings(), getDictionary()]);
   const graph = [...(seo.sdOrganization ? [organizationJsonLd(settings, seo)] : []), ...(seo.sdWebsite ? [websiteJsonLd(seo)] : [])];
   return (
-    <>
+    <div className="theme-2030 flex min-h-full flex-1 flex-col">
       {graph.length ? <JsonLd data={graph} /> : null}
       <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-background focus:px-4 focus:py-2">
         {t.common.skipToContent}
@@ -24,6 +24,6 @@ export default async function StoreLayout({ children }: LayoutProps<"/[lang]">) 
       <div className="pb-bottom-nav lg:hidden [body:has(.has-sticky-cta)_&]:hidden" aria-hidden />
       <BottomNav />
       <WhatsAppButton number={settings.whatsapp} message={t.home.whatsappGreeting} label={t.footer.whatsapp} />
-    </>
+    </div>
   );
 }

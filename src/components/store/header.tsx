@@ -36,7 +36,7 @@ export async function Header() {
 
   return (
     <>
-      <div className="bg-ink text-ink-foreground">
+      <div className="border-b bg-ink text-ink-foreground">
         <div className="container-page flex h-9 items-center justify-between gap-4 text-xs">
           <p className="truncate font-medium">{announcement}</p>
           <div className="flex shrink-0 items-center gap-5">
@@ -50,7 +50,7 @@ export async function Header() {
           </div>
         </div>
       </div>
-      <header className="sticky top-0 z-40 bg-card shadow-[0_1px_0_var(--border)]">
+      <header className="glass sticky top-0 z-40 border-x-0 border-t-0">
         <div className="container-page flex h-16 items-center gap-2 lg:h-20 lg:gap-8">
           <MobileMenu categories={nav} phone={settings.phone} />
           <Logo className="shrink-0" />

@@ -52,7 +52,7 @@ export default async function ConfirmationPage({ params }: PageProps<"/[lang]/co
             <ul className="divide-y">
               {order.items.map((it) => (
                 <li key={it.id} className="flex items-center gap-3 py-2.5">
-                  <span className="relative size-12 shrink-0 overflow-hidden rounded-lg border bg-white">
+                  <span className="relative size-12 shrink-0 overflow-hidden rounded-lg border stage">
                     <StoreImage imageKey={it.imageKey} alt={it.name} fill sizes="48px" className="object-contain p-0.5" />
                   </span>
                   <span className="flex-1 text-sm">{it.name} <span className="text-muted-foreground">× {it.quantity}</span></span>

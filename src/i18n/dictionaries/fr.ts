@@ -188,6 +188,11 @@ export const fr = {
     browseAll: "Voir tous les produits",
   },
   home: {
+    statProducts: "produits",
+    statBrands: "marques",
+    statCategories: "univers",
+    exploreCta: "Explorer",
+    heroEyebrow: "The future of home technology",
     metaDescription: "Palas Electro : électroménager et high-tech au Maroc. Réfrigérateurs, machines à laver, téléviseurs, climatiseurs et petit électroménager des grandes marques, prix en dirhams.",
     heroTitle: "Équipez votre maison au meilleur prix",
     heroLead: "Réfrigérateurs, machines à laver, téléviseurs, climatisation et cuisson : les grandes marques de l'électroménager et du high-tech, à prix clairs en dirhams.",

@@ -1,5 +1,6 @@
 "use client";
 
+import * as m from "motion/react-m";
 import { Minus, Plus, ShoppingBag, Trash2, Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -22,7 +23,15 @@ export function CartButton() {
     <button type="button" onClick={open} className="relative inline-flex size-11 items-center justify-center rounded-full hover:bg-muted" aria-label={plural(locale, count, t.header.cartCount)}>
       <ShoppingBag className="size-5.5" />
       {count > 0 ? (
-        <span className="absolute end-0.5 top-0.5 flex min-w-5 items-center justify-center rounded-full bg-brass px-1 text-[11px] font-bold leading-5 text-brass-foreground">{count}</span>
+        <m.span
+          key={count}
+          initial={{ scale: 0.5, opacity: 0.4 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ type: "spring", stiffness: 520, damping: 22 }}
+          className="absolute end-0.5 top-0.5 flex min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[11px] font-bold leading-5 text-primary-foreground"
+        >
+          {count}
+        </m.span>
       ) : null}
     </button>
   );
@@ -108,7 +117,7 @@ export function CartSheet({ freeShippingThreshold, whatsapp }: { freeShippingThr
             <ul className="flex-1 divide-y overflow-y-auto px-5">
               {lines.map((l) => (
                 <li key={l.productId} className="flex gap-3 py-4">
-                  <Link href={`/produit/${l.slug}`} onClick={close} className="relative size-20 shrink-0 overflow-hidden rounded-xl border bg-white">
+                  <Link href={`/produit/${l.slug}`} onClick={close} className="relative size-20 shrink-0 overflow-hidden rounded-xl border stage">
                     <StoreImage imageKey={l.imageKey} alt={l.name} fill sizes="80px" className="object-contain p-1.5" />
                   </Link>
                   <div className="flex min-w-0 flex-1 flex-col gap-2">
@@ -144,7 +153,7 @@ export function CartSheet({ freeShippingThreshold, whatsapp }: { freeShippingThr
                 <Button asChild variant="outline" className="h-11 rounded-xl" onClick={close}>
                   <Link href="/panier">{t.cart.viewCart}</Link>
                 </Button>
-                <Button asChild variant="outline" className="h-11 rounded-xl border-[#25D366]/50 text-[#0f7a5a] hover:bg-[#25D366]/10 hover:text-[#0f7a5a]">
+                <Button asChild variant="outline" className="h-11 rounded-xl border-[#25D366]/50 text-success hover:bg-[#25D366]/10 hover:text-success">
                   <a href={waLink(lines)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon className="size-4" /> WhatsApp</a>
                 </Button>
               </div>

@@ -132,7 +132,7 @@ export function SearchBox({ className, autoFocus, onNavigate, id }: { className?
               setActive((a) => Math.max(-1, a - 1));
             } else if (e.key === "Escape") setOpen(false);
           }}
-          className="h-12 w-full rounded-xl border border-input bg-muted/60 ps-11 pe-24 text-[15px] outline-none transition placeholder:text-muted-foreground focus:border-foreground/40 focus:bg-card focus:ring-3 focus:ring-foreground/10 focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
+          className="h-12 w-full rounded-xl border border-input bg-muted/60 ps-11 pe-24 text-[15px] outline-none transition placeholder:text-muted-foreground focus:border-brand-strong/60 focus:bg-card focus:ring-3 focus:ring-[rgb(34_211_238/0.18)] focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
         />
         {isFetching ? (
           <Loader2 className="absolute end-16 top-1/2 size-4 -translate-y-1/2 animate-spin text-muted-foreground" />
@@ -158,7 +158,7 @@ export function SearchBox({ className, autoFocus, onNavigate, id }: { className?
                 }}
                 className={cn("flex items-center gap-3 rounded-xl p-2 hover:bg-muted", i === active && "bg-muted")}
               >
-                <span className="size-11 shrink-0 overflow-hidden rounded-lg border bg-white">
+                <span className="size-11 shrink-0 overflow-hidden rounded-lg border stage">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   {it.image ? <img src={it.image} alt="" className="size-full object-contain p-0.5" loading="lazy" /> : null}
                 </span>

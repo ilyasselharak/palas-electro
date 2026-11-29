@@ -9,8 +9,8 @@ import { getSettings } from "@/server/queries/settings";
 export default async function CheckoutLayout({ children }: LayoutProps<"/[lang]">) {
   const [settings, t] = await Promise.all([getSettings(), getDictionary()]);
   return (
-    <>
-      <header className="border-b bg-card">
+    <div className="theme-2030 flex min-h-full flex-1 flex-col">
+      <header className="glass sticky top-0 z-40 border-x-0 border-t-0">
         <div className="container-page flex h-16 items-center justify-between gap-4">
           <Logo />
           <div className="flex items-center gap-4 text-sm text-muted-foreground">
@@ -26,6 +26,6 @@ export default async function CheckoutLayout({ children }: LayoutProps<"/[lang]"
         <span aria-hidden> — </span>
         <Link href="/confidentialite" className="hover:underline">{t.footer.privacy}</Link>
       </footer>
-    </>
+    </div>
   );
 }

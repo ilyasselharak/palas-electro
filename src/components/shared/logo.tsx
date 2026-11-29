@@ -3,14 +3,14 @@
 import { Link, useI18n } from "@/i18n/client";
 import { cn } from "@/lib/utils";
 
-/** The mark: a "P" drawn as one wire on a navy tile, with an amber power-LED dot. */
+/** The mark: a "P" drawn as one wire on a tile with a power-LED dot; colours follow the theme (--logo-*). */
 export function LogoMark({ className, tone = "default" }: { className?: string; tone?: "default" | "inverse" }) {
   const inverse = tone === "inverse";
   return (
     <svg viewBox="0 0 64 64" aria-hidden className={cn("size-9", className)}>
-      <rect width="64" height="64" rx="14" fill={inverse ? "#ffffff" : "var(--navy)"} />
-      <path d="M22 47V17h11.5a10 10 0 0 1 0 20H22" fill="none" stroke={inverse ? "var(--navy)" : "#ffffff"} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="44.5" cy="46.5" r="4.5" fill="var(--promo)" />
+      <rect width="64" height="64" rx="14" fill={inverse ? "#ffffff" : "var(--logo-tile)"} />
+      <path d="M22 47V17h11.5a10 10 0 0 1 0 20H22" fill="none" stroke={inverse ? "#050b18" : "var(--logo-mark)"} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="44.5" cy="46.5" r="4.5" fill="var(--logo-dot)" />
     </svg>
   );
 }

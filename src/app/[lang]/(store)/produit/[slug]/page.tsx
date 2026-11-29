@@ -126,21 +126,21 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/produit
             <ProductGallery images={product.images.map((i) => ({ key: i.key, alt: (ar && i.altAr) || i.alt }))} name={name} />
           </div>
 
-          <div className="space-y-6">
+          <div className="metal-edge h-fit space-y-6 rounded-xl border bg-card/80 p-5 sm:p-7">
             <div className="space-y-2">
               {product.brand ? (
                 <Link href={`/marque/${product.brand.slug}`} className="text-sm font-semibold text-brand-strong hover:underline" title={fmt(t.product.viewBrand, { brand: product.brand.name })}>
                   {product.brand.name}
                 </Link>
               ) : null}
-              <h1 className="text-[1.625rem] font-extrabold leading-tight tracking-[-0.03em] sm:text-[2rem]">{ar ? name : meta.h1 || name}</h1>
+              <h1 className="text-[1.375rem] font-semibold leading-snug sm:text-[1.75rem]">{ar ? name : meta.h1 || name}</h1>
               <p className="text-xs text-muted-foreground">{t.product.ref} <span dir="ltr">{product.sku}</span></p>
             </div>
 
             <div className="space-y-1.5 border-y py-5">
               <div className="flex flex-wrap items-center gap-3">
                 <Price price={product.price} compareAtPrice={product.compareAtPrice} size="lg" />
-                {off ? <span dir="ltr" className="price rounded-md bg-primary px-2 py-1 text-sm font-bold text-primary-foreground">-{off}%</span> : null}
+                {off ? <span dir="ltr" className="price rounded-md bg-promo px-2 py-1 text-sm font-extrabold text-brass-foreground">-{off}%</span> : null}
               </div>
               {off && product.compareAtPrice ? <p className="text-sm font-semibold text-success-strong">{fmt(t.product.youSave, { amount: price(product.compareAtPrice - product.price) })}</p> : null}
               <p className="text-xs text-muted-foreground">{t.product.priceTtc}</p>
@@ -150,7 +150,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/produit
               {product.stock <= 0 ? (
                 <><CircleAlert className="size-4 text-destructive" aria-hidden /> <span className="text-destructive">{t.product.outOfStockLong}</span></>
               ) : lowStock ? (
-                <><CircleAlert className="size-4 text-amber-600" aria-hidden /> <span className="text-amber-800 dark:text-amber-400">{fmt(t.product.lowStock, { count: product.stock })}</span></>
+                <><CircleAlert className="size-4 text-promo" aria-hidden /> <span className="text-promo">{fmt(t.product.lowStock, { count: product.stock })}</span></>
               ) : (
                 <><CheckCircle2 className="size-4 text-success" aria-hidden /> <span className="text-success-strong">{t.product.inStockReady}</span></>
               )}
@@ -164,7 +164,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/produit
               product={{ productId: product.id, slug: product.slug, name, price: product.price, imageKey: product.images[0]?.key ?? null, maxQuantity: product.stock }}
             />
 
-            <ul className="divide-y overflow-hidden rounded-xl bg-card shadow-card ring-1 ring-border/70" aria-label={t.product.keyFacts}>
+            <ul className="divide-y overflow-hidden rounded-xl bg-card shadow-card ring-1 ring-border" aria-label={t.product.keyFacts}>
               {facts.map(({ icon: Icon, label, hint }) => (
                 <li key={label} className="flex items-center gap-3 px-4 py-3">
                   <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent text-brand-strong"><Icon className="size-4.5" strokeWidth={1.9} aria-hidden /></span>
@@ -181,7 +181,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/produit
         <div className={cn("grid grid-cols-[minmax(0,1fr)] gap-6 pt-10 lg:gap-10", specs.length && "lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]")}>
           <div className="space-y-6">
             {description ? (
-              <section aria-labelledby="desc-title" className="rounded-2xl bg-card shadow-card ring-1 ring-border/70 p-6 sm:p-8">
+              <section aria-labelledby="desc-title" className="rounded-xl bg-card shadow-card ring-1 ring-border p-6 sm:p-8">
                 <h2 id="desc-title" className="mb-5 text-xl font-bold tracking-[-0.01em]">{t.product.description}</h2>
                 {description.lang ? <p className="mb-3 text-xs text-muted-foreground">{t.product.frenchOnly}</p> : null}
                 <div lang={description.lang} dir={description.lang ? "ltr" : undefined} className={cn(description.lang && "text-start")}>
@@ -189,7 +189,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/produit
                 </div>
               </section>
             ) : null}
-            <Accordion type="multiple" defaultValue={faq.length ? ["faq"] : []} className="rounded-2xl bg-card shadow-card ring-1 ring-border/70 px-6 sm:px-8">
+            <Accordion type="multiple" defaultValue={faq.length ? ["faq"] : []} className="rounded-xl bg-card shadow-card ring-1 ring-border px-6 sm:px-8">
               {faq.length ? (
                 <AccordionItem value="faq">
                   <AccordionTrigger className="text-base font-semibold">{t.product.faq}</AccordionTrigger>
@@ -217,7 +217,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/produit
             </Accordion>
           </div>
           {specs.length ? (
-            <section aria-labelledby="specs-title" className="h-fit rounded-2xl bg-card shadow-card ring-1 ring-border/70 p-6 sm:p-8 lg:sticky lg:top-40">
+            <section aria-labelledby="specs-title" className="h-fit rounded-xl bg-card shadow-card ring-1 ring-border p-6 sm:p-8 lg:sticky lg:top-40">
               <h2 id="specs-title" className="mb-5 text-xl font-bold tracking-[-0.01em]">{t.product.specs}</h2>
               <dl className="divide-y text-sm" lang={ar ? "fr" : undefined} dir={ar ? "ltr" : undefined}>
                 {specs.map((s, i) => (

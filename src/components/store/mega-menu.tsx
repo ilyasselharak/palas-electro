@@ -18,7 +18,7 @@ export type MegaCategory = {
 };
 
 const panel =
-  "invisible absolute inset-x-0 top-full z-50 border-t bg-popover opacity-0 shadow-[0_24px_48px_-24px_rgb(15_23_42/0.35)] transition-[opacity,visibility] duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100";
+  "invisible absolute inset-x-0 top-full z-50 border-y bg-popover/95 opacity-0 shadow-[0_32px_64px_-24px_rgb(0_0_0/0.8)] backdrop-blur-xl transition-[opacity,visibility] duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100";
 
 /**
  * Desktop mega menu, CSS only (hover and keyboard focus-within): no JavaScript shipped.
@@ -26,18 +26,18 @@ const panel =
  */
 export function MegaMenu({ categories, t, locale }: { categories: MegaCategory[]; t: Dictionary; locale: Locale }) {
   return (
-    <nav aria-label={t.header.categories} className="relative hidden border-t bg-card lg:block">
+    <nav aria-label={t.header.categories} className="relative hidden border-t lg:block">
       <ul className="container-page flex h-12 items-center gap-0.5">
         <li className="group">
-          <button type="button" className="me-2 flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-foreground px-3.5 text-sm font-semibold text-background" aria-haspopup="true">
+          <button type="button" className="me-2 flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-primary px-3.5 text-sm font-semibold text-primary-foreground" aria-haspopup="true">
             <LayoutGrid className="size-4" aria-hidden /> {t.header.allCategories}
           </button>
           <div className={panel}>
             <ul className="container-page grid grid-cols-4 gap-3 py-6 xl:grid-cols-6">
               {categories.map((c) => (
                 <li key={c.id}>
-                  <Link href={`/categorie/${c.slug}`} className="flex h-full flex-col rounded-xl border bg-card p-3 transition-colors hover:border-foreground/25">
-                    <span className="relative flex aspect-[4/3] items-center justify-center rounded-lg bg-white">
+                  <Link href={`/categorie/${c.slug}`} className="flex h-full flex-col rounded-[10px] border bg-card p-3 transition-colors hover:border-brand-strong/40">
+                    <span className="stage relative flex aspect-[4/3] items-center justify-center rounded-lg">
                       {c.cover ? <StoreImage imageKey={c.cover.key} alt={c.cover.alt ?? c.label} fill sizes="180px" className="object-contain p-2" /> : <CategoryIcon name={c.icon} className="size-9 text-muted-foreground" />}
                     </span>
                     <span className="mt-2.5 text-sm font-semibold leading-tight">{c.label}</span>
@@ -74,7 +74,7 @@ export function MegaMenu({ categories, t, locale }: { categories: MegaCategory[]
                     </Link>
                   </div>
                   {c.cover ? (
-                    <Link href={`/categorie/${c.slug}`} className="relative block aspect-[4/3] overflow-hidden rounded-xl border bg-white" tabIndex={-1} aria-hidden>
+                    <Link href={`/categorie/${c.slug}`} className="relative block aspect-[4/3] overflow-hidden rounded-xl border stage" tabIndex={-1} aria-hidden>
                       <StoreImage imageKey={c.cover.key} alt="" fill sizes="280px" className="object-contain p-4" />
                     </Link>
                   ) : null}

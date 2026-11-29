@@ -15,7 +15,7 @@ export type MenuCategory = { id: string; slug: string; icon: string | null; labe
 
 function Thumb({ c }: { c: MenuCategory }) {
   return (
-    <span className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-white">
+    <span className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border stage">
       {c.cover ? <StoreImage imageKey={c.cover.key} alt="" fill sizes="40px" className="object-contain p-1" /> : <CategoryIcon name={c.icon} className="size-5 text-muted-foreground" />}
     </span>
   );

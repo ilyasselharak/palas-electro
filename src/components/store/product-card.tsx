@@ -28,12 +28,12 @@ export function ProductCard({ product, priority }: { product: ProductCardData; p
   const stock = soldOut
     ? { label: t.common.outOfStock, tone: "bg-muted-foreground/50", text: "text-muted-foreground" }
     : product.stock <= LOW_STOCK
-      ? { label: fmt(t.product.lowStock, { count: product.stock }), tone: "bg-amber-500", text: "text-amber-800" }
+      ? { label: fmt(t.product.lowStock, { count: product.stock }), tone: "bg-promo", text: "text-promo" }
       : { label: t.common.inStock, tone: "bg-success", text: "text-success-strong" };
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl bg-card shadow-card ring-1 ring-border/70 transition-shadow duration-200 hover:shadow-lift">
-      <div className="relative aspect-square bg-white">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-[10px] bg-card shadow-card ring-1 ring-border transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-lift motion-reduce:hover:translate-y-0">
+      <div className="stage relative m-1.5 aspect-square overflow-hidden rounded-md sm:m-2">
         <Link href={`/produit/${product.slug}`} prefetch={false} tabIndex={-1} aria-hidden className="absolute inset-0 block overflow-hidden">
           <StoreImage
             imageKey={first?.key}
@@ -54,7 +54,7 @@ export function ProductCard({ product, priority }: { product: ProductCardData; p
         ) : null}
         <WishlistButton productId={product.id} name={name} className="absolute end-2.5 top-2.5 z-10 sm:end-3 sm:top-3" />
       </div>
-      <div className="flex flex-1 flex-col border-t border-border/60 p-3 sm:p-4">
+      <div className="flex flex-1 flex-col p-3 pt-2 sm:p-4 sm:pt-2.5">
         {product.brand || product.model ? (
           <p className="mb-1 flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
             {product.brand ? <span className="truncate font-bold uppercase tracking-wide text-secondary-foreground">{product.brand.name}</span> : null}

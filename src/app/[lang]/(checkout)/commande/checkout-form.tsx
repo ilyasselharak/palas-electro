@@ -221,7 +221,7 @@ export function CheckoutForm({ defaults, config, whatsapp }: { defaults: { fullN
               </div>
             </div>
           ) : (
-            <div className="space-y-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-100">
+            <div className="space-y-3 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-100">
               <p className="flex items-start gap-2"><AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden /> {!config.codEnabled ? t.checkout.noPayment : d && !d.deliverable ? t.checkout.deliveryUnavailable : t.checkout.codUnavailable}</p>
               <Button asChild className="h-11 rounded-xl bg-[#25D366] text-[#063f2d] hover:bg-[#25D366]/90">
                 <a href={waLink()} target="_blank" rel="noopener noreferrer"><WhatsAppIcon className="size-5" /> {t.checkout.orderWhatsappInstead}</a>
