@@ -1,0 +1,9 @@
+[
+  {
+    "kind": "settings",
+    "slug": "site-settings",
+    "source": "live-domain",
+    "verify": ["Live domain confirmed by the owner: https://www.electro-palas.ma"],
+    "changes": { "canonicalBaseUrl": "https://www.electro-palas.ma" }
+  }
+]

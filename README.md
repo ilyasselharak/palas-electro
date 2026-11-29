@@ -15,7 +15,7 @@ Nothing below may be guessed: every item is a business fact the owner must confi
 2. **Admin → Paramètres:** phone, WhatsApp number, email, address (defaults are placeholders), announcement bar text.
 3. **Admin → Livraison:** delivery zones, fees per city, free-shipping threshold, cash on delivery on/off.
 4. **Policy pages** (`src/lib/content/pages.ts`): search for `[À COMPLÉTER]` / `[يُستكمل]` — delivery times, return window, payment methods, opening hours, company legal details, CNDP number.
-5. **Admin → SEO:** canonical domain (`src/lib/seo.ts` `LIVE_URL` assumes `www.palas-electro.ma`), then enable shipping / return-policy structured data only once delivery times and the return window are confirmed (both are **off** by default).
+5. **Admin → SEO:** canonical domain (live domain: `https://www.electro-palas.ma`, set as `canonicalBaseUrl` and `LIVE_URL`), then enable shipping / return-policy structured data only once delivery times and the return window are confirmed (both are **off** by default).
 6. **Catalogue:** add a `Modèle` (or `Référence`) spec row to products so cards show brand · model; publish a category long description to make it appear in the homepage *Guides d'achat*.
 7. `convex/electrodarna.ts` is Mega Electro's optional catalogue sync from Electro Darna; it stays inactive unless `ELECTRODARNA_API_*` is set.
 
@@ -131,8 +131,8 @@ Vercel (or any Node.js 20.9+ host that supports Next.js 16).
 2. Set the Vercel build command to `npx convex deploy --cmd 'npm run build'`: it deploys the Convex functions and sets `NEXT_PUBLIC_CONVEX_URL` for the build. Also set `NEXT_PUBLIC_CONVEX_SITE_URL`, `NEXT_PUBLIC_SITE_URL` and the Cloudinary variables in Vercel.
 3. On the production Convex deployment set `BETTER_AUTH_SECRET` (new value), `SITE_URL` (public URL), the Cloudinary and Electro Darna variables (`npx convex env set NAME value --prod`).
 4. Seed once: `npx convex run seed:run '{"adminEmail":"…","adminPassword":"…","demo":false}' --prod`.
-5. **Cloudflare DNS/CDN (optional):** proxy `palas-electro.ma` through Cloudflare (orange cloud), use SSL mode *Full (strict)*, and leave HTML uncached at the edge unless you add cache rules. Static assets under `/_next/static` are immutable.
-6. Submit `https://palas-electro.ma/sitemap.xml` in Google Search Console.
+5. **Cloudflare DNS/CDN (optional):** proxy `electro-palas.ma` through Cloudflare (orange cloud), use SSL mode *Full (strict)*, and leave HTML uncached at the edge unless you add cache rules. Static assets under `/_next/static` are immutable.
+6. Submit `https://www.electro-palas.ma/sitemap.xml` in Google Search Console.
 
 ---
 
