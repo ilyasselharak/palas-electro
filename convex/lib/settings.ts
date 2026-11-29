@@ -9,7 +9,7 @@ export const DEFAULT_SETTINGS = {
   email: "contact@palas-electro.ma",
   address: "Casablanca, Maroc",
   shippingFee: 3000,
-  freeShippingThreshold: 100000,
+  freeShippingThreshold: 0, // No free-shipping promise until the owner sets one in Admin → Livraison.
   announcement: "", // Set in Admin → Paramètres once delivery terms are confirmed.
 };
 

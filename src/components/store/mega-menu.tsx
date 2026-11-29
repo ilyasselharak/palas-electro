@@ -1,6 +1,7 @@
 import { ChevronDown, LayoutGrid } from "lucide-react";
 import { StoreImage } from "@/components/shared/store-image";
 import { CategoryIcon } from "@/components/shared/category-icon";
+import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/client";
 import { fmt, plural } from "@/i18n/fmt";
 import type { Dictionary } from "@/i18n/dictionaries/fr";
@@ -47,9 +48,10 @@ export function MegaMenu({ categories, t, locale }: { categories: MegaCategory[]
             </ul>
           </div>
         </li>
-        {categories.map((c) => (
-          <li key={c.id} className="group">
-            <Link href={`/categorie/${c.slug}`} className="flex h-12 items-center gap-1 whitespace-nowrap rounded-md px-2.5 text-sm font-medium text-foreground/80 transition-colors hover:text-foreground xl:px-3">
+        {/* As many categories as fit on one line (no horizontal scroll); all of them stay in "Toutes les catégories". */}
+        {categories.map((c, i) => (
+          <li key={c.id} className={cn("group", i >= 5 && "hidden xl:block", i >= 7 && "xl:hidden 2xl:block")}>
+            <Link href={`/categorie/${c.slug}`} className="flex h-12 items-center gap-1 whitespace-nowrap rounded-md px-2 text-sm font-medium text-foreground/80 transition-colors hover:text-foreground 2xl:px-2.5">
               {c.label}
               {c.children.length ? <ChevronDown className="size-3.5 opacity-50" aria-hidden /> : null}
             </Link>
@@ -81,8 +83,8 @@ export function MegaMenu({ categories, t, locale }: { categories: MegaCategory[]
             ) : null}
           </li>
         ))}
-        <li className="ms-auto">
-          <Link href="/promotions" className="flex h-12 items-center whitespace-nowrap px-3 text-sm font-semibold text-brand-strong hover:underline">
+        <li className="ms-auto shrink-0">
+          <Link href="/promotions" className="flex h-12 items-center whitespace-nowrap ps-3 text-sm font-semibold text-brand-strong hover:underline">
             {t.header.promotions}
           </Link>
         </li>

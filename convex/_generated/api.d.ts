@@ -21,6 +21,7 @@ import type * as lib_delivery from "../lib/delivery.js";
 import type * as lib_description from "../lib/description.js";
 import type * as lib_errors from "../lib/errors.js";
 import type * as lib_products from "../lib/products.js";
+import type * as lib_search from "../lib/search.js";
 import type * as lib_seo from "../lib/seo.js";
 import type * as lib_seoRules from "../lib/seoRules.js";
 import type * as lib_settings from "../lib/settings.js";
@@ -55,6 +56,7 @@ declare const fullApi: ApiFromModules<{
   "lib/description": typeof lib_description;
   "lib/errors": typeof lib_errors;
   "lib/products": typeof lib_products;
+  "lib/search": typeof lib_search;
   "lib/seo": typeof lib_seo;
   "lib/seoRules": typeof lib_seoRules;
   "lib/settings": typeof lib_settings;

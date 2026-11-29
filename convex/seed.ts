@@ -12,14 +12,18 @@ import { buildSearchText } from "./lib/products";
  * Demo product images are uploaded to Cloudinary when it is configured.
  */
 
-const CATEGORIES: { name: string; slug: string; icon: string; description: string; children?: { name: string; slug: string }[] }[] = [
-  { name: "Réfrigérateurs", slug: "refrigerateurs", icon: "refrigerator", description: "Réfrigérateurs combinés, américains, doubles portes et congélateurs au meilleur prix au Maroc.", children: [{ name: "Combinés", slug: "refrigerateurs-combines" }, { name: "Américains", slug: "refrigerateurs-americains" }, { name: "Congélateurs", slug: "congelateurs" }] },
-  { name: "Lavage", slug: "lavage", icon: "washing-machine", description: "Machines à laver, lave-linge séchants et lave-vaisselle.", children: [{ name: "Machines à laver", slug: "machines-a-laver" }, { name: "Lave-vaisselle", slug: "lave-vaisselle" }] },
-  { name: "Cuisson", slug: "cuisson", icon: "flame", description: "Cuisinières, fours encastrables, plaques et hottes.", children: [{ name: "Cuisinières", slug: "cuisinieres" }, { name: "Fours", slug: "fours" }] },
-  { name: "Climatisation", slug: "climatisation", icon: "air-vent", description: "Climatiseurs split inverter, ventilateurs et chauffages." },
-  { name: "Micro-ondes", slug: "micro-ondes", icon: "microwave", description: "Micro-ondes solo, grill et combinés." },
-  { name: "TV & Image", slug: "tv-image", icon: "tv", description: "Téléviseurs LED, QLED et Smart TV." },
-  { name: "Petit électroménager", slug: "petit-electromenager", icon: "blend", description: "Blenders, robots, cafetières, aspirateurs et fers à repasser." },
+type SeedCategory = { name: string; nameAr: string; slug: string; icon: string; description: string; children?: { name: string; nameAr: string; slug: string }[] };
+/** Palas Electro category tree (brief §5). Descriptions describe the range only: no prices or promises. */
+const CATEGORIES: SeedCategory[] = [
+  { name: "Réfrigérateurs", nameAr: "ثلاجات", slug: "refrigerateurs", icon: "refrigerator", description: "Réfrigérateurs combinés, américains et doubles portes des grandes marques.", children: [{ name: "Combinés", nameAr: "ثلاجات مركبة", slug: "refrigerateurs-combines" }, { name: "Américains", nameAr: "ثلاجات أمريكية", slug: "refrigerateurs-americains" }] },
+  { name: "Congélateurs", nameAr: "مجمدات", slug: "congelateurs", icon: "snowflake", description: "Congélateurs coffres et armoires pour conserver plus longtemps." },
+  { name: "Machines à laver", nameAr: "آلات الغسيل", slug: "machines-a-laver", icon: "washing-machine", description: "Lave-linge frontaux, top, lavantes-séchantes et lave-vaisselle.", children: [{ name: "Lave-vaisselle", nameAr: "غسالات الأواني", slug: "lave-vaisselle" }] },
+  { name: "Téléviseurs", nameAr: "تلفزيونات", slug: "televiseurs", icon: "tv", description: "Téléviseurs LED, QLED, OLED et Smart TV de toutes tailles." },
+  { name: "Chauffe-eau", nameAr: "سخانات الماء", slug: "chauffe-eau", icon: "flame", description: "Chauffe-eau électriques et à gaz pour la salle de bain et la cuisine." },
+  { name: "Chauffage", nameAr: "التدفئة", slug: "chauffage", icon: "heater", description: "Radiateurs, bains d'huile et chauffages d'appoint." },
+  { name: "Climatisation", nameAr: "التكييف", slug: "climatisation", icon: "air-vent", description: "Climatiseurs split, inverter et ventilateurs." },
+  { name: "Fours et cuisson", nameAr: "الأفران والطبخ", slug: "fours-et-cuisson", icon: "cooking-pot", description: "Cuisinières, fours encastrables, micro-ondes, plaques et hottes.", children: [{ name: "Cuisinières", nameAr: "طباخات", slug: "cuisinieres" }, { name: "Fours", nameAr: "أفران", slug: "fours" }, { name: "Micro-ondes", nameAr: "ميكروويف", slug: "micro-ondes" }] },
+  { name: "Petit électroménager", nameAr: "الأجهزة المنزلية الصغيرة", slug: "petit-electromenager", icon: "blend", description: "Blenders, robots, cafetières, aspirateurs et fers à repasser." },
 ];
 
 const BRANDS = ["Samsung", "LG", "Beko", "Bosch", "Whirlpool", "Midea", "Hisense", "Moulinex", "Philips", "Tefal"];
@@ -41,8 +45,8 @@ const PRODUCTS: { name: string; cat: string; brand: string; price: number; compa
   { name: "Climatiseur split Inverter 18 000 BTU Wi-Fi", cat: "climatisation", brand: "Samsung", price: 6990, stock: 7, shape: "ac", specs: [["Puissance", "18 000 BTU"], ["Connectivité", "Wi-Fi"]] },
   { name: "Micro-ondes grill 25 L", cat: "micro-ondes", brand: "LG", price: 1290, stock: 25, shape: "microwave", specs: [["Volume", "25 L"], ["Fonctions", "Micro-ondes + grill"]] },
   { name: "Micro-ondes solo 20 L Blanc", cat: "micro-ondes", brand: "Midea", price: 749, compare: 899, stock: 30, shape: "microwave", specs: [["Volume", "20 L"]] },
-  { name: "Smart TV 55\" 4K UHD", cat: "tv-image", brand: "Hisense", price: 4990, compare: 5790, stock: 10, shape: "tv", featured: true, specs: [["Taille", "55 pouces"], ["Résolution", "4K UHD"], ["Système", "VIDAA"]] },
-  { name: "Smart TV 65\" QLED 4K", cat: "tv-image", brand: "Samsung", price: 9990, stock: 5, shape: "tv", specs: [["Taille", "65 pouces"], ["Technologie", "QLED"]] },
+  { name: "Smart TV 55\" 4K UHD", cat: "televiseurs", brand: "Hisense", price: 4990, compare: 5790, stock: 10, shape: "tv", featured: true, specs: [["Taille", "55 pouces"], ["Résolution", "4K UHD"], ["Système", "VIDAA"]] },
+  { name: "Smart TV 65\" QLED 4K", cat: "televiseurs", brand: "Samsung", price: 9990, stock: 5, shape: "tv", specs: [["Taille", "65 pouces"], ["Technologie", "QLED"]] },
   { name: "Blender chauffant 1,75 L", cat: "petit-electromenager", brand: "Moulinex", price: 899, stock: 22, shape: "small", specs: [["Capacité", "1,75 L"], ["Puissance", "1000 W"]] },
   { name: "Robot pâtissier 1000 W", cat: "petit-electromenager", brand: "Philips", price: 1590, stock: 1, shape: "small", specs: [["Puissance", "1000 W"], ["Bol", "4 L"]] },
   { name: "Fer à repasser vapeur 2600 W", cat: "petit-electromenager", brand: "Tefal", price: 449, stock: 40, shape: "small", specs: [["Puissance", "2600 W"], ["Débit vapeur", "45 g/min"]] },
@@ -79,11 +83,11 @@ export const catalog = internalMutation({
     const catIds = new Map<string, Id<"categories">>();
     for (const [i, c] of CATEGORIES.entries()) {
       const existing = await ctx.db.query("categories").withIndex("by_slug", (q) => q.eq("slug", c.slug)).first();
-      const parentId = existing?._id ?? (await ctx.db.insert("categories", { name: c.name, slug: c.slug, icon: c.icon, description: c.description, position: i, isActive: true, updatedAt: now }));
+      const parentId = existing?._id ?? (await ctx.db.insert("categories", { name: c.name, nameAr: c.nameAr, slug: c.slug, icon: c.icon, description: c.description, position: i, isActive: true, updatedAt: now }));
       catIds.set(c.slug, parentId);
       for (const [j, ch] of (c.children ?? []).entries()) {
         const ex = await ctx.db.query("categories").withIndex("by_slug", (q) => q.eq("slug", ch.slug)).first();
-        catIds.set(ch.slug, ex?._id ?? (await ctx.db.insert("categories", { name: ch.name, slug: ch.slug, parentId, position: j, isActive: true, updatedAt: now })));
+        catIds.set(ch.slug, ex?._id ?? (await ctx.db.insert("categories", { name: ch.name, nameAr: ch.nameAr, slug: ch.slug, parentId, position: j, isActive: true, updatedAt: now })));
       }
     }
     const brandIds = new Map<string, Id<"brands">>();
