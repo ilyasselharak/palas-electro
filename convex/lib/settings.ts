@@ -2,15 +2,15 @@ import type { Doc } from "../_generated/dataModel";
 import type { MutationCtx, QueryCtx } from "../_generated/server";
 
 export const DEFAULT_SETTINGS = {
-  storeName: "Mega Electro",
-  tagline: "Électroménager & maison, livré partout au Maroc",
+  storeName: "Palas Electro",
+  tagline: "Électroménager & high-tech au Maroc",
   phone: "+212 5 00 00 00 00",
   whatsapp: "212600000000",
-  email: "contact@mega-electro.ma",
+  email: "contact@palas-electro.ma",
   address: "Casablanca, Maroc",
   shippingFee: 3000,
   freeShippingThreshold: 100000,
-  announcement: "Livraison gratuite dès 1 000 DH · Paiement à la livraison",
+  announcement: "", // Set in Admin → Paramètres once delivery terms are confirmed.
 };
 
 export type StoreSettings = Omit<Doc<"settings">, "_id" | "_creationTime" | "updatedAt" | "announcement" | "facebookUrl" | "instagramUrl" | "tiktokUrl" | "codEnabled" | "acceptUnlistedCities"> & {

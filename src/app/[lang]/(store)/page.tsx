@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, BadgePercent, Package, Phone } from "lucide-react";
+import { ArrowLeft, ArrowRight, BadgePercent, BookOpen, Package, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CategoryIcon } from "@/components/shared/category-icon";
 import { StoreImage } from "@/components/shared/store-image";
@@ -11,7 +11,7 @@ import { localName, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/fr";
 import { fmt, plural } from "@/i18n/fmt";
 import { getDictionary, getLocale } from "@/i18n/server";
-import { getActiveBrands, getHomeCollections, getNavCategories, type ProductCardData } from "@/server/queries/catalog";
+import { getActiveBrands, getHomeCollections, getNavCategories, listProducts, type NavCategory, type ProductCardData } from "@/server/queries/catalog";
 import { getBrandRanking, getCategoryCovers, getStorefront, type Storefront } from "@/server/queries/storefront";
 import { getSettings } from "@/server/queries/settings";
 import { getSeoSettings } from "@/server/queries/seo";
@@ -72,6 +72,18 @@ function Section({ title, href, linkLabel, children, locale, id }: { title: stri
   );
 }
 
+/** Category slugs that belong in "Électroménager pour votre cuisine" (roots or sub-categories). */
+const KITCHEN = /four|cuisson|cuisin|micro|hotte|plaque|vaisselle|cafe|mixeur|robot|blender|bouilloire|friteuse|refrig|frigo/;
+
+/** Kitchen categories from the real catalogue, and up to 8 in-stock products from them. */
+async function kitchenSelection(categories: NavCategory[]) {
+  const ids = categories.flatMap((c) => (KITCHEN.test(c.slug) ? [c.id, ...c.children.map((ch) => ch.id)] : c.children.filter((ch) => KITCHEN.test(ch.slug)).map((ch) => ch.id)));
+  if (!ids.length) return { products: [] as ProductCardData[], href: null as string | null };
+  const listing = await listProducts({ categoryId: ids[0], includeChildCategories: ids.slice(1), inStock: true, sort: "pertinence" });
+  const root = categories.find((c) => KITCHEN.test(c.slug) && /cuisin|cuisson/.test(c.slug));
+  return { products: listing.items.slice(0, 8), href: root ? `/categorie/${root.slug}` : null };
+}
+
 type HeroProps = { products: ProductCardData[]; banner: Storefront["banners"][number] | null; t: Dictionary; locale: Locale; h1: string; notes: string };
 
 /**
@@ -88,7 +100,7 @@ function Hero({ products, banner, t, locale, h1, notes }: HeroProps) {
       <section className="bg-ink text-ink-foreground">
         <div className="container-page grid items-center gap-6 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-12 lg:py-14">
           <div className="space-y-5">
-            <h1 className="text-[2.1rem] font-extrabold leading-[1.05] tracking-[-0.035em] sm:text-5xl lg:text-[3.5rem]">{h1}</h1>
+            <h1 className="text-[2rem] font-extrabold leading-[1.08] tracking-[-0.035em] sm:text-[2.75rem] lg:text-[3.25rem]">{h1}</h1>
             <p className="text-xl font-semibold">{title}</p>
             {subtitle ? <p className="max-w-lg text-base leading-7 text-ink-foreground/75">{subtitle}</p> : null}
             <Button asChild size="lg" className="h-12 rounded-xl px-6 text-base font-bold">
@@ -107,7 +119,7 @@ function Hero({ products, banner, t, locale, h1, notes }: HeroProps) {
     <section className="bg-ink text-ink-foreground">
       <div className="container-page grid items-center gap-6 py-7 sm:gap-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-14 lg:py-16">
         <div className="space-y-5 sm:space-y-6">
-          <h1 className="max-w-xl text-[2.125rem] font-extrabold leading-[1.04] tracking-[-0.04em] sm:text-[3.25rem] lg:text-[3.75rem]">{h1}</h1>
+          <h1 className="max-w-xl text-[2rem] font-extrabold leading-[1.08] tracking-[-0.035em] sm:text-[2.75rem] lg:text-[3.25rem]">{h1}</h1>
           <p className="max-w-lg text-[15px] leading-7 text-ink-foreground/75 sm:text-[17px]">{t.home.heroLead}</p>
           <div className="flex flex-wrap gap-2.5 sm:gap-3">
             <Button asChild size="lg" className="h-12 rounded-xl px-5 text-[15px] font-bold sm:px-6 sm:text-base">
@@ -160,6 +172,10 @@ export default async function HomePage() {
   ]);
   const t = await getDictionary(locale);
   const ar = locale === "ar";
+  const sectionsConfig = resolveSections(storefront.sections);
+  const kitchenOn = sectionsConfig.some((s) => s.key === "kitchen" && s.visible);
+  const kitchen = kitchenOn ? await kitchenSelection(categories) : { products: [], href: null };
+  const guides = categories.filter((c) => c.hasGuide).slice(0, 6);
   const banners = storefront.banners.filter((b) => isLive(b));
   const heroBanner = banners.find((b) => b.placement === "hero" && b.imageKey) ?? null;
   const promos = banners.filter((b) => b.placement === "promo");
@@ -223,7 +239,7 @@ export default async function HomePage() {
                     <span className="flex flex-col justify-center gap-2 p-5 sm:p-6">
                       <span className="text-lg font-extrabold leading-tight tracking-[-0.02em] sm:text-xl">{title}</span>
                       {subtitle ? <span className="text-sm leading-6 text-ink-foreground/70">{subtitle}</span> : null}
-                      {cta ? <span className="mt-1 text-sm font-bold text-primary underline-offset-4 group-hover:underline">{cta}</span> : null}
+                      {cta ? <span className="mt-1 text-sm font-bold text-promo underline-offset-4 group-hover:underline">{cta}</span> : null}
                     </span>
                     <span className="relative min-h-36 bg-white">
                       {b.imageKey ? <StoreImage imageKey={b.imageKey} alt="" fill sizes="(min-width: 768px) 260px, 42vw" className="object-cover" /> : null}
@@ -261,6 +277,42 @@ export default async function HomePage() {
       collections.featured.length ? (
         <Section key="featured" id="home-featured" title={t.home.featuredTitle} locale={locale}>
           <ProductRail products={collections.featured} />
+        </Section>
+      ) : null,
+
+    kitchen: () =>
+      kitchen.products.length ? (
+        <Section key="kitchen" id="home-kitchen" title={t.home.kitchenTitle} href={kitchen.href ?? undefined} linkLabel={t.common.seeAll} locale={locale}>
+          <p className="-mt-3 mb-5 max-w-2xl text-sm leading-6 text-muted-foreground">{t.home.kitchenText}</p>
+          <ProductRail products={kitchen.products} />
+        </Section>
+      ) : null,
+
+    guides: () =>
+      guides.length ? (
+        <Section key="guides" id="home-guides" title={t.home.guidesTitle} locale={locale}>
+          <p className="-mt-3 mb-5 max-w-2xl text-sm leading-6 text-muted-foreground">{t.home.guidesText}</p>
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {guides.map((c) => {
+              const cover = covers[c.id];
+              const name = localName(locale, c);
+              return (
+                <li key={c.id}>
+                  <Link href={`/categorie/${c.slug}#guide-achat`} className="group flex h-full items-center gap-4 rounded-xl bg-card p-3 shadow-card ring-1 ring-border/70 transition-shadow hover:shadow-lift sm:p-4">
+                    <span className="relative flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white ring-1 ring-border/60">
+                      {cover ? <StoreImage imageKey={cover.key} alt="" fill sizes="80px" className="object-contain p-2" /> : <CategoryIcon name={c.icon} className="size-8 text-muted-foreground" />}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-[15px] font-bold leading-snug">{fmt(t.home.guideFor, { name })}</span>
+                      <span className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-strong group-hover:underline underline-offset-4">
+                        <BookOpen className="size-4" aria-hidden /> {t.home.guideCta}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </Section>
       ) : null,
 
@@ -314,7 +366,7 @@ export default async function HomePage() {
     service: () => (
       <section key="service" className="container-page py-8 sm:py-12">
         <div className="overflow-hidden rounded-2xl bg-card shadow-card ring-1 ring-border/70">
-          <div className="border-b border-border/60 p-5 sm:p-7"><TrustBar freeShippingThreshold={settings.freeShippingThreshold} /></div>
+          <div className="border-b border-border/60 p-5 sm:p-7"><TrustBar freeShippingThreshold={settings.freeShippingThreshold} codEnabled={settings.codEnabled} /></div>
           <div className="grid gap-5 p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
             <div>
               <h2 className="text-xl font-extrabold tracking-[-0.02em] sm:text-2xl">{t.home.serviceTitle}</h2>
@@ -353,7 +405,7 @@ export default async function HomePage() {
     ),
   };
 
-  const sections = resolveSections(storefront.sections);
+  const sections = sectionsConfig;
   // The hero carries the page's only <h1>: if an admin hides it, keep the heading for SEO and screen readers.
   const heroHidden = !sections.find((s) => s.key === "hero")?.visible;
   return (

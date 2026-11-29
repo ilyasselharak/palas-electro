@@ -1,7 +1,7 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
 
-// Mega Electro data model. Prices are integers in centimes (MAD × 100).
+// Palas Electro data model. Prices are integers in centimes (MAD × 100).
 // Users, sessions and accounts live in the Better Auth component (convex/betterAuth).
 
 export const productStatus = v.union(v.literal("DRAFT"), v.literal("ACTIVE"), v.literal("ARCHIVED"));

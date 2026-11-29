@@ -2,12 +2,12 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Mega Electro — Électroménager au Maroc",
-    short_name: "Mega Electro",
+    name: "Palas Electro — Électroménager & high-tech au Maroc",
+    short_name: "Palas Electro",
     start_url: "/",
     display: "standalone",
-    background_color: "#f1f5f9",
-    theme_color: "#0f172a",
+    background_color: "#f5f7fa",
+    theme_color: "#142b50",
     lang: "fr-MA",
     icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml" }],
   };

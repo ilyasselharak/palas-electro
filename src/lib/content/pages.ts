@@ -4,15 +4,21 @@
  */
 export type StaticPage = { title: string; metaTitle?: string; description: string; sections: { heading?: string; body: string[] }[] };
 
-/** Editorial pages. Placeholders marked [À COMPLÉTER] must be reviewed before launch. */
+/**
+ * Editorial pages for Palas Electro.
+ *
+ * Every business commitment (delivery times, return window, refund delay, opening hours, warranty)
+ * is a placeholder marked [À COMPLÉTER] until the owner confirms it: never publish promises the
+ * business has not approved. Search the codebase for "À COMPLÉTER" / "يُستكمل" before launch.
+ */
 export const STATIC_PAGES: Record<string, StaticPage> = {
   "a-propos": {
-    title: "À propos de Mega Electro",
-    description: "Mega Electro, boutique marocaine d'électroménager : notre mission, nos engagements et notre service.",
+    title: "À propos de Palas Electro",
+    description: "Palas Electro, boutique marocaine d'électroménager et de high-tech : notre mission, nos engagements et notre service.",
     sections: [
       {
         body: [
-          "Mega Electro — « la belle maison » — est une enseigne marocaine spécialisée dans l'électroménager et l'équipement de la maison. Notre mission : rendre un large choix d'appareils accessible à toutes les familles du Maroc, avec un service simple, honnête et proche de vous.",
+          "Palas Electro est une enseigne marocaine spécialisée dans l'électroménager, l'électronique et l'équipement de la maison. Notre mission : proposer un large choix d'appareils de grandes marques aux familles marocaines, avec des prix clairs et un service proche de vous.",
         ],
       },
       {
@@ -20,7 +26,7 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
         body: [
           "Des produits neufs, avec la durée de garantie indiquée sur la fiche lorsqu'elle est connue.",
           "Des prix transparents, affichés TTC en dirhams.",
-          "La livraison partout au Maroc et le paiement à la livraison.",
+          "Des frais de livraison affichés avant la validation de votre commande.",
           "Un service client joignable par téléphone et WhatsApp, avant et après l'achat.",
         ],
       },
@@ -29,28 +35,25 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
   "livraison-retours": {
     title: "Livraison & retours",
     metaTitle: "Livraison au Maroc, paiement et retours",
-    description: "Livraison dans toutes les villes du Maroc en 24 à 72 h, paiement en espèces à la livraison, retours et remboursement sous 7 jours, garantie : nos conditions.",
+    description: "Livraison au Maroc, modes de paiement, retours et garantie : les conditions de Palas Electro.",
     sections: [
       {
         heading: "Livraison",
         body: [
-          "Nous livrons dans toutes les villes du Maroc. Comptez 24 à 48 h pour Casablanca, Rabat et les grandes villes, et 48 à 72 h pour les autres villes.",
+          "[À COMPLÉTER : villes desservies et délais de livraison confirmés par Palas Electro.]",
           "Les frais de livraison sont de {shippingFee}, et la livraison est offerte dès {freeShippingThreshold} d'achat. Le montant exact est affiché dans le panier avant la validation de votre commande.",
           "Après votre commande, un conseiller vous appelle pour confirmer l'adresse et le créneau de livraison.",
         ],
       },
       {
         heading: "Paiement",
-        body: ["Le paiement s'effectue en espèces à la livraison. Vérifiez votre colis en présence du livreur avant de payer."],
+        body: ["[À COMPLÉTER : modes de paiement acceptés (paiement à la livraison, virement, carte…).]"],
       },
       {
         heading: "Retours et échanges",
         body: [
-          "Vous disposez de 7 jours après réception pour nous retourner un produit : s'il est endommagé, s'il ne correspond pas à votre commande, ou si vous avez simplement changé d'avis.",
-          "Le produit doit être retourné non utilisé, dans son emballage d'origine et complet (accessoires et notices compris). Les frais de retour sont à la charge du client.",
+          "[À COMPLÉTER : délai de retour, conditions (produit non utilisé, emballage d'origine…), frais de retour, échange ou remboursement et délai de remboursement.]",
           "Pour faire un retour, contactez notre service client par téléphone ou WhatsApp en indiquant votre numéro de commande.",
-          "Produit endommagé ou non conforme : une fois le produit reçu et vérifié, nous l'échangeons contre le même article ou un article équivalent.",
-          "Changement d'avis (droit de rétractation) : une fois le produit reçu et vérifié, nous vous remboursons le montant payé dans un délai maximum de 15 jours, selon le moyen convenu avec notre service client.",
         ],
       },
       {
@@ -59,18 +62,18 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
       },
       {
         heading: "Service client",
-        body: ["Notre équipe vous répond du lundi au samedi, de 9 h à 19 h, par téléphone et WhatsApp, pour suivre une livraison, organiser un retour ou poser une question sur un produit."],
+        body: ["[À COMPLÉTER : jours et horaires du service client.] Notre équipe vous répond par téléphone et WhatsApp pour suivre une livraison, organiser un retour ou poser une question sur un produit."],
       },
     ],
   },
 
   contact: {
     title: "Contactez-nous",
-    description: "Contactez le service client Mega Electro par téléphone, WhatsApp ou email.",
+    description: "Contactez le service client Palas Electro par téléphone, WhatsApp ou email.",
     sections: [
       {
         body: [
-          "Notre équipe est disponible du lundi au samedi, de 9 h à 19 h, pour vous conseiller et suivre vos commandes.",
+          "Notre équipe vous conseille et suit vos commandes. [À COMPLÉTER : jours et horaires d'ouverture.]",
           "Les coordonnées (téléphone, WhatsApp, email et adresse) sont indiquées ci-dessous et en bas de chaque page.",
         ],
       },
@@ -78,19 +81,19 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
   },
   "conditions-generales": {
     title: "Conditions générales de vente",
-    description: "Conditions générales de vente de la boutique en ligne Mega Electro.",
+    description: "Conditions générales de vente de la boutique en ligne Palas Electro.",
     sections: [
-      { heading: "1. Objet", body: ["Les présentes conditions régissent les ventes conclues sur le site Mega Electro entre la société [À COMPLÉTER : raison sociale, RC, ICE, adresse] et toute personne effectuant un achat."] },
+      { heading: "1. Objet", body: ["Les présentes conditions régissent les ventes conclues sur le site Palas Electro entre la société [À COMPLÉTER : raison sociale, RC, ICE, adresse] et toute personne effectuant un achat."] },
       { heading: "2. Prix", body: ["Les prix sont indiqués en dirhams marocains toutes taxes comprises. Les frais de livraison sont précisés avant la validation de la commande."] },
-      { heading: "3. Commande", body: ["La commande est confirmée par téléphone par notre service client. Mega Electro se réserve le droit d'annuler toute commande en cas d'indisponibilité ou d'informations erronées."] },
-      { heading: "4. Paiement", body: ["Le paiement s'effectue en espèces à la livraison."] },
+      { heading: "3. Commande", body: ["La commande est confirmée par téléphone par notre service client. Palas Electro se réserve le droit d'annuler toute commande en cas d'indisponibilité ou d'informations erronées."] },
+      { heading: "4. Paiement", body: ["[À COMPLÉTER : modes de paiement acceptés.]"] },
       { heading: "5. Livraison et retours", body: ["Voir la page Livraison & retours."] },
       { heading: "6. Droit applicable", body: ["Les présentes conditions sont soumises au droit marocain, notamment la loi n° 31-08 édictant des mesures de protection du consommateur."] },
     ],
   },
   confidentialite: {
     title: "Politique de confidentialité",
-    description: "Comment Mega Electro collecte et protège vos données personnelles.",
+    description: "Comment Palas Electro collecte et protège vos données personnelles.",
     sections: [
       {
         body: [
@@ -109,12 +112,12 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
  */
 export const STATIC_PAGES_AR: Record<keyof typeof STATIC_PAGES, StaticPage> = {
   "a-propos": {
-    title: "من نحن — ميغا إلكترو",
-    description: "ميغا إلكترو، متجر مغربي للأجهزة المنزلية: مهمتنا والتزاماتنا وخدمتنا.",
+    title: "من نحن — بالاس إلكترو",
+    description: "بالاس إلكترو، متجر مغربي للأجهزة المنزلية والإلكترونيات: مهمتنا والتزاماتنا وخدمتنا.",
     sections: [
       {
         body: [
-          "ميغا إلكترو علامة مغربية متخصصة في الأجهزة المنزلية وتجهيز البيت. مهمتنا: أن نضع تشكيلة واسعة من الأجهزة في متناول جميع الأسر المغربية، بخدمة بسيطة وصادقة وقريبة منكم.",
+          "بالاس إلكترو علامة مغربية متخصصة في الأجهزة المنزلية والإلكترونيات وتجهيز البيت. مهمتنا: أن نقدم للأسر المغربية تشكيلة واسعة من أجهزة الماركات الكبرى، بأسعار واضحة وخدمة قريبة منكم.",
         ],
       },
       {
@@ -122,7 +125,7 @@ export const STATIC_PAGES_AR: Record<keyof typeof STATIC_PAGES, StaticPage> = {
         body: [
           "منتجات جديدة، مع ذكر مدة الضمان في صفحة المنتج عندما تكون معروفة.",
           "أسعار واضحة، معروضة بالدرهم وشاملة للضرائب.",
-          "التوصيل لجميع مدن المغرب والدفع عند الاستلام.",
+          "مصاريف التوصيل معروضة قبل تأكيد طلبكم.",
           "خدمة عملاء متاحة عبر الهاتف وواتساب، قبل الشراء وبعده.",
         ],
       },
@@ -131,28 +134,25 @@ export const STATIC_PAGES_AR: Record<keyof typeof STATIC_PAGES, StaticPage> = {
   "livraison-retours": {
     title: "التوصيل والإرجاع",
     metaTitle: "التوصيل في المغرب، الدفع والإرجاع",
-    description: "التوصيل لجميع مدن المغرب في 24 إلى 72 ساعة، الدفع نقداً عند الاستلام، الإرجاع واسترداد المبلغ خلال 7 أيام والضمان: تعرّفوا على شروطنا.",
+    description: "التوصيل في المغرب، طرق الدفع، الإرجاع والضمان: شروط بالاس إلكترو.",
     sections: [
       {
         heading: "التوصيل",
         body: [
-          "نوصل إلى جميع مدن المغرب. احتسبوا من 24 إلى 48 ساعة للدار البيضاء والرباط والمدن الكبرى، ومن 48 إلى 72 ساعة لباقي المدن.",
+          "[يُستكمل: المدن المشمولة بالتوصيل ومدد التوصيل المؤكدة من طرف بالاس إلكترو.]",
           "مصاريف التوصيل {shippingFee}، والتوصيل مجاني ابتداءً من {freeShippingThreshold} من المشتريات. يظهر المبلغ الدقيق في السلة قبل تأكيد طلبكم.",
           "بعد طلبكم، يتصل بكم أحد مستشارينا لتأكيد العنوان وموعد التوصيل.",
         ],
       },
       {
         heading: "الدفع",
-        body: ["يتم الدفع نقداً عند الاستلام. تحققوا من طردكم بحضور موظف التوصيل قبل الدفع."],
+        body: ["[يُستكمل: طرق الدفع المقبولة (الدفع عند الاستلام، التحويل البنكي، البطاقة…).]"],
       },
       {
         heading: "الإرجاع والاستبدال",
         body: [
-          "لديكم 7 أيام بعد الاستلام لإرجاع منتج: إذا كان متضرراً، أو غير مطابق لطلبكم، أو إذا غيّرتم رأيكم ببساطة.",
-          "يجب إرجاع المنتج غير مستعمل، في علبته الأصلية وكاملاً (مع الملحقات ودليل الاستعمال). مصاريف الإرجاع على عاتق الزبون.",
+          "[يُستكمل: أجل الإرجاع، الشروط (منتج غير مستعمل، العلبة الأصلية…)، مصاريف الإرجاع، الاستبدال أو الاسترداد وأجله.]",
           "للقيام بالإرجاع، اتصلوا بخدمة العملاء عبر الهاتف أو واتساب مع ذكر رقم الطلب.",
-          "منتج متضرر أو غير مطابق: بعد استلام المنتج والتحقق منه، نستبدله بنفس المنتج أو بمنتج مماثل.",
-          "تغيير الرأي (حق التراجع): بعد استلام المنتج والتحقق منه، نرد لكم المبلغ المدفوع في أجل أقصاه 15 يوماً، بالطريقة المتفق عليها مع خدمة العملاء.",
         ],
       },
       {
@@ -161,18 +161,18 @@ export const STATIC_PAGES_AR: Record<keyof typeof STATIC_PAGES, StaticPage> = {
       },
       {
         heading: "خدمة العملاء",
-        body: ["يجيبكم فريقنا من الاثنين إلى السبت، من 9 صباحاً إلى 7 مساءً، عبر الهاتف وواتساب، لتتبع التوصيل أو ترتيب إرجاع أو الاستفسار عن منتج."],
+        body: ["[يُستكمل: أيام وساعات عمل خدمة العملاء.] يجيبكم فريقنا عبر الهاتف وواتساب لتتبع التوصيل أو ترتيب إرجاع أو الاستفسار عن منتج."],
       },
     ],
   },
 
   contact: {
     title: "اتصلوا بنا",
-    description: "تواصلوا مع خدمة عملاء ميغا إلكترو عبر الهاتف أو واتساب أو البريد الإلكتروني.",
+    description: "تواصلوا مع خدمة عملاء بالاس إلكترو عبر الهاتف أو واتساب أو البريد الإلكتروني.",
     sections: [
       {
         body: [
-          "فريقنا متاح من الاثنين إلى السبت، من 9 صباحاً إلى 7 مساءً، لتقديم النصيحة وتتبع طلباتكم.",
+          "فريقنا يقدم لكم النصيحة ويتابع طلباتكم. [يُستكمل: أيام وساعات العمل.]",
           "معلومات الاتصال (الهاتف، واتساب، البريد الإلكتروني والعنوان) مذكورة أدناه وفي أسفل كل صفحة.",
         ],
       },
@@ -180,19 +180,19 @@ export const STATIC_PAGES_AR: Record<keyof typeof STATIC_PAGES, StaticPage> = {
   },
   "conditions-generales": {
     title: "الشروط العامة للبيع",
-    description: "الشروط العامة للبيع في متجر ميغا إلكترو الإلكتروني.",
+    description: "الشروط العامة للبيع في متجر بالاس إلكترو الإلكتروني.",
     sections: [
-      { heading: "1. الموضوع", body: ["تنظم هذه الشروط عمليات البيع المبرمة على موقع ميغا إلكترو بين شركة [يُستكمل: الاسم التجاري، رقم السجل التجاري، المعرف الموحد للمقاولة، العنوان] وكل شخص يقوم بعملية شراء."] },
+      { heading: "1. الموضوع", body: ["تنظم هذه الشروط عمليات البيع المبرمة على موقع بالاس إلكترو بين شركة [يُستكمل: الاسم التجاري، رقم السجل التجاري، المعرف الموحد للمقاولة، العنوان] وكل شخص يقوم بعملية شراء."] },
       { heading: "2. الأسعار", body: ["الأسعار معروضة بالدرهم المغربي شاملة لجميع الضرائب. تُحدَّد مصاريف التوصيل قبل تأكيد الطلب."] },
-      { heading: "3. الطلب", body: ["تؤكد خدمة العملاء الطلب عبر الهاتف. تحتفظ ميغا إلكترو بحق إلغاء أي طلب في حالة عدم توفر المنتج أو عدم صحة المعلومات."] },
-      { heading: "4. الدفع", body: ["يتم الدفع نقداً عند الاستلام."] },
+      { heading: "3. الطلب", body: ["تؤكد خدمة العملاء الطلب عبر الهاتف. تحتفظ بالاس إلكترو بحق إلغاء أي طلب في حالة عدم توفر المنتج أو عدم صحة المعلومات."] },
+      { heading: "4. الدفع", body: ["[يُستكمل: طرق الدفع المقبولة.]"] },
       { heading: "5. التوصيل والإرجاع", body: ["انظروا صفحة التوصيل والإرجاع."] },
       { heading: "6. القانون المطبق", body: ["تخضع هذه الشروط للقانون المغربي، ولا سيما القانون رقم 31.08 القاضي بتحديد تدابير لحماية المستهلك."] },
     ],
   },
   confidentialite: {
     title: "سياسة الخصوصية",
-    description: "كيف تجمع ميغا إلكترو بياناتكم الشخصية وتحميها.",
+    description: "كيف تجمع بالاس إلكترو بياناتكم الشخصية وتحميها.",
     sections: [
       {
         body: [

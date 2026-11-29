@@ -151,7 +151,7 @@ export function ProductForm({ productId, initial, categories, brands }: { produc
               <CardTitle>Référencement (SEO)</CardTitle>
               <CardDescription>
                 Laissez vide pour générer automatiquement.
-                {productId ? <> H1, mots-clés, arabe, Open Graph, ALT, canonique et noindex : <Link href={`/admin/seo/edit/product/${productId}`} className="text-orange-strong hover:underline">SEO avancé</Link>.</> : null}
+                {productId ? <> H1, mots-clés, arabe, Open Graph, ALT, canonique et noindex : <Link href={`/admin/seo/edit/product/${productId}`} className="text-brand-strong hover:underline">SEO avancé</Link>.</> : null}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -159,8 +159,8 @@ export function ProductForm({ productId, initial, categories, brands }: { produc
               <Field label="Méta-description" error={errors.metaDescription?.message} hint={`${(metaDescription ?? "").length}/170`}><Textarea rows={3} {...register("metaDescription")} /></Field>
               <div className="rounded-xl border bg-background p-4">
                 <p className="text-xs text-muted-foreground">Aperçu Google</p>
-                <p className="mt-1 truncate text-lg text-[#1a0dab] dark:text-[#8ab4f8]">{metaTitle || `${name || "Nom du produit"} — Prix Maroc`} | Mega Electro</p>
-                <p className="truncate text-xs text-[#006621] dark:text-[#bdc1c6]">mega-electro.ma › produit › {slug}</p>
+                <p className="mt-1 truncate text-lg text-[#1a0dab] dark:text-[#8ab4f8]">{metaTitle || `${name || "Nom du produit"} — Prix Maroc`} | Palas Electro</p>
+                <p className="truncate text-xs text-[#006621] dark:text-[#bdc1c6]">palas-electro.ma › produit › {slug}</p>
                 <p className="line-clamp-2 text-sm text-muted-foreground">{metaDescription || shortDescription || "La description sera générée automatiquement à partir du résumé et du prix."}</p>
               </div>
             </CardContent>
@@ -187,7 +187,7 @@ export function ProductForm({ productId, initial, categories, brands }: { produc
                 <label className="flex items-center justify-between gap-3 text-sm"><span>Mettre en avant sur l&apos;accueil</span><Switch checked={field.value} onCheckedChange={field.onChange} /></label>
               )} />
               {productId && initial.status === "ACTIVE" ? (
-                <Link href={`/produit/${initial.slug}`} target="_blank" className="flex items-center gap-1.5 text-sm text-orange-strong hover:underline">Voir en boutique <ExternalLink className="size-3.5" /></Link>
+                <Link href={`/produit/${initial.slug}`} target="_blank" className="flex items-center gap-1.5 text-sm text-brand-strong hover:underline">Voir en boutique <ExternalLink className="size-3.5" /></Link>
               ) : null}
             </CardContent>
           </Card>

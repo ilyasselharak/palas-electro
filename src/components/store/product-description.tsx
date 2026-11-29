@@ -63,7 +63,7 @@ function Inline({ text }: { text: string }) {
     out.push(<Bold key={`t${i}`} text={parts[i]} />);
     if (i + 2 < parts.length) {
       out.push(
-        <Link key={`l${i}`} href={parts[i + 2]} className="font-medium text-orange-strong underline-offset-4 hover:underline">
+        <Link key={`l${i}`} href={parts[i + 2]} className="font-medium text-brand-strong underline-offset-4 hover:underline">
           {parts[i + 1]}
         </Link>,
       );

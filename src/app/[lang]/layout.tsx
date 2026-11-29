@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cairo, Inter } from "next/font/google";
+import { Cairo, Manrope } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { VercelAnalytics } from "@/components/vercel-analytics";
 import { I18nProvider } from "@/i18n/client";
@@ -11,8 +11,8 @@ import { getStorefront } from "@/server/queries/storefront";
 import { isHex } from "@/lib/storefront";
 import "../globals.css";
 
-// Inter: French text, headings and prices (one family, weights carry the hierarchy).
-const body = Inter({ variable: "--font-body", subsets: ["latin"], display: "swap" });
+// Manrope: French text, headings and prices (one family, weights carry the hierarchy).
+const body = Manrope({ variable: "--font-body", subsets: ["latin"], display: "swap" });
 // Cairo: Arabic. Declared everywhere but only downloaded on Arabic pages (not preloaded on French ones).
 const arabic = Cairo({ variable: "--font-arabic", subsets: ["arabic", "latin"], display: "swap", preload: false });
 
@@ -43,7 +43,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0f172a",
+  themeColor: "#142b50",
   width: "device-width",
   initialScale: 1,
 };

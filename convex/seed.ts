@@ -103,7 +103,7 @@ export const catalog = internalMutation({
         slug,
         sku: `DZ-${String(i + 1).padStart(4, "0")}`,
         shortDescription: `${p.name} de la marque ${p.brand}. Produit neuf, garantie officielle, livraison partout au Maroc.`,
-        description: `Découvrez le ${p.name.toLowerCase()} ${p.brand}, alliant performance, fiabilité et design.\n\nIdéal pour les foyers marocains, il bénéficie de la garantie constructeur et d'un service après-vente assuré par Mega Electro.`,
+        description: `Découvrez le ${p.name.toLowerCase()} ${p.brand}, alliant performance, fiabilité et design.\n\nIdéal pour les foyers marocains, il bénéficie de la garantie constructeur et d'un service après-vente assuré par Palas Electro.`,
         price: p.price * 100,
         compareAtPrice: p.compare ? p.compare * 100 : undefined,
         costPrice: Math.round(p.price * 0.78) * 100,

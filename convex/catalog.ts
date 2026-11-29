@@ -1,7 +1,8 @@
 import { v } from "convex/values";
 import type { Doc } from "./_generated/dataModel";
 import { query, type QueryCtx } from "./_generated/server";
-import { makeCardLoader, normalize } from "./lib/products";
+import { makeCardLoader } from "./lib/products";
+import { matchScore, parseQuery, productHaystack, type SearchTerm } from "./lib/search";
 import { seoOut } from "./lib/seo";
 import { readSettings } from "./lib/settings";
 
@@ -64,6 +65,8 @@ export const navCategories = query({
       icon: c.icon ?? null,
       imageKey: c.imageKey ?? null,
       imageAlt: c.seo?.imageAlt ?? null,
+      /** A buying guide (long SEO text) is published under this category's grid. */
+      hasGuide: Boolean(c.seo?.longDescription?.trim()),
       children: all
         .filter((ch) => ch.parentId === c._id)
         .sort(byPositionThenName)
@@ -194,7 +197,7 @@ type Filters = {
   categoryIds?: Set<string>;
   brandId?: string;
   brandIds?: Set<string>;
-  terms?: string[];
+  terms?: SearchTerm[];
   minPrice?: number;
   maxPrice?: number;
   inStock?: boolean;
@@ -209,11 +212,13 @@ function matches(p: Doc<"products">, f: Filters) {
   if (f.onSale && p.compareAtPrice == null) return false;
   if (f.minPrice != null && p.price < f.minPrice) return false;
   if (f.maxPrice != null && p.price > f.maxPrice) return false;
-  if (f.terms?.length && !f.terms.every((t) => p.searchText.includes(t))) return false;
+  if (f.terms?.length && !matchScore(productHaystack(p), f.terms)) return false;
   return true;
 }
 
-const searchTerms = (q?: string) => (q ? normalize(q).split(/\s+/).filter(Boolean).slice(0, 6) : undefined);
+/** Synonym- and typo-aware terms (see lib/search.ts). */
+const searchTerms = (q?: string) => parseQuery(q);
+const relevance = (p: Doc<"products">, terms: SearchTerm[] | undefined) => (terms?.length ? matchScore(productHaystack(p), terms) : 0);
 
 export const listProducts = query({
   args: listingArgs,
@@ -234,6 +239,8 @@ export const listProducts = query({
     // Facets ignore the brand and price filters so users can multi-select brands
     const facetSet = all.filter((p) => matches(p, base));
 
+    const scores = new Map(base.terms?.length ? filtered.map((p) => [p._id as string, relevance(p, base.terms)]) : []);
+    const score = (p: Doc<"products">) => scores.get(p._id) ?? 0;
     const sorted = filtered.sort((x, y) => {
       switch (a.sort) {
         case "nouveautes":
@@ -245,7 +252,8 @@ export const listProducts = query({
         case "meilleures-ventes":
           return y.salesCount - x.salesCount || y._creationTime - x._creationTime;
         default:
-          return Number(y.isFeatured) - Number(x.isFeatured) || y.salesCount - x.salesCount || y._creationTime - x._creationTime;
+          // With a search query, exact matches come before typo-tolerant ones.
+          return score(y) - score(x) || Number(y.isFeatured) - Number(x.isFeatured) || y.salesCount - x.salesCount || y._creationTime - x._creationTime;
       }
     });
 
@@ -276,8 +284,10 @@ export const searchSuggestions = query({
   handler: async (ctx, { q }) => {
     const terms = searchTerms(q);
     const list = (await activeProducts(ctx))
-      .filter((p) => matches(p, { terms }))
-      .sort((a, b) => b.salesCount - a.salesCount)
+      .map((p) => ({ p, score: relevance(p, terms) }))
+      .filter((r) => r.score > 0)
+      .sort((a, b) => b.score - a.score || b.p.salesCount - a.p.salesCount)
+      .map((r) => r.p)
       .slice(0, 6);
     return Promise.all(
       list.map(async (p) => {

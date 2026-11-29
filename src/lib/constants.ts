@@ -1,6 +1,6 @@
 import type { OrderStatus } from "@/lib/types";
 
-export const SITE_NAME = "Mega Electro";
+export const SITE_NAME = "Palas Electro";
 
 /** Main Moroccan cities offered at checkout (free text is also accepted). */
 export const MOROCCAN_CITIES = [
@@ -50,4 +50,4 @@ export const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 export const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/avif"] as const;
 
 /** Cookie letting the confirmation page show full details only to the buyer: "<number>.<token>". */
-export const LAST_ORDER_COOKIE = "me_last_order";
+export const LAST_ORDER_COOKIE = "pe_last_order";

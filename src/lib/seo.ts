@@ -10,7 +10,7 @@ export const DEFAULT_DESCRIPTION = DEFAULT_SEO.defaultDescription;
 export const FALLBACK_OG_PATH = "/og";
 
 /** Public origin used in canonicals, sitemaps and JSON-LD (Admin → SEO override, else NEXT_PUBLIC_SITE_URL). */
-const LIVE_URL = "https://www.mega-electro.ma";
+const LIVE_URL = "https://www.palas-electro.ma";
 
 export function siteBase(seo?: Pick<SeoSettings, "canonicalBaseUrl"> | null) {
   const raw = (seo?.canonicalBaseUrl?.trim() || process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000").replace(/\/+$/, "");
@@ -154,7 +154,7 @@ export function organizationJsonLd(
     "@type": seo.orgType || "OnlineStore",
     "@id": urlFor("/#organization", seo),
     name: seo.siteName || st.storeName,
-    alternateName: "ميغا إلكترو",
+    alternateName: "بالاس إلكترو",
     ...(seo.orgLegalName ? { legalName: seo.orgLegalName } : {}),
     ...(seo.orgDescription ? { description: seo.orgDescription } : {}),
     url: urlFor("/", seo),
@@ -188,7 +188,7 @@ export function websiteJsonLd(seo: SeoSettings): JsonLd {
     "@type": "WebSite",
     "@id": urlFor("/#website", seo),
     name: seo.siteName,
-    alternateName: "ميغا إلكترو",
+    alternateName: "بالاس إلكترو",
     url: urlFor("/", seo),
     inLanguage: ["fr-MA", "ar-MA"],
     publisher: { "@id": urlFor("/#organization", seo) },

@@ -10,13 +10,13 @@ export const dynamic = "force-static";
 export function GET() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: 80, background: "#0f172a", color: "#f8fafc" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: 80, background: "#142b50", color: "#f8fafc" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-          <svg width="96" height="96" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#ffffff" /><path d="M15 45V20l17 17 17-17v25" fill="none" stroke="#0f172a" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" /><circle cx="32" cy="45" r="4.5" fill="#f97316" /></svg>
-          <div style={{ fontSize: 72, fontWeight: 800, letterSpacing: -2 }}>Mega Electro</div>
+          <svg width="96" height="96" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#ffffff" /><path d="M22 47V17h11.5a10 10 0 0 1 0 20H22" fill="none" stroke="#142b50" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" /><circle cx="44.5" cy="46.5" r="4.5" fill="#f59e0b" /></svg>
+          <div style={{ fontSize: 72, fontWeight: 800, letterSpacing: -2 }}>Palas Electro</div>
         </div>
-        <div style={{ fontSize: 44, marginTop: 40, maxWidth: 900, lineHeight: 1.2 }}>Équipez votre maison autrement.</div>
-        <div style={{ fontSize: 28, marginTop: 28, color: "#f97316" }}>Livraison partout au Maroc, paiement à la livraison</div>
+        <div style={{ fontSize: 44, marginTop: 40, maxWidth: 900, lineHeight: 1.2 }}>Équipez votre maison au meilleur prix</div>
+        <div style={{ fontSize: 28, marginTop: 28, color: "#f59e0b" }}>Électroménager & high-tech au Maroc</div>
       </div>
     ),
     size,

@@ -9,7 +9,7 @@ export default async function AuthLayout({ children }: LayoutProps<"/[lang]">) {
         <Logo tone="inverse" className="relative w-fit" />
         <div className="relative space-y-3">
           <p className="max-w-md font-heading text-5xl font-extrabold leading-[1.05] tracking-[-0.03em]">{t.auth.asideTitle}</p>
-          <p className="text-ink-foreground/70">{[t.trust.deliveryTitle, t.trust.codTitle, t.trust.warrantyTitle].join(t.meta.languageName === "Français" ? ", " : "، ")}</p>
+          <p className="text-ink-foreground/70">{[t.trust.deliveryTitle, t.trust.warrantyTitle, t.trust.supportTitle].join(t.meta.languageName === "Français" ? ", " : "، ")}</p>
         </div>
       </div>
       <div className="flex flex-col items-center justify-center p-6">

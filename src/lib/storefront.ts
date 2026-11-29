@@ -7,9 +7,11 @@ export const HOME_SECTIONS = [
   { key: "bestSellers", label: "Meilleures ventes (ventes réelles)" },
   { key: "deals", label: "Bonnes affaires (prix barrés)" },
   { key: "newArrivals", label: "Nouveautés" },
-  { key: "featured", label: "Produits mis en avant" },
+  { key: "featured", label: "Produits recommandés" },
+  { key: "kitchen", label: "Électroménager pour votre cuisine" },
   { key: "collections", label: "Collections saisonnières" },
-  { key: "brands", label: "Marques" },
+  { key: "brands", label: "Grandes marques" },
+  { key: "guides", label: "Guides d'achat (catégories avec guide publié)" },
   { key: "service", label: "Confiance et service client" },
   { key: "seo", label: "Texte de présentation (SEO)" },
 ] as const;

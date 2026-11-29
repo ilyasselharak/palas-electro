@@ -16,7 +16,8 @@
   --color-brass-foreground: var(--brass-foreground);
   --color-success: var(--success);
   --color-success-strong: var(--success-strong);
-  --color-orange-strong: var(--orange-strong);
+  --color-brand-strong: var(--brand-strong);
+  --color-promo: var(--promo);
   --shadow-card: var(--shadow-card);
   --shadow-lift: var(--shadow-lift);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -57,91 +58,96 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* ─── Mega Electro brand tokens ────────────────────────────
-   Midnight navy carries text, the header strip, hero and footer. Orange is
-   reserved for buying actions (add to cart, main CTA, discount tags, cart count)
-   and is paired with navy text: white on #F97316 fails WCAG contrast.
-   Green means "available" and WhatsApp. Cool slate canvas, white product cards.
-   --brass is the legacy name of the accent, kept so older components follow it. */
+/* ─── Palas Electro brand tokens ───────────────────────────
+   Design system: design-system/palas-electro/MASTER.md (Minimal / Swiss, subtle motion).
+   Navy #142B50 carries the header strip, hero, footer and headings' weight.
+   Blue #2563EB is the action colour (add to cart, main CTA, links): white on it is 5.2:1.
+   Amber #F59E0B is promotional only (discount tags, promo banners) and ALWAYS takes dark text:
+   white on amber is 2.1:1 and fails WCAG.
+   Green means "available" and WhatsApp. Cool #F5F7FA canvas, white cards, #111827 text.
+   --orange / --brass are legacy names kept so older components and the admin colour override
+   (Admin → Vitrine) still work: --orange is the action colour, --brass the promo colour. */
 :root {
-  --navy: #0f172a;
-  --orange: #f97316;
-  --orange-strong: #c2410c; /* orange text on white (5.2:1) */
-  --background: #f1f5f9;
-  --foreground: #0f172a;
+  --navy: #142b50;
+  --orange: #2563eb;
+  --promo: #f59e0b;
+  --brand-strong: #1d4ed8; /* blue text and icons on white (6.7:1) */
+  --background: #f5f7fa;
+  --foreground: #111827;
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #111827;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
+  --popover-foreground: #111827;
   --primary: var(--orange);
-  --primary-foreground: #0f172a;
-  --secondary: #e2e8f0;
-  --secondary-foreground: #0f172a;
-  --muted: #f1f5f9;
-  --muted-foreground: #475569;
-  --accent: #fff1e6;
-  --accent-foreground: #9a3412;
+  --primary-foreground: #ffffff;
+  --secondary: #e8edf4;
+  --secondary-foreground: #142b50;
+  --muted: #eef2f7;
+  --muted-foreground: #4b5563;
+  --accent: #eaf1ff;
+  --accent-foreground: #1e3a8a;
   --ink: var(--navy);
   --ink-foreground: #f8fafc;
-  --brass: var(--orange);
-  --brass-foreground: #0f172a;
+  --brass: var(--promo);
+  --brass-foreground: #111827;
   --success: #16a34a;
   --success-strong: #15803d; /* green text and the WhatsApp button (white label, 5:1) */
   --destructive: #dc2626;
-  --border: #e2e8f0;
+  --border: #e3e8ef;
   --input: #cbd5e1;
-  --ring: #ea580c;
-  --chart-1: #f97316;
-  --chart-2: #0f172a;
+  --ring: #2563eb;
+  --chart-1: #2563eb;
+  --chart-2: #142b50;
   --chart-3: #16a34a;
-  --chart-4: #64748b;
+  --chart-4: #f59e0b;
   --chart-5: #dc2626;
   --radius: 0.75rem;
-  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px -8px rgb(15 23 42 / 0.10);
-  --shadow-lift: 0 2px 4px rgb(15 23 42 / 0.04), 0 16px 32px -16px rgb(15 23 42 / 0.22);
+  --shadow-card: 0 1px 2px rgb(20 43 80 / 0.04), 0 4px 16px -8px rgb(20 43 80 / 0.10);
+  --shadow-lift: 0 2px 4px rgb(20 43 80 / 0.05), 0 16px 32px -16px rgb(20 43 80 / 0.24);
   --sidebar: #ffffff;
-  --sidebar-foreground: #0f172a;
+  --sidebar-foreground: #111827;
   --sidebar-primary: var(--orange);
-  --sidebar-primary-foreground: #0f172a;
-  --sidebar-accent: #f1f5f9;
-  --sidebar-accent-foreground: #0f172a;
-  --sidebar-border: #e2e8f0;
-  --sidebar-ring: #ea580c;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eef2f7;
+  --sidebar-accent-foreground: #142b50;
+  --sidebar-border: #e3e8ef;
+  --sidebar-ring: #2563eb;
 }
 
 .dark {
-  --background: #0b1120;
-  --foreground: #e2e8f0;
-  --card: #111a2e;
-  --card-foreground: #e2e8f0;
-  --popover: #111a2e;
-  --popover-foreground: #e2e8f0;
-  --primary: #fb923c;
-  --primary-foreground: #0f172a;
-  --secondary: #1e293b;
-  --secondary-foreground: #e2e8f0;
-  --muted: #1e293b;
-  --muted-foreground: #94a3b8;
-  --accent: #2a1a10;
-  --accent-foreground: #fdba74;
-  --ink: #020617;
+  --background: #0a1528;
+  --foreground: #e5e7eb;
+  --card: #10203b;
+  --card-foreground: #e5e7eb;
+  --popover: #10203b;
+  --popover-foreground: #e5e7eb;
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+  --secondary: #1b2d4d;
+  --secondary-foreground: #e5e7eb;
+  --muted: #1b2d4d;
+  --muted-foreground: #9ca3af;
+  --accent: #142a52;
+  --accent-foreground: #bfdbfe;
+  --brand-strong: #93c5fd;
+  --ink: #050d1c;
   --ink-foreground: #f8fafc;
-  --brass: #fb923c;
-  --brass-foreground: #0f172a;
+  --brass: #fbbf24;
+  --brass-foreground: #111827;
   --success: #22c55e;
   --success-strong: #16a34a;
   --destructive: #f87171;
   --border: rgb(255 255 255 / 10%);
   --input: rgb(255 255 255 / 16%);
-  --ring: #fb923c;
-  --sidebar: #0b1120;
-  --sidebar-foreground: #e2e8f0;
-  --sidebar-primary: #fb923c;
-  --sidebar-primary-foreground: #0f172a;
-  --sidebar-accent: #1e293b;
-  --sidebar-accent-foreground: #e2e8f0;
+  --ring: #60a5fa;
+  --sidebar: #0a1528;
+  --sidebar-foreground: #e5e7eb;
+  --sidebar-primary: #3b82f6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1b2d4d;
+  --sidebar-accent-foreground: #e5e7eb;
   --sidebar-border: rgb(255 255 255 / 10%);
-  --sidebar-ring: #fb923c;
+  --sidebar-ring: #60a5fa;
 }
 
 @layer base {
@@ -163,7 +169,7 @@
     @apply font-heading tracking-tight;
   }
   ::selection {
-    background: color-mix(in oklch, var(--orange) 30%, transparent);
+    background: color-mix(in oklch, var(--orange) 22%, transparent);
   }
   :focus-visible {
     outline: 2px solid var(--ring);
@@ -202,7 +208,7 @@
 .prose-store h2, .prose-store h3 { @apply mt-6 mb-3 font-semibold text-foreground; }
 
 /* ─── Arabic (RTL) ─────────────────────────────────────────
-   Cairo for body and headings; Latin words (brands, models) fall back to Inter. Letter-spacing breaks joined Arabic letterforms. */
+   Cairo for body and headings; Latin words (brands, models) fall back to Manrope. Letter-spacing breaks joined Arabic letterforms. */
 html:lang(ar) {
   font-family: var(--font-arabic), var(--font-body), ui-sans-serif, system-ui, sans-serif;
 }

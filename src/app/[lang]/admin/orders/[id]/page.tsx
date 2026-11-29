@@ -90,13 +90,13 @@ export default async function OrderDetailPage({ params }: PageProps<"/[lang]/adm
             </CardHeader>
             <CardContent className="space-y-3 text-sm">
               <p className="flex items-center gap-2.5"><User className="size-4 text-muted-foreground" /> {order.fullName}</p>
-              <p className="flex items-center gap-2.5"><Phone className="size-4 text-muted-foreground" /> <a href={`tel:${order.phone}`} className="font-mono text-orange-strong hover:underline">{order.phone}</a></p>
+              <p className="flex items-center gap-2.5"><Phone className="size-4 text-muted-foreground" /> <a href={`tel:${order.phone}`} className="font-mono text-brand-strong hover:underline">{order.phone}</a></p>
               <p className="flex items-start gap-2.5"><MapPin className="mt-0.5 size-4 text-muted-foreground" /> <span>{order.address}<br /><strong>{order.city}</strong></span></p>
               {order.email ? <p className="text-muted-foreground">{order.email}</p> : null}
               {order.user ? <p className="text-xs text-muted-foreground">Compte : {order.user.email}</p> : <p className="text-xs text-muted-foreground">Commande invité</p>}
               <div className="flex gap-2 pt-2">
                 <a href={`tel:${order.phone}`} className="flex flex-1 items-center justify-center gap-2 rounded-lg border py-2 text-sm font-medium hover:bg-muted"><Phone className="size-4" /> Appeler</a>
-                <a href={`https://wa.me/${waPhone}?text=${encodeURIComponent(`Bonjour ${order.fullName}, Mega Electro vous contacte au sujet de votre commande ${order.number}.`)}`} target="_blank" rel="noopener noreferrer" className="flex flex-1 items-center justify-center gap-2 rounded-lg border py-2 text-sm font-medium text-[#128C7E] hover:bg-muted"><MessageCircle className="size-4" /> WhatsApp</a>
+                <a href={`https://wa.me/${waPhone}?text=${encodeURIComponent(`Bonjour ${order.fullName}, Palas Electro vous contacte au sujet de votre commande ${order.number}.`)}`} target="_blank" rel="noopener noreferrer" className="flex flex-1 items-center justify-center gap-2 rounded-lg border py-2 text-sm font-medium text-[#128C7E] hover:bg-muted"><MessageCircle className="size-4" /> WhatsApp</a>
               </div>
             </CardContent>
           </Card>

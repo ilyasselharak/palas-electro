@@ -175,7 +175,7 @@ export function ActiveFilters({ brands }: { brands: { slug: string; name: string
           {c.label} <X className="size-3" aria-hidden />
         </button>
       ))}
-      <button type="button" onClick={() => update(Object.fromEntries(FILTER_KEYS.map((k) => [k, null])))} className="h-8 px-1 text-xs font-medium text-orange-strong hover:underline">
+      <button type="button" onClick={() => update(Object.fromEntries(FILTER_KEYS.map((k) => [k, null])))} className="h-8 px-1 text-xs font-medium text-brand-strong hover:underline">
         {t.listing.clearAll}
       </button>
     </div>

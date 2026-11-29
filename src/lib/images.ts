@@ -1,7 +1,7 @@
 /**
  * Image URL helpers — safe for both server and client.
  *
- * Images live on Cloudinary; `key` is the public_id (e.g. "mega-electro/products/abc123").
+ * Images live on Cloudinary; `key` is the public_id (e.g. "palas-electro/products/abc123").
  * Cloudinary resizes on the fly and serves AVIF/WebP depending on the browser (f_auto).
  */
 const CLOUD = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME ?? "";

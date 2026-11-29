@@ -73,15 +73,15 @@ export type SeoSettingsValues = {
 };
 
 /**
- * Defaults reproduce what the site already published before the SEO module existed.
- * Shipping/return values match the "Livraison & retours" page (24–72 h, 7 days). Return fees and
- * method are left empty because the published policy does not state them yet.
+ * Palas Electro defaults. Shipping and return structured data are OFF until the owner confirms
+ * delivery times and the return window in Admin → SEO (Google shows them as merchant policy, so
+ * they must never be guessed).
  */
 export const DEFAULT_SEO: SeoSettingsValues = {
-  siteName: "Mega Electro",
-  defaultTitle: "Mega Electro — Électroménager au Maroc, livraison partout",
+  siteName: "Palas Electro",
+  defaultTitle: "Palas Electro — Électroménager & high-tech au Maroc",
   defaultDescription:
-    "Mega Electro, votre boutique d'électroménager au Maroc : réfrigérateurs, machines à laver, cuisinières, climatiseurs et petit électroménager des meilleures marques. Livraison partout au Maroc et paiement à la livraison.",
+    "Palas Electro, votre boutique d'électroménager au Maroc : réfrigérateurs, machines à laver, cuisinières, climatiseurs et petit électroménager des meilleures marques. Prix en dirhams, conseil par téléphone et WhatsApp.",
   defaultKeywords: "",
   canonicalBaseUrl: "",
   robotsIndex: true,
@@ -130,13 +130,13 @@ export const DEFAULT_SEO: SeoSettingsValues = {
   sdBreadcrumbs: true,
   sdProduct: true,
   sdItemList: true,
-  sdShipping: true,
+  sdShipping: false,
   shippingHandlingMin: 0,
   shippingHandlingMax: 1,
   shippingTransitMin: 1,
   shippingTransitMax: 3,
-  sdReturnPolicy: true,
-  returnDays: 7,
+  sdReturnPolicy: false,
+  returnDays: 0,
   returnFees: "",
   returnMethod: "",
 };

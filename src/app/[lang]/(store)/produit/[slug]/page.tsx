@@ -89,7 +89,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/produit
 
   const facts = [
     { icon: Truck, label: freeShipping ? t.product.freeDelivery : t.trust.deliveryTitle, hint: freeShipping ? null : t.product.deliveryByCity },
-    { icon: Wallet, label: t.product.cod, hint: t.trust.codText },
+    ...(settings.codEnabled ? [{ icon: Wallet, label: t.product.cod, hint: t.trust.codText }] : []),
     { icon: ShieldCheck, label: warranty, hint: t.trust.warrantyTitle },
     ...(seo.returnDays > 0 ? [{ icon: RotateCcw, label: fmt(t.product.returns, { days: seo.returnDays }), hint: null }] : []),
   ];
@@ -129,7 +129,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/produit
           <div className="space-y-6">
             <div className="space-y-2">
               {product.brand ? (
-                <Link href={`/marque/${product.brand.slug}`} className="text-sm font-semibold text-orange-strong hover:underline" title={fmt(t.product.viewBrand, { brand: product.brand.name })}>
+                <Link href={`/marque/${product.brand.slug}`} className="text-sm font-semibold text-brand-strong hover:underline" title={fmt(t.product.viewBrand, { brand: product.brand.name })}>
                   {product.brand.name}
                 </Link>
               ) : null}
@@ -167,7 +167,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/produit
             <ul className="divide-y overflow-hidden rounded-xl bg-card shadow-card ring-1 ring-border/70" aria-label={t.product.keyFacts}>
               {facts.map(({ icon: Icon, label, hint }) => (
                 <li key={label} className="flex items-center gap-3 px-4 py-3">
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent text-orange-strong"><Icon className="size-4.5" strokeWidth={1.9} aria-hidden /></span>
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent text-brand-strong"><Icon className="size-4.5" strokeWidth={1.9} aria-hidden /></span>
                   <span className="min-w-0 text-sm">
                     <span className="block font-medium">{label}</span>
                     {hint ? <span className="block text-xs text-muted-foreground">{hint}</span> : null}
@@ -210,8 +210,8 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/produit
                 <AccordionContent className="prose-store">
                   <p>{t.product.deliveryText}</p>
                   {settings.freeShippingThreshold > 0 ? <p>{fmt(t.product.deliveryFreeText, { amount: price(settings.freeShippingThreshold) })}</p> : null}
-                  <p>{t.product.codText}</p>
-                  <p><Link href="/livraison-retours" className="font-medium text-orange-strong hover:underline">{t.footer.shipping}</Link></p>
+                  {settings.codEnabled ? <p>{t.product.codText}</p> : null}
+                  <p><Link href="/livraison-retours" className="font-medium text-brand-strong hover:underline">{t.footer.shipping}</Link></p>
                 </AccordionContent>
               </AccordionItem>
             </Accordion>

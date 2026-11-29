@@ -12,7 +12,7 @@ import type { ProductStatus } from "@/lib/types";
 import { ok, toActionError, UserFacingError, type ActionResult } from "./result";
 
 const cents = (v: number | null | undefined) => (v == null || v === 0 ? null : toCentimes(v));
-const IMAGE_PREFIX = "mega-electro/products/";
+const IMAGE_PREFIX = "palas-electro/products/";
 
 export async function saveProduct(id: string | null, input: ProductFormInput): Promise<ActionResult<{ id: string; slug: string }>> {
   try {

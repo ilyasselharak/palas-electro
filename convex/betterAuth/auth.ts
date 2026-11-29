@@ -15,7 +15,7 @@ export const authComponent = createClient<DataModel, typeof schema>(components.b
 
 export const createAuthOptions = (ctx: GenericCtx<DataModel>) =>
   ({
-    appName: "Mega Electro",
+    appName: "Palas Electro",
     baseURL: process.env.SITE_URL,
     secret: process.env.BETTER_AUTH_SECRET,
     trustedOrigins: [

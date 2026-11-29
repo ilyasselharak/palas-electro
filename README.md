@@ -1,8 +1,25 @@
-# Mega Electro — Ecommerce platform
+# Palas Electro — Ecommerce platform
 
 Moroccan home-appliance store: customer storefront (French, MAD, cash on delivery) + full administration dashboard.
 
 **Stack:** Next.js 16 (App Router, Turbopack) · React 19 · TypeScript strict · Tailwind CSS 4 · shadcn/ui · Convex (database, server functions, crons) · Better Auth (inside Convex) · Cloudinary · React Hook Form + Zod · TanStack Query · Zustand.
+
+---
+
+## Before launch: Palas Electro checklist
+
+This project started from the Mega Electro codebase and was rebranded and redesigned for Palas Electro.
+Nothing below may be guessed: every item is a business fact the owner must confirm.
+
+1. **Own Convex deployment** — run `npx convex dev` here to create a *new* project. Never point this app at another store's deployment.
+2. **Admin → Paramètres:** phone, WhatsApp number, email, address (defaults are placeholders), announcement bar text.
+3. **Admin → Livraison:** delivery zones, fees per city, free-shipping threshold, cash on delivery on/off.
+4. **Policy pages** (`src/lib/content/pages.ts`): search for `[À COMPLÉTER]` / `[يُستكمل]` — delivery times, return window, payment methods, opening hours, company legal details, CNDP number.
+5. **Admin → SEO:** canonical domain (`src/lib/seo.ts` `LIVE_URL` assumes `www.palas-electro.ma`), then enable shipping / return-policy structured data only once delivery times and the return window are confirmed (both are **off** by default).
+6. **Catalogue:** add a `Modèle` (or `Référence`) spec row to products so cards show brand · model; publish a category long description to make it appear in the homepage *Guides d'achat*.
+7. `convex/electrodarna.ts` is Mega Electro's optional catalogue sync from Electro Darna; it stays inactive unless `ELECTRODARNA_API_*` is set.
+
+Design system: `design-system/palas-electro/MASTER.md` (tokens in `src/app/globals.css`).
 
 ---
 
@@ -15,7 +32,7 @@ npx convex dev                # links/creates the Convex deployment, writes CONV
 npx convex env set BETTER_AUTH_SECRET "$(openssl rand -base64 32)"
 npx convex env set SITE_URL http://localhost:3000
 npx convex env set CLOUDINARY_CLOUD_NAME …   # + CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET
-npm run seed -- '{"adminEmail":"admin@mega-electro.ma","adminPassword":"…","demo":true}'
+npm run seed -- '{"adminEmail":"admin@palas-electro.ma","adminPassword":"…","demo":true}'
 npm run dev                   # http://localhost:3000 (keep `npx convex dev` running in another terminal)
 ```
 
@@ -98,7 +115,7 @@ src/app/api                 Auth, uploads, search suggestions
 2. Next.js env: `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`.
 3. Convex env (used to clone Electro Darna images and seed demo images): `npx convex env set CLOUDINARY_CLOUD_NAME …` (and the key and secret).
 
-Upload flow: the browser asks `/api/admin/uploads` for a signature (staff only), then posts the file straight to Cloudinary into `mega-electro/<products|categories|brands>`. The stored key is the Cloudinary `public_id`; URLs use `f_auto,q_auto` resizing, which serves AVIF or WebP. Images removed from a product, category or brand are deleted from Cloudinary when it is saved.
+Upload flow: the browser asks `/api/admin/uploads` for a signature (staff only), then posts the file straight to Cloudinary into `palas-electro/<products|categories|brands>`. The stored key is the Cloudinary `public_id`; URLs use `f_auto,q_auto` resizing, which serves AVIF or WebP. Images removed from a product, category or brand are deleted from Cloudinary when it is saved.
 
 ## Electro Darna link
 
@@ -114,8 +131,8 @@ Vercel (or any Node.js 20.9+ host that supports Next.js 16).
 2. Set the Vercel build command to `npx convex deploy --cmd 'npm run build'`: it deploys the Convex functions and sets `NEXT_PUBLIC_CONVEX_URL` for the build. Also set `NEXT_PUBLIC_CONVEX_SITE_URL`, `NEXT_PUBLIC_SITE_URL` and the Cloudinary variables in Vercel.
 3. On the production Convex deployment set `BETTER_AUTH_SECRET` (new value), `SITE_URL` (public URL), the Cloudinary and Electro Darna variables (`npx convex env set NAME value --prod`).
 4. Seed once: `npx convex run seed:run '{"adminEmail":"…","adminPassword":"…","demo":false}' --prod`.
-5. **Cloudflare DNS/CDN (optional):** proxy `mega-electro.ma` through Cloudflare (orange cloud), use SSL mode *Full (strict)*, and leave HTML uncached at the edge unless you add cache rules. Static assets under `/_next/static` are immutable.
-6. Submit `https://mega-electro.ma/sitemap.xml` in Google Search Console.
+5. **Cloudflare DNS/CDN (optional):** proxy `palas-electro.ma` through Cloudflare (orange cloud), use SSL mode *Full (strict)*, and leave HTML uncached at the edge unless you add cache rules. Static assets under `/_next/static` are immutable.
+6. Submit `https://palas-electro.ma/sitemap.xml` in Google Search Console.
 
 ---
 

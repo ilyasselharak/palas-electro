@@ -58,7 +58,7 @@ export function WishlistProducts() {
   if (!ids.length || !data?.length) {
     return (
       <div className="flex flex-col items-center gap-3 rounded-2xl bg-card px-6 py-16 text-center shadow-card ring-1 ring-border/70">
-        <span className="flex size-14 items-center justify-center rounded-full bg-accent text-orange-strong"><Heart className="size-6" aria-hidden /></span>
+        <span className="flex size-14 items-center justify-center rounded-full bg-accent text-brand-strong"><Heart className="size-6" aria-hidden /></span>
         <p className="text-lg font-bold">{t.wishlist.empty}</p>
         <p className="max-w-sm text-sm leading-6 text-muted-foreground">{t.wishlist.emptyText}</p>
         <Button asChild className="mt-2 h-12 rounded-xl px-6 font-bold"><Link href="/recherche">{t.home.heroShop}</Link></Button>

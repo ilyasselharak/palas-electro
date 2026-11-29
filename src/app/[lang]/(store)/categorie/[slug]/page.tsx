@@ -96,13 +96,13 @@ export default async function CategoryPage({ params, searchParams }: PageProps<"
 
       {/* SEO copy: only on the first, unfiltered page to avoid duplicate content across pages. */}
       {firstPage && longText ? (
-        <section className="max-w-3xl space-y-4 border-t pt-8">
+        <section id="guide-achat" className="max-w-3xl scroll-mt-28 space-y-4 border-t pt-8">
           <h2 className="text-xl font-bold">{fmt(t.listing.buyingGuide, { name })}</h2>
           {/* Same renderer as product descriptions: ### headings, lists, **bold**, internal links. */}
           <ProductDescription text={longText} />
           {category.parent ? (
             <p className="text-sm text-muted-foreground">
-              {t.listing.seeAlso} : <Link href={`/categorie/${category.parent.slug}`} className="font-medium text-orange-strong hover:underline">{localName(locale, category.parent)}</Link>
+              {t.listing.seeAlso} : <Link href={`/categorie/${category.parent.slug}`} className="font-medium text-brand-strong hover:underline">{localName(locale, category.parent)}</Link>
             </p>
           ) : null}
         </section>

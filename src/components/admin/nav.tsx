@@ -37,7 +37,7 @@ export function AdminNav({ pendingOrders, isAdmin, onNavigate }: { pendingOrders
               active ? "bg-sidebar-accent text-sidebar-accent-foreground" : "text-sidebar-foreground/70 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground",
             )}
           >
-            <Icon className={cn("size-4.5", active && "text-orange-strong")} />
+            <Icon className={cn("size-4.5", active && "text-brand-strong")} />
             <span className="flex-1">{label}</span>
             {badge === "pending" && pendingOrders > 0 ? (
               <span className="rounded-full bg-brass px-2 py-0.5 text-[11px] font-bold text-brass-foreground">{pendingOrders}</span>
@@ -49,7 +49,7 @@ export function AdminNav({ pendingOrders, isAdmin, onNavigate }: { pendingOrders
         <Link href="/" target="_blank" className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-sidebar-foreground/70 hover:bg-sidebar-accent/60">
           <ExternalLink className="size-4.5" /> Voir la boutique
         </Link>
-        <span className="flex items-center gap-3 px-3 py-2 text-xs text-muted-foreground"><Boxes className="size-4" /> Mega Electro Admin</span>
+        <span className="flex items-center gap-3 px-3 py-2 text-xs text-muted-foreground"><Boxes className="size-4" /> Palas Electro Admin</span>
       </div>
     </nav>
   );

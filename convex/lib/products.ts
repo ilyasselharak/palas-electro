@@ -22,6 +22,12 @@ export async function refreshSearchText(ctx: MutationCtx, products: Doc<"product
 }
 
 /** Card shape shared by every product listing. */
+/** Model reference from the specs table ("Modèle", "Référence", "Model"), never the internal SKU. */
+const MODEL_LABEL = /^(mod[eè]le|r[ée]f[ée]rence|model|ref\.?)$/i;
+export function productModel(specs: { label: string; value: string }[]) {
+  return specs.find((s) => MODEL_LABEL.test(s.label.trim()))?.value.trim() || null;
+}
+
 export function makeCardLoader(ctx: Ctx) {
   const brands = new Map<string, Doc<"brands"> | null>();
   return async (p: Doc<"products">) => {
@@ -41,6 +47,7 @@ export function makeCardLoader(ctx: Ctx) {
       isFeatured: p.isFeatured,
       createdAt: p._creationTime,
       brand: brand ? { name: brand.name, slug: brand.slug } : null,
+      model: productModel(p.specs),
       images: p.images.slice(0, 2).map((i) => ({ key: i.key, alt: i.alt ?? null, altAr: i.altAr ?? null, width: i.width ?? null, height: i.height ?? null })),
     };
   };

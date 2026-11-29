@@ -25,7 +25,7 @@ export function WishlistButton({ productId, name, className, size = "sm" }: { pr
       className={cn(
         "flex items-center justify-center rounded-full border bg-card text-foreground/70 transition-colors hover:text-foreground",
         size === "sm" ? "size-9" : "size-12 rounded-xl",
-        saved && "border-orange-strong/30 text-orange-strong hover:text-orange-strong",
+        saved && "border-brand-strong/30 text-brand-strong hover:text-brand-strong",
         className,
       )}
     >

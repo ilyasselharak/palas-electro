@@ -15,7 +15,7 @@ export async function saveCategory(id: string | null, input: CategoryFormInput):
   try {
     await assertStaff();
     const data = categoryFormSchema.parse(input);
-    if (data.imageKey && !data.imageKey.startsWith("mega-electro/categories/")) throw new UserFacingError("Image invalide.");
+    if (data.imageKey && !data.imageKey.startsWith("palas-electro/categories/")) throw new UserFacingError("Image invalide.");
     const res = await fetchAuthMutation(api.taxonomy.saveCategory, {
       id,
       data: {
@@ -58,7 +58,7 @@ export async function saveBrand(id: string | null, input: BrandFormInput): Promi
   try {
     await assertStaff();
     const data = brandFormSchema.parse(input);
-    if (data.logoKey && !data.logoKey.startsWith("mega-electro/brands/")) throw new UserFacingError("Image invalide.");
+    if (data.logoKey && !data.logoKey.startsWith("palas-electro/brands/")) throw new UserFacingError("Image invalide.");
     const res = await fetchAuthMutation(api.taxonomy.saveBrand, {
       id,
       data: {

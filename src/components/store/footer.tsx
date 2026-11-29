@@ -1,4 +1,4 @@
-import { ChevronDown, Headset, Mail, MapPin, Phone, ShieldCheck, Truck, Wallet } from "lucide-react";
+import { ChevronDown, Headset, Mail, MapPin, Phone, RotateCcw, ShieldCheck, Truck, Wallet } from "lucide-react";
 import { Logo } from "@/components/shared/logo";
 import { LanguageSwitch } from "@/components/store/language-switch";
 import { WhatsAppIcon } from "@/components/store/whatsapp-button";
@@ -10,25 +10,32 @@ import { formatPrice } from "@/lib/money";
 import { getNavCategories } from "@/server/queries/catalog";
 import { getSettings } from "@/server/queries/settings";
 
-/** Store promises, built only from real settings (free-shipping threshold, cash on delivery). */
-export async function TrustBar({ freeShippingThreshold, className }: { freeShippingThreshold: number; className?: string }) {
+/**
+ * Store promises, built only from real settings: the free-shipping threshold and cash on delivery
+ * come from Admin → Livraison; warranty and returns point to the policy page instead of asserting
+ * terms the business has not confirmed.
+ */
+export async function TrustBar({ freeShippingThreshold, codEnabled, className }: { freeShippingThreshold: number; codEnabled: boolean; className?: string }) {
   const locale = await getLocale();
   const t = await getDictionary(locale);
   const items = [
-    { icon: Truck, title: t.trust.deliveryTitle, text: freeShippingThreshold > 0 ? fmt(t.trust.deliveryFree, { amount: formatPrice(freeShippingThreshold, locale) }) : t.trust.deliveryPaid },
-    { icon: Wallet, title: t.trust.codTitle, text: t.trust.codText },
-    { icon: ShieldCheck, title: t.trust.warrantyTitle, text: t.trust.warrantyText },
-    { icon: Headset, title: t.trust.supportTitle, text: t.trust.supportText },
+    { icon: Truck, title: t.trust.deliveryTitle, text: freeShippingThreshold > 0 ? fmt(t.trust.deliveryFree, { amount: formatPrice(freeShippingThreshold, locale) }) : t.trust.deliveryPaid, href: "/livraison-retours" },
+    ...(codEnabled ? [{ icon: Wallet, title: t.trust.codTitle, text: t.trust.codText, href: "/livraison-retours" }] : []),
+    { icon: ShieldCheck, title: t.trust.warrantyTitle, text: t.trust.warrantyText, href: "/livraison-retours" },
+    { icon: RotateCcw, title: t.trust.returnsTitle, text: t.trust.returnsText, href: "/livraison-retours" },
+    { icon: Headset, title: t.trust.supportTitle, text: t.trust.supportText, href: "/contact" },
   ];
   return (
-    <ul className={`grid grid-cols-2 gap-x-4 gap-y-5 lg:grid-cols-4 ${className ?? ""}`}>
-      {items.map(({ icon: Icon, title, text }) => (
-        <li key={title} className="flex items-center gap-3">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent text-orange-strong"><Icon className="size-5" strokeWidth={1.9} aria-hidden /></span>
-          <span className="min-w-0">
-            <span className="block text-sm font-semibold leading-5">{title}</span>
-            <span className="block text-xs leading-5 text-muted-foreground">{text}</span>
-          </span>
+    <ul className={`grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-3 lg:grid-cols-5 ${className ?? ""}`}>
+      {items.map(({ icon: Icon, title, text, href }) => (
+        <li key={title}>
+          <Link href={href} className="group flex min-h-11 items-center gap-3 rounded-lg">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent text-brand-strong"><Icon className="size-5" strokeWidth={1.9} aria-hidden /></span>
+            <span className="min-w-0">
+              <span className="block text-sm font-semibold leading-5 group-hover:underline underline-offset-4">{title}</span>
+              <span className="block text-xs leading-5 text-muted-foreground">{text}</span>
+            </span>
+          </Link>
         </li>
       ))}
     </ul>

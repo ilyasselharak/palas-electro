@@ -15,8 +15,9 @@ import type { ProductCard as ProductCardData } from "@convex/lib/products";
 const LOW_STOCK = 3;
 
 /**
- * The store's price tag: photo on a white stage, brand and name, then one bottom row with the
- * price, a real discount (only when the original price is higher) and the quick add button.
+ * The store's price tag: photo on a fixed square white stage, brand · model, name (2 lines
+ * reserved so cards align), real stock, price with the original price and an amber discount tag
+ * only when the discount is genuine, then a full-width add-to-cart button.
  */
 export function ProductCard({ product, priority }: { product: ProductCardData; priority?: boolean }) {
   const { t, locale } = useI18n();
@@ -47,14 +48,20 @@ export function ProductCard({ product, priority }: { product: ProductCardData; p
           ) : null}
         </Link>
         {off ? (
-          <span dir="ltr" className="price absolute start-2.5 top-2.5 rounded-md bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground sm:start-3 sm:top-3">
+          <span dir="ltr" className="price absolute start-2.5 top-2.5 rounded-md bg-promo px-2 py-0.5 text-xs font-extrabold text-brass-foreground sm:start-3 sm:top-3">
             -{off}%
           </span>
         ) : null}
         <WishlistButton productId={product.id} name={name} className="absolute end-2.5 top-2.5 z-10 sm:end-3 sm:top-3" />
       </div>
       <div className="flex flex-1 flex-col border-t border-border/60 p-3 sm:p-4">
-        {product.brand ? <span className="mb-0.5 truncate text-xs font-semibold capitalize text-muted-foreground">{product.brand.name}</span> : null}
+        {product.brand || product.model ? (
+          <p className="mb-1 flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
+            {product.brand ? <span className="truncate font-bold uppercase tracking-wide text-secondary-foreground">{product.brand.name}</span> : null}
+            {product.brand && product.model ? <span aria-hidden>·</span> : null}
+            {product.model ? <span dir="ltr" className="truncate">{product.model}</span> : null}
+          </p>
+        ) : null}
         <h3 className="line-clamp-2 min-h-10 text-[13.5px] font-medium leading-5 text-foreground sm:text-sm">
           <Link href={`/produit/${product.slug}`} prefetch={false} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
             {name}
@@ -63,11 +70,11 @@ export function ProductCard({ product, priority }: { product: ProductCardData; p
         <p className={cn("mt-2 flex items-center gap-1.5 text-xs font-medium", stock.text)}>
           <span className={cn("size-1.5 shrink-0 rounded-full", stock.tone)} aria-hidden /> {stock.label}
         </p>
-        <div className="mt-auto flex items-end justify-between gap-2 pt-3">
-          <Price price={product.price} compareAtPrice={product.compareAtPrice} size="sm" className="min-w-0" />
-          <div className="relative z-10 shrink-0">
+        <div className="mt-auto pt-3">
+          <Price price={product.price} compareAtPrice={product.compareAtPrice} size="sm" className="min-h-6 min-w-0" />
+          <div className="relative z-10 mt-3">
             <AddToCartButton
-              variant="icon"
+              variant="card"
               product={{ productId: product.id, slug: product.slug, name, price: product.price, imageKey: first?.key ?? null, maxQuantity: product.stock }}
             />
           </div>

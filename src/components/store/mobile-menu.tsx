@@ -52,7 +52,7 @@ export function MobileMenu({ categories, phone }: { categories: MenuCategory[]; 
                     {c.children.map((s) => (
                       <Link key={s.id} href={`/categorie/${s.slug}`} onClick={close} className="block rounded-lg px-3 py-2.5 text-sm hover:bg-muted">{s.label}</Link>
                     ))}
-                    <Link href={`/categorie/${c.slug}`} onClick={close} className="block rounded-lg px-3 py-2.5 text-sm font-medium text-orange-strong">
+                    <Link href={`/categorie/${c.slug}`} onClick={close} className="block rounded-lg px-3 py-2.5 text-sm font-medium text-brand-strong">
                       {fmt(t.header.viewCategory, { name: c.label })}
                     </Link>
                   </AccordionContent>

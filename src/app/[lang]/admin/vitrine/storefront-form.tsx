@@ -93,9 +93,9 @@ export function StorefrontForm({ initial, disabled }: { initial: State; disabled
 
   const accentOk = !s.theme.accent || isHex(s.theme.accent);
   const navyOk = !s.theme.navy || isHex(s.theme.navy);
-  const accent = isHex(s.theme.accent) ? s.theme.accent : "#f97316";
-  const navy = isHex(s.theme.navy) ? s.theme.navy : "#0f172a";
-  const buttonContrast = contrast(accent, navy);
+  const accent = isHex(s.theme.accent) ? s.theme.accent : "#2563eb";
+  const navy = isHex(s.theme.navy) ? s.theme.navy : "#142b50";
+  const buttonContrast = contrast(accent, "#ffffff");
   const navyContrast = contrast(navy, "#ffffff");
 
   return (
@@ -232,7 +232,7 @@ export function StorefrontForm({ initial, disabled }: { initial: State; disabled
       <Card>
         <CardHeader>
           <CardTitle>Couleurs de la marque</CardTitle>
-          <CardDescription>Laisser vide pour garder les couleurs Mega Electro (orange #F97316, bleu nuit #0F172A).</CardDescription>
+          <CardDescription>Laisser vide pour garder les couleurs Palas Electro (bleu action #2563EB, bleu marine #142B50).</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
@@ -241,22 +241,22 @@ export function StorefrontForm({ initial, disabled }: { initial: State; disabled
                 <div className="flex items-center gap-2">
                   <input
                     type="color"
-                    value={isHex(s.theme[k]) ? s.theme[k] : k === "accent" ? "#f97316" : "#0f172a"}
+                    value={isHex(s.theme[k]) ? s.theme[k] : k === "accent" ? "#2563eb" : "#142b50"}
                     onChange={(e) => setS((p) => ({ ...p, theme: { ...p.theme, [k]: e.target.value } }))}
                     className="size-9 shrink-0 cursor-pointer rounded-md border"
                     aria-label="Choisir la couleur"
                   />
-                  <Input value={s.theme[k]} onChange={(e) => setS((p) => ({ ...p, theme: { ...p.theme, [k]: e.target.value } }))} placeholder={k === "accent" ? "#f97316" : "#0f172a"} dir="ltr" className="font-mono" aria-invalid={k === "accent" ? !accentOk : !navyOk} />
+                  <Input value={s.theme[k]} onChange={(e) => setS((p) => ({ ...p, theme: { ...p.theme, [k]: e.target.value } }))} placeholder={k === "accent" ? "#2563eb" : "#142b50"} dir="ltr" className="font-mono" aria-invalid={k === "accent" ? !accentOk : !navyOk} />
                   {s.theme[k] ? <Button type="button" variant="ghost" size="sm" onClick={() => setS((p) => ({ ...p, theme: { ...p.theme, [k]: "" } }))}>Défaut</Button> : null}
                 </div>
               </Field>
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex h-11 items-center rounded-xl px-5 text-sm font-bold" style={{ background: accent, color: navy }}>Ajouter au panier</span>
+            <span className="inline-flex h-11 items-center rounded-xl px-5 text-sm font-bold" style={{ background: accent, color: "#ffffff" }}>Ajouter au panier</span>
             <span className="inline-flex h-11 items-center rounded-xl px-5 text-sm font-semibold text-white" style={{ background: navy }}>En-tête</span>
             <p className={cn("text-xs", buttonContrast < 4.5 || navyContrast < 4.5 ? "font-medium text-destructive" : "text-muted-foreground")}>
-              Contraste bouton {buttonContrast.toFixed(1)}:1, texte blanc sur fond {navyContrast.toFixed(1)}:1
+              Contraste bouton (texte blanc) {buttonContrast.toFixed(1)}:1, texte blanc sur fond {navyContrast.toFixed(1)}:1
               {buttonContrast < 4.5 || navyContrast < 4.5 ? " : insuffisant (4,5:1 minimum), le texte sera difficile à lire." : " : lisible."}
             </p>
           </div>

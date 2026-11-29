@@ -67,7 +67,7 @@ export function MegaMenu({ categories, t, locale }: { categories: MegaCategory[]
                         </li>
                       ))}
                     </ul>
-                    <Link href={`/categorie/${c.slug}`} className="mt-4 inline-block text-sm font-semibold text-orange-strong hover:underline">
+                    <Link href={`/categorie/${c.slug}`} className="mt-4 inline-block text-sm font-semibold text-brand-strong hover:underline">
                       {fmt(t.header.viewCategory, { name: c.label })}
                     </Link>
                   </div>
@@ -82,7 +82,7 @@ export function MegaMenu({ categories, t, locale }: { categories: MegaCategory[]
           </li>
         ))}
         <li className="ms-auto">
-          <Link href="/promotions" className="flex h-12 items-center whitespace-nowrap px-3 text-sm font-semibold text-orange-strong hover:underline">
+          <Link href="/promotions" className="flex h-12 items-center whitespace-nowrap px-3 text-sm font-semibold text-brand-strong hover:underline">
             {t.header.promotions}
           </Link>
         </li>
