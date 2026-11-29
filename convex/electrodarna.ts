@@ -83,9 +83,13 @@ const NAME_RULES: [RegExp, string][] = [
   [/micro[- ]?ondes?/i, "micro-ondes"],
   [/cuisini[èe]re|plaque de cuisson|\bhotte\b/i, "cuisinieres"],
   [/\bfours?\b/i, "fours"],
+  // Fans are sized in inches too ("Ventilateur 18 pouces"): match them before the TV rule.
+  [/ventilateur/i, "petit-electromenager"],
   [/t[ée]l[ée]vis|\bsmart tv\b|\btv\b|\bled\b.*pouces|pouces/i, "televiseurs"],
   [/climatiseur|climatisation|\bsplit\b/i, "climatisation"],
   [/chauffe[- ]?eau|chauffe[- ]bain/i, "chauffe-eau"],
+  // A frying pan ("Poêle 20cm granit") is cookware, not a heating stove.
+  [/po[êe]le\s*\d+\s?cm|po[êe]le.*granit|po[êe]le [àa] frire/i, "fours-et-cuisson"],
   [/chauffage|radiateur|\bpo[êe]le\b|convecteur|mdfa|مدفأة/i, "chauffage"],
   [/distributeur d.eau|fontaine [àa] eau|blender|mixeur|robot|cafeti[èe]re|bouilloire|grille[- ]pain|friteuse|aspirateur|fer [àa] repasser|s[èe]che[- ]cheveux|ventilateur/i, "petit-electromenager"],
 ];
@@ -124,6 +128,32 @@ async function resolveCategory(ctx: MutationCtx, p: Pick<RemoteProduct, "name" |
     updatedAt: Date.now(),
   });
 }
+
+/**
+ * Re-files cloned products whose NAME clearly matches another category (after a rule fix).
+ * Only moves a product when a name rule matches and points elsewhere; dry run by default.
+ *   npx convex run electrodarna:refileByName '{"apply":true}'
+ */
+export const refileByName = internalMutation({
+  args: { apply: v.optional(v.boolean()) },
+  handler: async (ctx, { apply }) => {
+    const moves: { name: string; from: string; to: string }[] = [];
+    for (const product of await ctx.db.query("products").collect()) {
+      if (!product.sourceId) continue;
+      const rule = NAME_RULES.find(([re]) => re.test(product.name));
+      if (!rule) continue;
+      const target = await categoryBySlug(ctx, rule[1]);
+      if (!target || target === product.categoryId) continue;
+      const from = product.categoryId ? (await ctx.db.get(product.categoryId))?.slug ?? "?" : "-";
+      // A product already in a sub-category of the target (e.g. "fours" under "fours-et-cuisson") stays put.
+      const current = product.categoryId ? await ctx.db.get(product.categoryId) : null;
+      if (current?.parentId === target) continue;
+      moves.push({ name: product.name, from, to: rule[1] });
+      if (apply) await ctx.db.patch(product._id, { categoryId: target, searchText: await buildSearchText(ctx, { ...product, categoryId: target }), updatedAt: Date.now() });
+    }
+    return { applied: Boolean(apply), moves };
+  },
+});
 
 /** Puts already-cloned products into a category (for clones made before matching improved). */
 export const recategorize = internalAction({

@@ -62,7 +62,7 @@ const CATEGORY_KEYS = new Set(["nameAr", "description", "metaTitle", "metaDescri
 // Site-wide settings (kind "settings", slug "site-settings"): text and schema type only, mirrors convex/seoBulk.ts.
 const SETTINGS_KEYS = new Set(["canonicalBaseUrl", "defaultTitle", "defaultDescription", "defaultKeywords", "defaultTitleAr", "defaultDescriptionAr", "defaultKeywordsAr", "ogTitle", "ogDescription", "ogTitleAr", "ogDescriptionAr", "orgType", "orgDescription", "homeTitle", "homeDescription", "homeKeywords", "homeH1", "homeSeoHeading", "homeSeoText", "homeOgTitle", "homeOgDescription", "homeTitleAr", "homeDescriptionAr", "homeKeywordsAr", "homeH1Ar", "homeSeoHeadingAr", "homeSeoTextAr", "homeOgTitleAr", "homeOgDescriptionAr"]);
 const SEO_KEYS = new Set(["h1", "keywords", "titleAr", "metaDescriptionAr", "descriptionAr", "shortDescriptionAr", "keywordsAr", "ogTitle", "ogDescription", "longDescription", "imageAlt"]);
-const TITLE_SUFFIX = " | Mega Electro".length; // added by the page template
+const TITLE_SUFFIX = " | Palas Electro".length; // added by the page template
 
 const errors = [];
 const warnings = [];
@@ -77,7 +77,7 @@ function validate(entry) {
   const changes = entry.changes ?? {};
   const allowed = entry.kind === "product" ? PRODUCT_KEYS : entry.kind === "settings" ? SETTINGS_KEYS : CATEGORY_KEYS;
   if (entry.kind === "settings") {
-    // Home and default titles are rendered as-is (no " | Mega Electro" suffix).
+    // Home and default titles are rendered as-is (no " | Palas Electro" suffix).
     len("homeTitle", changes.homeTitle, [40, 60], 70);
     len("homeTitleAr", changes.homeTitleAr, [30, 60], 70);
     len("defaultTitle", changes.defaultTitle, [30, 60], 70);
@@ -110,7 +110,7 @@ function validate(entry) {
   len("seo.metaDescriptionAr", changes.seo?.metaDescriptionAr, [100, 160], 175);
   for (const t of [changes.metaTitle, changes.seo?.titleAr]) {
     if (!t) continue;
-    if (t.length + TITLE_SUFFIX > 70) warnings.push(`${where}: "${t}" + " | Mega Electro" = ${t.length + TITLE_SUFFIX} chars`);
+    if (t.length + TITLE_SUFFIX > 70) warnings.push(`${where}: "${t}" + " | Palas Electro" = ${t.length + TITLE_SUFFIX} chars`);
     const prev = seenTitles.get(t.trim().toLowerCase());
     if (prev && prev !== entry.slug) errors.push(`${where}: title duplicates ${prev}`);
     seenTitles.set(t.trim().toLowerCase(), entry.slug);

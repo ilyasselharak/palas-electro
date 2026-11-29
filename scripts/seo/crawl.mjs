@@ -7,7 +7,7 @@ const base = (process.argv[2] ?? "http://localhost:3001").replace(/\/$/, "");
 const fetchHost = process.env.FETCH_HOST;
 const via = (u) => (fetchHost ? u.replace(/^https?:\/\/[^/]+/, fetchHost) : u);
 const out = process.argv[3] ?? "crawl.json";
-const UA = { "user-agent": "Mozilla/5.0 (compatible; MegaElectroSEOAudit/1.0)" };
+const UA = { "user-agent": "Mozilla/5.0 (compatible; PalasElectroSEOAudit/1.0)" };
 
 const text = async (u) => (await fetch(u, { headers: UA })).text();
 
