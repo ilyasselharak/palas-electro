@@ -1,0 +1,72 @@
+[
+ {
+  "kind": "product",
+  "slug": "machine-a-laver-alaska-8-5kg-alktop-850",
+  "source": "new-darna-5",
+  "changes": {
+   "imageAlts": [
+    {
+     "key": "https://adventurous-chicken-250.eu-west-1.convex.cloud/api/storage/9cd69d9a-9862-4304-a9bc-033c8ee03bc4",
+     "alt": "Machine à laver ALASKA ALKTOP-850 8,5 kg grise, chargement par le haut",
+     "altAr": "غسالة ملابس ALASKA ALKTOP-850 سعة 8.5 كلغ رمادية بفتحة علوية"
+    }
+   ]
+  }
+ },
+ {
+  "kind": "product",
+  "slug": "machine-a-laver-alaska-12kg-alktop-1200",
+  "source": "new-darna-5",
+  "changes": {
+   "imageAlts": [
+    {
+     "key": "https://adventurous-chicken-250.eu-west-1.convex.cloud/api/storage/dcd71655-31da-4316-acc6-d855a1488dbf",
+     "alt": "Machine à laver ALASKA ALKTOP-1200 12 kg grise, chargement par le haut",
+     "altAr": "غسالة ملابس ALASKA ALKTOP-1200 سعة 12 كلغ رمادية بفتحة علوية"
+    }
+   ]
+  }
+ },
+ {
+  "kind": "product",
+  "slug": "machine-a-cafe-espresso-lamacom-cf1014",
+  "source": "new-darna-5",
+  "changes": {
+   "imageAlts": [
+    {
+     "key": "https://adventurous-chicken-250.eu-west-1.convex.cloud/api/storage/a173017d-fbde-4580-aae5-cceac9cb651a",
+     "alt": "Machine espresso LAMACOM CF1014 argent et noir avec buse vapeur",
+     "altAr": "ماكينة إسبريسو LAMACOM CF1014 فضية وسوداء مع أنبوب البخار"
+    }
+   ]
+  }
+ },
+ {
+  "kind": "product",
+  "slug": "chauffage-electrique-kglg-tubes-chauffants-rouge-dore",
+  "source": "new-darna-5",
+  "changes": {
+   "imageAlts": [
+    {
+     "key": "https://adventurous-chicken-250.eu-west-1.convex.cloud/api/storage/f3441d1b-79c4-433b-b7d7-f1621b004504",
+     "alt": "Chauffage électrique KGLG à tubes chauffants, rouge et doré",
+     "altAr": "مدفأة كهربائية KGLG بأنابيب حرارية باللون الأحمر والذهبي"
+    }
+   ]
+  }
+ },
+ {
+  "kind": "product",
+  "slug": "congelateur-coffre-daiko-105l-cgh150rxk",
+  "source": "new-darna-5",
+  "changes": {
+   "imageAlts": [
+    {
+     "key": "https://adventurous-chicken-250.eu-west-1.convex.cloud/api/storage/e2b7bf3d-7671-4b99-98cb-11a3b5daba7a",
+     "alt": "Congélateur coffre DAIKO CGH150RXK silver, couvercle fermé",
+     "altAr": "مجمد أفقي DAIKO CGH150RXK فضي بغطاء مغلق"
+    }
+   ]
+  }
+ }
+]
