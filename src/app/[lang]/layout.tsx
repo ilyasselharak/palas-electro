@@ -5,7 +5,7 @@ import { VercelAnalytics } from "@/components/vercel-analytics";
 import { I18nProvider } from "@/i18n/client";
 import { dirOf, LANG_TAG, LOCALES } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/server";
-import { keywordList, siteBase } from "@/lib/seo";
+import { keywordList, siteBase, STORE_NAME_AR } from "@/lib/seo";
 import { getSeoSettings } from "@/server/queries/seo";
 import { getStorefront } from "@/server/queries/storefront";
 import { isHex } from "@/lib/storefront";
@@ -31,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const keywords = keywordList(ar ? seo.defaultKeywordsAr || seo.defaultKeywords : seo.defaultKeywords);
   return {
     metadataBase: new URL(siteBase(seo)),
-    title: { default: (ar && seo.defaultTitleAr) || seo.defaultTitle, template: `%s | ${seo.siteName}` },
+    title: { default: (ar && seo.defaultTitleAr) || seo.defaultTitle, template: `%s | ${ar ? STORE_NAME_AR : seo.siteName}` },
     description: (ar && seo.defaultDescriptionAr) || seo.defaultDescription,
     ...(keywords.length ? { keywords } : {}),
     applicationName: seo.siteName,

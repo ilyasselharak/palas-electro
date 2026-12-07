@@ -224,9 +224,19 @@ export type AuditResult = {
 
 const clean = (s: string | null | undefined) => (s ?? "").trim();
 
-/** Title as rendered in <title> (pages add " | Site name" through the layout template). */
-export function renderedTitle(title: string, siteName: string) {
-  return title.includes(siteName) ? title : `${title} | ${siteName}`;
+/**
+ * Title as rendered in <title>: "Title | Site name" when that fits in `max` characters and the title
+ * does not already name the store; otherwise the title alone. Never cuts words.
+ * `aliases`: other spellings of the store name (e.g. Latin and Arabic) that count as "already named".
+ */
+export function renderedTitle(title: string, siteName: string, aliases: string[] = [], max: number = SEO_LIMITS.titleMax) {
+  const t = title.trim();
+  const site = siteName.trim();
+  if (!site) return t;
+  const lower = t.toLowerCase();
+  if ([site, ...aliases].some((n) => n.trim() && lower.includes(n.trim().toLowerCase()))) return t;
+  const full = `${t} | ${site}`;
+  return Array.from(full).length <= max ? full : t;
 }
 
 export function fallbackTitle(i: Pick<AuditInput, "kind" | "name">) {
