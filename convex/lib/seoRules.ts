@@ -354,6 +354,22 @@ function fitTitle(text: string, max: number) {
   return cut.slice(0, cut.lastIndexOf(" ") > 0 ? cut.lastIndexOf(" ") : max).replace(/[\s,;:–—-]+$/, "");
 }
 
+/**
+ * Automatic title from a template such as "{name} — Prix Maroc", kept within `max` characters:
+ * the full template if it fits, else the name alone, else the name without its trailing " – variant" parts,
+ * and only as a last resort the name cut at a word boundary (never mid-word).
+ */
+export function fitFallbackTitle(name: string, template: string, max: number = SEO_LIMITS.titleMax) {
+  const len = (s: string) => Array.from(s).length;
+  const n = name.trim().replace(/\s+/g, " ");
+  const full = template.replace("{name}", n);
+  if (len(full) <= max) return full;
+  let short = n;
+  while (len(short) > max && /\s[–—-]\s/.test(short)) short = short.replace(/\s[–—-]\s(?:(?!\s[–—-]\s).)*$/, "").trim();
+  if (len(short) <= max) return short;
+  return fitTitle(short, max);
+}
+
 export type SuggestionPatch = {
   metaTitle?: string;
   metaDescription?: string;
