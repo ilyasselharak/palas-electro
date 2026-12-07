@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import { imageUrl } from "@/lib/images";
-import { DEFAULT_SEO, type SeoMetaValues, type SeoSettingsValues } from "@convex/lib/seoRules";
+import { DEFAULT_SEO, renderedTitle, type SeoMetaValues, type SeoSettingsValues } from "@convex/lib/seoRules";
 import { LANG_TAG, localizePath, OG_LOCALE, type Locale } from "@/i18n/config";
+import { ar } from "@/i18n/dictionaries/ar";
 
 export type SeoSettings = SeoSettingsValues;
 export type SeoMeta = SeoMetaValues;
 
 export const DEFAULT_DESCRIPTION = DEFAULT_SEO.defaultDescription;
 export const FALLBACK_OG_PATH = "/og";
+/** Arabic store name (single source: the Arabic dictionary). Used for AR titles and JSON-LD alternateName. */
+export const STORE_NAME_AR = ar.brand.name;
 
 /** Public origin used in canonicals, sitemaps and JSON-LD (Admin → SEO override, else NEXT_PUBLIC_SITE_URL). */
 const LIVE_URL = "https://www.electro-palas.ma";
@@ -45,7 +48,7 @@ type BuildArgs = {
   canonical?: string | null;
   ogTitle?: string | null;
   ogDescription?: string | null;
-  /** Title rendered as-is, without the " | Site" template. */
+  /** Title rendered as-is, without the " | Site" suffix. */
   absoluteTitle?: boolean;
   seo?: SeoSettings | null;
   /** Page language: canonical is the URL in that language, with hreflang alternates for both. */
@@ -55,6 +58,8 @@ type BuildArgs = {
 /** Consistent metadata with canonical URL, robots and Open Graph for every page. */
 export function buildMetadata({ title, description, path, image, imageAlt, noIndex, noFollow, type = "website", keywords, canonical, ogTitle, ogDescription, absoluteTitle, seo, locale = "fr" }: BuildArgs): Metadata {
   const s = seo ?? DEFAULT_SEO;
+  // " | Store" (Arabic name on AR pages) only when the whole title fits in 60 characters and doesn't already name the store.
+  const fullTitle = absoluteTitle ? title : renderedTitle(title, locale === "ar" ? STORE_NAME_AR : s.siteName, [s.siteName, STORE_NAME_AR]);
   const desc = description?.trim() || s.defaultDescription || DEFAULT_DESCRIPTION;
   const custom = canonical?.trim();
   const url = urlFor(custom ? (custom.startsWith("/") ? localizePath(locale, custom) : custom) : localizePath(locale, path), seo);
@@ -70,7 +75,7 @@ export function buildMetadata({ title, description, path, image, imageAlt, noInd
   const shareTitle = ogTitle?.trim() || title;
   const shareDesc = ogDescription?.trim() || desc;
   return {
-    title: absoluteTitle ? { absolute: title } : title,
+    title: { absolute: fullTitle },
     description: desc,
     ...(keywords?.length ? { keywords } : {}),
     alternates: { canonical: url, ...(languages ? { languages } : {}) },
@@ -154,7 +159,7 @@ export function organizationJsonLd(
     "@type": seo.orgType || "OnlineStore",
     "@id": urlFor("/#organization", seo),
     name: seo.siteName || st.storeName,
-    alternateName: "بالاس إلكترو",
+    alternateName: STORE_NAME_AR,
     ...(seo.orgLegalName ? { legalName: seo.orgLegalName } : {}),
     ...(seo.orgDescription ? { description: seo.orgDescription } : {}),
     url: urlFor("/", seo),
@@ -188,7 +193,7 @@ export function websiteJsonLd(seo: SeoSettings): JsonLd {
     "@type": "WebSite",
     "@id": urlFor("/#website", seo),
     name: seo.siteName,
-    alternateName: "بالاس إلكترو",
+    alternateName: STORE_NAME_AR,
     url: urlFor("/", seo),
     inLanguage: ["fr-MA", "ar-MA"],
     publisher: { "@id": urlFor("/#organization", seo) },

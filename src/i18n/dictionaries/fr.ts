@@ -177,7 +177,7 @@ export const fr = {
     categoryTitle: "{name} au meilleur prix au Maroc",
     categoryDescription: "Achetez {name} au meilleur prix au Maroc chez {site}. Grandes marques, prix en dirhams, conseil par téléphone et WhatsApp.",
     brandTitle: "{name} Maroc — prix et produits",
-    brandDescription: "Tous les produits {name} au meilleur prix au Maroc chez {site}. Prix en dirhams, conseil avant et après l'achat.",
+    brandDescription: "Tous les produits {name} au meilleur prix au Maroc chez {site}. Comparez les modèles et les prix en dirhams, conseil par téléphone et WhatsApp.",
     promotionsMetaTitle: "Promotions électroménager au Maroc",
     promotionsMetaDescription: "Les promotions du moment sur l'électroménager au Maroc chez Palas Electro : réfrigérateurs, machines à laver, climatiseurs et plus, prix en dirhams.",
     allProductsMetaDescription: "Réfrigérateurs, lave-linge, climatiseurs, TV et petit électroménager : tout le catalogue Palas Electro, prix en dirhams.",
