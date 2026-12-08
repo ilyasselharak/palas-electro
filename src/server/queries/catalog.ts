@@ -56,6 +56,14 @@ function clean<T extends object>(o: T): T {
 export const listProducts = unstable_cache((params: ListingParams) => publicQuery(api.catalog.listProducts, clean(params)), ["list-products", V], CACHE);
 export type ListingResult = Awaited<ReturnType<typeof listProducts>>;
 
+/**
+ * Active products in a category and its direct sub-categories: the same scope as the category page.
+ * 0 means the page would be an empty listing (noindex, out of the sitemap until stocked again).
+ */
+export async function categoryProductCount(category: { id: string; children: { id: string }[] }) {
+  return (await listProducts({ categoryId: category.id, includeChildCategories: category.children.map((c) => c.id) })).total;
+}
+
 export const searchSuggestions = unstable_cache((q: string) => publicQuery(api.catalog.searchSuggestions, { q }), ["search-suggestions", V], { ...CACHE, revalidate: 300 });
 
 export const getCategoryBySlug = unstable_cache((slug: string) => publicQuery(api.catalog.categoryBySlug, { slug }), ["category-by-slug", V], CACHE);

@@ -7,7 +7,7 @@ import { Link } from "@/i18n/client";
 import { localName } from "@/i18n/config";
 import { fmt, plural } from "@/i18n/fmt";
 import { getDictionary, getLocale } from "@/i18n/server";
-import { getCategoryBySlug, getNavCategories, listProducts } from "@/server/queries/catalog";
+import { categoryProductCount, getCategoryBySlug, getNavCategories, listProducts } from "@/server/queries/catalog";
 import { getSeoSettings } from "@/server/queries/seo";
 import { parseListingParams } from "@/lib/listing-params";
 import { keywordList, pagedPath, pagedTitle } from "@/lib/seo";
@@ -21,6 +21,7 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/[la
   if (!category) return {};
   const t = await getDictionary(locale);
   const { hasFilters, page } = parseListingParams(await searchParams);
+  const productCount = await categoryProductCount(category);
   const meta = category.seo;
   const name = localName(locale, category);
   const ogKey = meta.ogImageKey ?? category.imageKey;
@@ -40,7 +41,8 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/[la
     ogTitle: locale === "ar" ? null : meta.ogTitle,
     ogDescription: locale === "ar" ? null : meta.ogDescription,
     // Filtered/sorted variants stay out of the index; pagination stays indexable.
-    noIndex: hasFilters || meta.noindex,
+    // No active product = empty listing: noindex, follow (indexed again automatically once stocked).
+    noIndex: hasFilters || meta.noindex || productCount === 0,
     noFollow: meta.nofollow,
     seo,
   });
