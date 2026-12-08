@@ -1,5 +1,5 @@
 import "server-only";
-import { getActiveBrands, getSitemapData } from "@/server/queries/catalog";
+import { categoryProductCount, getActiveBrands, getCategoryBySlug, getSitemapData } from "@/server/queries/catalog";
 import { getSeoSettings } from "@/server/queries/seo";
 import { STATIC_PAGES } from "@/lib/content/pages";
 import { imageUrl } from "@/lib/images";
@@ -31,14 +31,23 @@ export async function sitemapEntries(section: SitemapSection): Promise<Entry[]> 
       return [
         { loc: urlFor("/", seo), lastmod: catalogUpdated, changefreq: "daily", priority: 1 },
         { loc: urlFor("/promotions", seo), lastmod: catalogUpdated, changefreq: "daily", priority: 0.8 },
-        { loc: urlFor("/recherche", seo), lastmod: catalogUpdated, changefreq: "daily", priority: 0.6 },
+        // /recherche is left out: it lists the same products as the category pages.
+        // Static pages have no lastmod: their text lives in code and has no reliable edit date.
         ...(seo.sitemapIncludeStaticPages
           ? Object.keys(STATIC_PAGES).map((p) => ({ loc: urlFor(`/${p}`, seo), changefreq: "yearly", priority: 0.3 }))
           : []),
       ];
-    case "categories":
-      return data.categories
-        .filter((c) => !c.noindex && selfCanonical(seo, `/categorie/${c.slug}`, c.canonicalUrl))
+    case "categories": {
+      const listed = data.categories.filter((c) => !c.noindex && selfCanonical(seo, `/categorie/${c.slug}`, c.canonicalUrl));
+      // Categories with no active product are noindex (see categorie/[slug]); they come back once stocked.
+      const stocked = await Promise.all(
+        listed.map(async (c) => {
+          const category = await getCategoryBySlug(c.slug);
+          return category ? (await categoryProductCount(category)) > 0 : false;
+        }),
+      );
+      return listed
+        .filter((_, i) => stocked[i])
         .map((c) => ({
           loc: urlFor(`/categorie/${c.slug}`, seo),
           lastmod: c.updatedAt,
@@ -46,6 +55,7 @@ export async function sitemapEntries(section: SitemapSection): Promise<Entry[]> 
           priority: 0.9,
           images: seo.sitemapIncludeImages && c.imageKey ? [imageUrl(c.imageKey, 1200)] : undefined,
         }));
+    }
     case "products":
       return data.products
         .filter((p) => !p.noindex && selfCanonical(seo, `/produit/${p.slug}`, p.canonicalUrl))

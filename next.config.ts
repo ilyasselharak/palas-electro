@@ -33,6 +33,11 @@ const nextConfig: NextConfig = {
   experimental: {
     serverActions: { bodySizeLimit: "1mb" },
   },
+  async redirects() {
+    // One sitemap only: /sitemap.xml (the one robots.txt points to). The old per-section files
+    // repeated its URLs; send anything that still asks for them to the real one.
+    return [{ source: "/sitemaps/:path*", destination: "/sitemap.xml", permanent: true }];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
