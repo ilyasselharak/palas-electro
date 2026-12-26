@@ -121,6 +121,8 @@ Upload flow: the browser asks `/api/admin/uploads` for a signature (staff only),
 
 `/admin/electrodarna` lists Electro Darna's products and clones them (images copied to Cloudinary). The stock of cloned products is synced every 15 minutes by a Convex cron, or on demand with *Synchroniser le stock*. Convex env: `ELECTRODARNA_API_URL` (Electro Darna's `.convex.site` URL) and `ELECTRODARNA_API_KEY` (= `CATALOG_SHARE_KEY` in Electro Darna's Convex env).
 
+Each new order is also sent to the Electro Darna admin (`convex/darnaOrders.ts`), with retries for about 39 hours. Convex env: `ELECTRODARNA_ORDERS_URL` (full URL, ending in `/api/site-orders`) and `ELECTRODARNA_ORDERS_KEY` (this shop's own key); without them nothing is sent. To send orders missed since a time in ms: `npx convex run darnaOrders:resend '{"since":…}'` (safe to repeat; add `--prod` for production).
+
 ---
 
 ## Deployment
