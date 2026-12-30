@@ -28,11 +28,11 @@ export async function TrustBar({ freeShippingThreshold, codEnabled, className }:
   return (
     <ul className={`grid grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-border rtl:lg:divide-x-reverse ${className ?? ""}`}>
       {items.map(({ icon: Icon, title, text, href }) => (
-        <li key={title} className="lg:px-5 lg:first:ps-0 lg:last:pe-0">
-          <Link href={href} className="group flex min-h-11 items-center gap-3 rounded-md">
+        <li key={title} className="lg:px-4 lg:first:ps-0 lg:last:pe-0">
+          <Link href={href} className="group flex min-h-11 items-start gap-2.5 rounded-md">
             <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-brand-tint text-brand-strong"><Icon className="size-5" strokeWidth={1.8} aria-hidden /></span>
             <span className="min-w-0">
-              <span className="block text-[13px] font-semibold leading-5 underline-offset-4 group-hover:underline sm:text-sm">{title}</span>
+              <span className="block text-[13px] font-semibold leading-5 underline-offset-4 group-hover:underline">{title}</span>
               <span className="block text-xs leading-5 text-muted-foreground">{text}</span>
             </span>
           </Link>
