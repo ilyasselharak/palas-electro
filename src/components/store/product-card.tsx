@@ -48,7 +48,7 @@ export function ProductCard({ product, priority }: { product: ProductCardData; p
           ) : null}
         </Link>
         {off ? (
-          <span className="price absolute start-2 top-2 rounded bg-sale px-1.5 py-0.5 text-xs font-semibold text-sale-foreground sm:start-3 sm:top-3">
+          <span className="absolute start-2 top-2 rounded bg-sale tabular-nums px-1.5 py-0.5 text-xs font-semibold text-sale-foreground sm:start-3 sm:top-3">
             <span dir="ltr">-{off}%</span>
           </span>
         ) : null}
