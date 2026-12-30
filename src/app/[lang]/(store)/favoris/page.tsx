@@ -14,7 +14,7 @@ export default async function WishlistPage() {
   return (
     <div className="container-page space-y-5 py-6 sm:py-8">
       <Breadcrumbs items={[{ name: t.wishlist.title, path: "/favoris" }]} />
-      <h1 className="text-3xl font-extrabold tracking-[-0.03em] sm:text-4xl">{t.wishlist.title}</h1>
+      <h1 className="text-[1.625rem] font-bold tracking-[-0.02em] sm:text-[2rem]">{t.wishlist.title}</h1>
       <WishlistProducts />
     </div>
   );

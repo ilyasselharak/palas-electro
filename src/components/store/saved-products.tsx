@@ -41,7 +41,7 @@ export function RecentlyViewed({ excludeId }: { excludeId?: string }) {
   if (!data?.length) return null;
   return (
     <section className="container-page py-8 sm:py-10" aria-labelledby="recent-title">
-      <h2 id="recent-title" className="mb-5 text-[1.375rem] font-extrabold tracking-[-0.025em] sm:text-[1.75rem]">{t.recent.title}</h2>
+      <h2 id="recent-title" className="mb-5 text-xl font-bold sm:text-2xl">{t.recent.title}</h2>
       <ProductRail products={data} />
     </section>
   );
@@ -53,11 +53,11 @@ export function WishlistProducts() {
   const ids = useWishlist((s) => s.ids);
   const { data, isLoading } = useCards(mounted ? ids : []);
   if (!mounted || (ids.length && isLoading)) {
-    return <div className="h-72 animate-pulse rounded-2xl bg-card" aria-busy="true" aria-label={t.common.loading} />;
+    return <div className="h-72 animate-pulse rounded-lg bg-card" aria-busy="true" aria-label={t.common.loading} />;
   }
   if (!ids.length || !data?.length) {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-2xl bg-card px-6 py-16 text-center shadow-card ring-1 ring-border/70">
+      <div className="flex flex-col items-center gap-3 rounded-lg border bg-surface px-6 py-16 text-center">
         <span className="flex size-14 items-center justify-center rounded-full bg-accent text-brand-strong"><Heart className="size-6" aria-hidden /></span>
         <p className="text-lg font-bold">{t.wishlist.empty}</p>
         <p className="max-w-sm text-sm leading-6 text-muted-foreground">{t.wishlist.emptyText}</p>

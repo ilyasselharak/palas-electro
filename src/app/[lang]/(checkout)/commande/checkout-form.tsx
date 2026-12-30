@@ -113,7 +113,7 @@ export function CheckoutForm({ defaults, config, whatsapp }: { defaults: { fullN
 
   if (isEmpty) {
     return (
-      <div className="mx-auto flex max-w-md flex-col items-center gap-4 rounded-3xl border bg-card p-10 text-center">
+      <div className="mx-auto flex max-w-md flex-col items-center gap-4 rounded-xl border bg-card p-10 text-center">
         <ShoppingBag className="size-10 text-muted-foreground" aria-hidden />
         <p className="text-lg font-semibold">{t.checkout.emptyCart}</p>
         <Button asChild className="rounded-full"><Link href="/recherche">{t.cart.discover}</Link></Button>
@@ -128,7 +128,7 @@ export function CheckoutForm({ defaults, config, whatsapp }: { defaults: { fullN
   return (
     <form id="checkout-form" onSubmit={form.handleSubmit(onSubmit, () => toast.error(t.checkout.errors.fix))} noValidate className="grid gap-6 pb-28 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-10 lg:pb-0">
       <div className="space-y-6">
-        <section className="space-y-5 rounded-3xl border bg-card p-5 sm:p-7" aria-labelledby="sec-contact">
+        <section className="space-y-5 rounded-xl border bg-card p-5 sm:p-7" aria-labelledby="sec-contact">
           <h2 id="sec-contact" className="text-lg font-bold">{t.checkout.contact}</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1.5 sm:col-span-2">
@@ -149,7 +149,7 @@ export function CheckoutForm({ defaults, config, whatsapp }: { defaults: { fullN
           </div>
         </section>
 
-        <section className="space-y-5 rounded-3xl border bg-card p-5 sm:p-7" aria-labelledby="sec-delivery">
+        <section className="space-y-5 rounded-xl border bg-card p-5 sm:p-7" aria-labelledby="sec-delivery">
           <h2 id="sec-delivery" className="text-lg font-bold">{t.checkout.delivery}</h2>
           <div className="grid gap-4">
             <div className="space-y-1.5">
@@ -210,10 +210,10 @@ export function CheckoutForm({ defaults, config, whatsapp }: { defaults: { fullN
           </div>
         </section>
 
-        <section className="space-y-3 rounded-3xl border bg-card p-5 sm:p-7" aria-labelledby="sec-payment">
+        <section className="space-y-3 rounded-xl border bg-card p-5 sm:p-7" aria-labelledby="sec-payment">
           <h2 id="sec-payment" className="text-lg font-bold">{t.checkout.payment}</h2>
           {!blocked ? (
-            <div className="flex items-start gap-3 rounded-2xl border-2 border-primary bg-primary/5 p-4" role="radio" aria-checked="true">
+            <div className="flex items-start gap-3 rounded-lg border-2 border-primary bg-primary/5 p-4" role="radio" aria-checked="true">
               <Wallet className="mt-0.5 size-6 shrink-0 text-brand-strong" aria-hidden />
               <div>
                 <p className="font-semibold">{t.checkout.codLabel}</p>
@@ -232,11 +232,11 @@ export function CheckoutForm({ defaults, config, whatsapp }: { defaults: { fullN
       </div>
 
       <aside className="lg:sticky lg:top-6 lg:self-start" aria-labelledby="sec-summary">
-        <div className="space-y-5 rounded-3xl border bg-card p-5 sm:p-7">
+        <div className="space-y-5 rounded-xl border bg-card p-5 sm:p-7">
           <h2 id="sec-summary" className="text-lg font-bold">{t.checkout.summary} <span className="text-sm font-normal text-muted-foreground">({plural(locale, lines.reduce((s, l) => s + l.quantity, 0), t.checkout.items)})</span></h2>
           <OrderSummary quote={quote} loading={isFetching} />
           {serverError ? <p className="rounded-xl bg-destructive/10 p-3 text-sm font-medium text-destructive" role="alert">{serverError}</p> : null}
-          <Button type="submit" disabled={pending || blocked || !quote?.lines.length} className="hidden h-14 w-full rounded-2xl text-base font-semibold lg:flex">
+          <Button type="submit" disabled={pending || blocked || !quote?.lines.length} className="hidden h-14 w-full rounded-lg text-base font-semibold lg:flex">
             {pending ? <Loader2 className="animate-spin" /> : null} {submitLabel}
           </Button>
           <ul className="space-y-2 text-xs text-muted-foreground">

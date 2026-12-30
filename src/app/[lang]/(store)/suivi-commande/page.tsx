@@ -14,7 +14,7 @@ export default async function TrackOrderPage() {
   return (
     <div className="container-page max-w-2xl space-y-6 py-6 sm:py-10">
       <Breadcrumbs items={[{ name: t.track.title, path: "/suivi-commande" }]} />
-      <h1 className="text-3xl font-extrabold">{t.track.title}</h1>
+      <h1 className="text-[1.625rem] font-bold tracking-[-0.02em] sm:text-[2rem]">{t.track.title}</h1>
       <TrackOrderForm />
     </div>
   );

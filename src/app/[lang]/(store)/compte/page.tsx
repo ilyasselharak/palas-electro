@@ -25,7 +25,7 @@ export default async function AccountPage() {
     <div className="container-page max-w-4xl space-y-8 py-8 sm:py-12">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold">{fmt(t.account.hello, { name: user.name.split(" ")[0] })}</h1>
+          <h1 className="text-[1.625rem] font-bold tracking-[-0.02em] sm:text-[2rem]">{fmt(t.account.hello, { name: user.name.split(" ")[0] })}</h1>
           <p className="text-muted-foreground">{user.email}</p>
         </div>
         <SignOutButton />
@@ -33,7 +33,7 @@ export default async function AccountPage() {
       <section className="space-y-4">
         <h2 className="text-xl font-bold">{t.account.orders}</h2>
         {orders.length === 0 ? (
-          <div className="flex flex-col items-center gap-3 rounded-3xl border bg-card p-10 text-center">
+          <div className="flex flex-col items-center gap-3 rounded-xl border bg-card p-10 text-center">
             <Package className="size-9 text-muted-foreground" />
             <p className="font-medium">{t.account.noOrders}</p>
             <Button asChild className="rounded-full"><Link href="/">{t.account.startShopping}</Link></Button>
@@ -41,7 +41,7 @@ export default async function AccountPage() {
         ) : (
           <ul className="space-y-3">
             {orders.map((o) => (
-              <li key={o.id} className="rounded-2xl border bg-card p-4 sm:p-5">
+              <li key={o.id} className="rounded-lg border bg-card p-4 sm:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="font-mono font-semibold" dir="ltr">{o.number}</p>
                   <Badge className={ORDER_STATUS_STYLES[o.status]}>{t.orderStatus[o.status]}</Badge>

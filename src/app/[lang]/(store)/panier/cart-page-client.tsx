@@ -21,7 +21,7 @@ export function CartPageClient({ whatsapp, freeShippingThreshold }: { whatsapp: 
   if (!mounted) return <div className="h-64" aria-busy />;
   if (isEmpty) {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-3xl border bg-card p-12 text-center">
+      <div className="flex flex-col items-center gap-3 rounded-xl border bg-card p-12 text-center">
         <ShoppingBag className="size-10 text-muted-foreground" aria-hidden />
         <p className="text-lg font-semibold">{t.cart.empty}</p>
         <p className="max-w-sm text-sm text-muted-foreground">{t.cart.emptyText}</p>
@@ -32,10 +32,10 @@ export function CartPageClient({ whatsapp, freeShippingThreshold }: { whatsapp: 
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-10">
-      <ul className="divide-y rounded-3xl border bg-card px-4 sm:px-6">
+      <ul className="divide-y rounded-xl border bg-card px-4 sm:px-6">
         {lines.map((l) => (
           <li key={l.productId} className="flex gap-4 py-5">
-            <Link href={`/produit/${l.slug}`} className="relative size-24 shrink-0 overflow-hidden rounded-2xl border stage">
+            <Link href={`/produit/${l.slug}`} className="relative size-24 shrink-0 overflow-hidden rounded-lg border stage">
               <StoreImage imageKey={l.imageKey} alt={l.name} fill sizes="96px" className="object-contain p-2" />
             </Link>
             <div className="flex min-w-0 flex-1 flex-col gap-2">
@@ -54,7 +54,7 @@ export function CartPageClient({ whatsapp, freeShippingThreshold }: { whatsapp: 
           </li>
         ))}
       </ul>
-      <aside className="h-fit space-y-5 rounded-3xl border bg-card p-6 lg:sticky lg:top-36">
+      <aside className="h-fit space-y-5 rounded-xl border bg-card p-6 lg:sticky lg:top-36">
         <FreeShippingProgress subtotal={quote?.subtotal ?? 0} threshold={freeShippingThreshold} />
         <dl className="space-y-2 border-t pt-4 text-sm">
           <div className="flex justify-between"><dt className="text-muted-foreground">{t.cart.subtotal}</dt><dd className="tabular-nums">{quote ? price(quote.subtotal) : "…"}</dd></div>

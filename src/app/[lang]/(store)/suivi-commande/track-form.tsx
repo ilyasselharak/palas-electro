@@ -25,7 +25,7 @@ export function TrackOrderForm() {
   return (
     <div className="space-y-6">
       <form
-        className="grid gap-4 rounded-3xl border bg-card p-5 sm:grid-cols-[1fr_1fr_auto] sm:items-end sm:p-6"
+        className="grid gap-4 rounded-xl border bg-card p-5 sm:grid-cols-[1fr_1fr_auto] sm:items-end sm:p-6"
         action={(fd) =>
           start(async () => {
             setError(null);
@@ -52,7 +52,7 @@ export function TrackOrderForm() {
       </form>
       {error ? <p className="rounded-xl bg-destructive/10 p-4 text-sm font-medium text-destructive" role="alert">{error}</p> : null}
       {order ? (
-        <div className="space-y-6 rounded-3xl border bg-card p-5 sm:p-6">
+        <div className="space-y-6 rounded-xl border bg-card p-5 sm:p-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="font-mono text-lg font-bold" dir="ltr">{order.number}</h2>
             <p className="text-sm text-muted-foreground">{fmt(t.track.placedOn, { date: new Intl.DateTimeFormat(dateLocale, { dateStyle: "medium", numberingSystem: "latn" }).format(new Date(order.createdAt)) })} — {formatPrice(order.total, locale)}</p>

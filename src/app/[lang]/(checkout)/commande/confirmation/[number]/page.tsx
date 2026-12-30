@@ -35,7 +35,7 @@ export default async function ConfirmationPage({ params }: PageProps<"/[lang]/co
 
   return (
     <div className="container-page max-w-2xl py-10">
-      <div className="space-y-6 rounded-3xl border bg-card p-6 text-center sm:p-10">
+      <div className="space-y-6 rounded-xl border bg-card p-6 text-center sm:p-10">
         <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-success/15">
           <CheckCircle2 className="size-9 text-success" />
         </span>
@@ -48,7 +48,7 @@ export default async function ConfirmationPage({ params }: PageProps<"/[lang]/co
         </div>
 
         {order.canSee ? (
-          <div className="space-y-4 rounded-2xl bg-muted/50 p-4 text-start sm:p-5">
+          <div className="space-y-4 rounded-lg bg-muted/50 p-4 text-start sm:p-5">
             <ul className="divide-y">
               {order.items.map((it) => (
                 <li key={it.id} className="flex items-center gap-3 py-2.5">
