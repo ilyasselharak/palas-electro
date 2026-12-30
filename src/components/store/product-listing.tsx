@@ -11,7 +11,7 @@ import { getSeoSettings } from "@/server/queries/seo";
 export async function ProductListing({ result, basePath, searchParams }: { result: ListingResult; basePath: string; searchParams: Record<string, string | string[] | undefined> }) {
   const [seo, locale] = await Promise.all([getSeoSettings(), getLocale()]);
   return (
-    <div className="grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-8">
+    <div className="grid gap-6 lg:grid-cols-[256px_minmax(0,1fr)] lg:gap-8">
       <ListingSidebar facets={result.facets} />
       <div className="min-w-0 space-y-5">
         <ListingToolbar total={result.total} facets={result.facets} />

@@ -15,7 +15,7 @@ export async function PaginationNav({ page, pageCount, basePath, searchParams }:
     return `${basePath}${sp.size ? `?${sp}` : ""}`;
   };
   const pages = Array.from({ length: pageCount }, (_, i) => i + 1).filter((p) => p === 1 || p === pageCount || Math.abs(p - page) <= 1);
-  const btn = "flex size-11 items-center justify-center rounded-full text-sm font-medium";
+  const btn = "flex size-11 items-center justify-center rounded-lg text-sm font-medium";
   return (
     <nav aria-label={t.listing.pagination} className="flex items-center justify-center gap-1.5 pt-4">
       {page > 1 ? (
@@ -30,7 +30,7 @@ export async function PaginationNav({ page, pageCount, basePath, searchParams }:
             href={href(p)}
             aria-current={p === page ? "page" : undefined}
             aria-label={fmt(t.listing.page, { n: p })}
-            className={cn(btn, "tabular-nums", p === page ? "bg-primary text-primary-foreground" : "border bg-card hover:bg-muted")}
+            className={cn(btn, "tabular-nums", p === page ? "bg-primary text-primary-foreground" : "border bg-card hover:border-foreground/40")}
           >
             {p}
           </Link>

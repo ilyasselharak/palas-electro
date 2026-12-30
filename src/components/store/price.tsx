@@ -10,7 +10,7 @@ export function Price({ price, compareAtPrice, size = "md", className }: { price
   const off = discountPercent(price, compareAtPrice);
   return (
     <div className={cn("flex flex-wrap items-baseline gap-x-2 gap-y-0", className)}>
-      <span className={cn("price font-extrabold tracking-[-0.02em] text-foreground", size === "sm" && "text-base sm:text-[17px]", size === "md" && "text-xl", size === "lg" && "text-3xl sm:text-[2.5rem]")}>
+      <span className={cn("price font-bold tracking-[-0.01em] text-foreground", size === "sm" && "text-base sm:text-[17px]", size === "md" && "text-xl", size === "lg" && "text-3xl sm:text-[2.25rem]")}>
         {formatPrice(price, locale)}
       </span>
       {off && compareAtPrice ? (

@@ -72,20 +72,20 @@ export default async function CategoryPage({ params, searchParams }: PageProps<"
   ];
 
   return (
-    <div className="container-page space-y-6 py-6 sm:py-8">
+    <div className="container-page space-y-6 py-4 sm:py-6">
       <Breadcrumbs items={crumbs} />
-      <header className="space-y-3">
+      <header className="space-y-3 border-b pb-5">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <h1 className="text-[1.875rem] font-extrabold tracking-[-0.03em] sm:text-4xl">{h1}</h1>
+          <h1 className="text-[1.625rem] font-bold tracking-[-0.02em] sm:text-[2rem]">{h1}</h1>
           <span className="price text-sm font-medium text-muted-foreground">{plural(locale, result.total, t.listing.resultCount)}</span>
         </div>
-        {intro ? <p className="max-w-3xl leading-7 text-muted-foreground">{intro}</p> : null}
+        {intro ? <p className="max-w-3xl text-[15px] leading-7 text-muted-foreground">{intro}</p> : null}
         {category.children.length ? (
           <nav aria-label={t.listing.subcategories}>
             <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pt-1 scrollbar-none sm:mx-0 sm:flex-wrap sm:px-0">
               {category.children.map((c) => (
                 <li key={c.id} className="shrink-0">
-                  <Link href={`/categorie/${c.slug}`} className="inline-flex h-10 items-center rounded-lg bg-card px-4 text-sm font-medium shadow-card ring-1 ring-border/70 transition-colors hover:ring-foreground/30">
+                  <Link href={`/categorie/${c.slug}`} className="inline-flex h-10 items-center rounded-lg border bg-card px-4 text-sm font-medium transition-colors hover:border-primary hover:text-brand-strong">
                     {localName(locale, c)}
                   </Link>
                 </li>
@@ -98,7 +98,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps<"
 
       {/* SEO copy: only on the first, unfiltered page to avoid duplicate content across pages. */}
       {firstPage && longText ? (
-        <section id="guide-achat" className="max-w-3xl scroll-mt-28 space-y-4 border-t pt-8">
+        <section id="guide-achat" className="max-w-3xl scroll-mt-36 space-y-4 border-t pt-8">
           <h2 className="text-xl font-bold">{fmt(t.listing.buyingGuide, { name })}</h2>
           {/* Same renderer as product descriptions: ### headings, lists, **bold**, internal links. */}
           <ProductDescription text={longText} />

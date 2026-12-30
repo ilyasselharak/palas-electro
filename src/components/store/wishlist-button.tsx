@@ -23,9 +23,9 @@ export function WishlistButton({ productId, name, className, size = "sm" }: { pr
       aria-pressed={saved}
       aria-label={fmt(saved ? t.wishlist.remove : t.wishlist.add, { name })}
       className={cn(
-        "flex items-center justify-center rounded-full border bg-card text-foreground/70 transition-colors hover:text-foreground",
-        size === "sm" ? "size-9" : "size-12 rounded-xl",
-        saved && "border-brand-strong/30 text-brand-strong hover:text-brand-strong",
+        "flex items-center justify-center rounded-full border border-border/80 bg-background text-foreground/60 transition-colors hover:border-foreground/30 hover:text-foreground",
+        size === "sm" ? "size-8 sm:size-9" : "size-12 rounded-lg",
+        saved && "border-sale/30 text-sale hover:text-sale",
         className,
       )}
     >

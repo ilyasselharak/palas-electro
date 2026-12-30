@@ -120,29 +120,29 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/produit
         />
       ) : null}
       <TrackRecentlyViewed productId={product.id} />
-      <div className="container-page space-y-6 py-5 sm:py-8">
+      <div className="container-page space-y-5 py-4 sm:space-y-6 sm:py-6">
         <Breadcrumbs items={crumbs} />
 
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-12">
-          <div className="lg:sticky lg:top-40 lg:self-start">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-12">
+          <div className="lg:sticky lg:top-36 lg:self-start">
             <ProductGallery images={product.images.map((i) => ({ key: i.key, alt: (ar && i.altAr) || i.alt }))} name={name} />
           </div>
 
-          <div className="metal-edge h-fit space-y-6 rounded-xl border bg-card/80 p-5 sm:p-7">
+          <div className="h-fit space-y-5">
             <div className="space-y-2">
               {product.brand ? (
-                <Link href={`/marque/${product.brand.slug}`} className="text-sm font-semibold text-brand-strong hover:underline" title={fmt(t.product.viewBrand, { brand: product.brand.name })}>
+                <Link href={`/marque/${product.brand.slug}`} className="inline-block text-sm font-semibold uppercase tracking-wide text-brand-strong hover:underline" title={fmt(t.product.viewBrand, { brand: product.brand.name })}>
                   {product.brand.name}
                 </Link>
               ) : null}
-              <h1 className="text-[1.375rem] font-semibold leading-snug sm:text-[1.75rem]">{ar ? name : meta.h1 || name}</h1>
+              <h1 className="text-[1.375rem] font-bold leading-snug tracking-[-0.015em] sm:text-[1.875rem] sm:leading-tight">{ar ? name : meta.h1 || name}</h1>
               <p className="text-xs text-muted-foreground">{t.product.ref} <span dir="ltr">{product.sku}</span></p>
             </div>
 
-            <div className="space-y-1.5 border-y py-5">
+            <div className="space-y-1.5 rounded-lg border bg-surface px-4 py-4 sm:px-5">
               <div className="flex flex-wrap items-center gap-3">
                 <Price price={product.price} compareAtPrice={product.compareAtPrice} size="lg" />
-                {off ? <span dir="ltr" className="price rounded-md bg-promo px-2 py-1 text-sm font-extrabold text-brass-foreground">-{off}%</span> : null}
+                {off ? <span dir="ltr" className="price rounded bg-sale px-2 py-1 text-sm font-semibold text-sale-foreground">-{off}%</span> : null}
               </div>
               {off && product.compareAtPrice ? <p className="text-sm font-semibold text-success-strong">{fmt(t.product.youSave, { amount: price(product.compareAtPrice - product.price) })}</p> : null}
               <p className="text-xs text-muted-foreground">{t.product.priceTtc}</p>
@@ -152,9 +152,9 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/produit
               {product.stock <= 0 ? (
                 <><CircleAlert className="size-4 text-destructive" aria-hidden /> <span className="text-destructive">{t.product.outOfStockLong}</span></>
               ) : lowStock ? (
-                <><CircleAlert className="size-4 text-promo" aria-hidden /> <span className="text-promo">{fmt(t.product.lowStock, { count: product.stock })}</span></>
+                <><CircleAlert className="size-4 text-warning" aria-hidden /> <span className="text-warning">{fmt(t.product.lowStock, { count: product.stock })}</span></>
               ) : (
-                <><CheckCircle2 className="size-4 text-success" aria-hidden /> <span className="text-success-strong">{t.product.inStockReady}</span></>
+                <><CheckCircle2 className="size-4 text-success" aria-hidden /> <span className="text-success">{t.product.inStockReady}</span></>
               )}
             </p>
 
@@ -166,10 +166,10 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/produit
               product={{ productId: product.id, slug: product.slug, name, price: product.price, imageKey: product.images[0]?.key ?? null, maxQuantity: product.stock }}
             />
 
-            <ul className="divide-y overflow-hidden rounded-xl bg-card shadow-card ring-1 ring-border" aria-label={t.product.keyFacts}>
+            <ul className="divide-y overflow-hidden rounded-lg border bg-card" aria-label={t.product.keyFacts}>
               {facts.map(({ icon: Icon, label, hint }) => (
                 <li key={label} className="flex items-center gap-3 px-4 py-3">
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent text-brand-strong"><Icon className="size-4.5" strokeWidth={1.9} aria-hidden /></span>
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-brand-tint text-brand-strong"><Icon className="size-4.5" strokeWidth={1.8} aria-hidden /></span>
                   <span className="min-w-0 text-sm">
                     <span className="block font-medium">{label}</span>
                     {hint ? <span className="block text-xs text-muted-foreground">{hint}</span> : null}
@@ -180,18 +180,18 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/produit
           </div>
         </div>
 
-        <div className={cn("grid grid-cols-[minmax(0,1fr)] gap-6 pt-10 lg:gap-10", specs.length && "lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]")}>
+        <div className={cn("grid grid-cols-[minmax(0,1fr)] gap-6 pt-6 lg:gap-8 lg:pt-10", specs.length && "lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]")}>
           <div className="space-y-6">
             {description ? (
-              <section aria-labelledby="desc-title" className="rounded-xl bg-card shadow-card ring-1 ring-border p-6 sm:p-8">
-                <h2 id="desc-title" className="mb-5 text-xl font-bold tracking-[-0.01em]">{t.product.description}</h2>
+              <section aria-labelledby="desc-title" className="rounded-lg border bg-card p-5 sm:p-8">
+                <h2 id="desc-title" className="mb-4 text-lg font-bold sm:text-xl">{t.product.description}</h2>
                 {description.lang ? <p className="mb-3 text-xs text-muted-foreground">{t.product.frenchOnly}</p> : null}
                 <div lang={description.lang} dir={description.lang ? "ltr" : undefined} className={cn(description.lang && "text-start")}>
                   <ProductDescription text={description.text} />
                 </div>
               </section>
             ) : null}
-            <Accordion type="multiple" defaultValue={faq.length ? ["faq"] : []} className="rounded-xl bg-card shadow-card ring-1 ring-border px-6 sm:px-8">
+            <Accordion type="multiple" defaultValue={faq.length ? ["faq"] : []} className="rounded-lg border bg-card px-5 sm:px-8">
               {faq.length ? (
                 <AccordionItem value="faq">
                   <AccordionTrigger className="text-base font-semibold">{t.product.faq}</AccordionTrigger>
@@ -219,11 +219,11 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/produit
             </Accordion>
           </div>
           {specs.length ? (
-            <section aria-labelledby="specs-title" className="h-fit rounded-xl bg-card shadow-card ring-1 ring-border p-6 sm:p-8 lg:sticky lg:top-40">
-              <h2 id="specs-title" className="mb-5 text-xl font-bold tracking-[-0.01em]">{t.product.specs}</h2>
-              <dl className="divide-y text-sm" lang={ar ? "fr" : undefined} dir={ar ? "ltr" : undefined}>
+            <section aria-labelledby="specs-title" className="h-fit rounded-lg border bg-card p-5 sm:p-8 lg:sticky lg:top-36">
+              <h2 id="specs-title" className="mb-4 text-lg font-bold sm:text-xl">{t.product.specs}</h2>
+              <dl className="overflow-hidden rounded-md border text-sm" lang={ar ? "fr" : undefined} dir={ar ? "ltr" : undefined}>
                 {specs.map((s, i) => (
-                  <div key={`${s.label}-${i}`} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 py-3 first:pt-0 last:pb-0">
+                  <div key={`${s.label}-${i}`} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 px-3 py-2.5 odd:bg-surface">
                     <dt className="text-muted-foreground">{s.label}</dt>
                     <dd className="font-medium">{s.value}</dd>
                   </div>
@@ -235,8 +235,8 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/produit
       </div>
 
       {related.length ? (
-        <section className="container-page py-8 sm:py-10" aria-labelledby="related-title">
-          <h2 id="related-title" className="mb-5 text-[1.375rem] font-extrabold tracking-[-0.025em] sm:text-[1.75rem]">{t.product.related}</h2>
+        <section className="container-page py-8 sm:py-12" aria-labelledby="related-title">
+          <h2 id="related-title" className="mb-5 text-xl font-bold sm:text-2xl">{t.product.related}</h2>
           <ProductRail products={related} />
         </section>
       ) : null}

@@ -37,10 +37,10 @@ export default async function BrandPage({ params, searchParams }: PageProps<"/[l
   // Out-of-range pagination is a real 404, not an empty 200 page.
   if ((listing.page ?? 1) > result.pageCount) notFound();
   return (
-    <div className="container-page space-y-6 py-6 sm:py-8">
+    <div className="container-page space-y-6 py-4 sm:py-6">
       <Breadcrumbs items={[{ name: brand.name, path: `/marque/${brand.slug}` }]} />
-      <header className="space-y-2">
-        <h1 className="text-3xl font-extrabold sm:text-4xl">{brand.name}</h1>
+      <header className="space-y-2 border-b pb-5">
+        <h1 className="text-[1.625rem] font-bold tracking-[-0.02em] sm:text-[2rem]">{brand.name}</h1>
         {brand.description && (await getLocale()) === "fr" ? <p className="max-w-3xl text-muted-foreground">{brand.description}</p> : null}
       </header>
       <ProductListing result={result} basePath={`/marque/${brand.slug}`} searchParams={sp} />

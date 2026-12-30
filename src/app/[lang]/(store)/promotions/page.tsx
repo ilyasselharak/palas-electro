@@ -29,10 +29,10 @@ export default async function PromotionsPage({ searchParams }: PageProps<"/[lang
   // Out-of-range pagination is a real 404, not an empty 200 page.
   if ((listing.page ?? 1) > result.pageCount) notFound();
   return (
-    <div className="container-page space-y-6 py-6 sm:py-8">
+    <div className="container-page space-y-6 py-4 sm:py-6">
       <Breadcrumbs items={[{ name: t.listing.promotionsTitle, path: "/promotions" }]} />
-      <header className="space-y-2">
-        <h1 className="text-3xl font-extrabold sm:text-4xl">{t.listing.promotionsTitle}</h1>
+      <header className="space-y-2 border-b pb-5">
+        <h1 className="text-[1.625rem] font-bold tracking-[-0.02em] sm:text-[2rem]">{t.listing.promotionsTitle}</h1>
         <p className="text-muted-foreground">{t.listing.promotionsIntro}</p>
       </header>
       <ProductListing result={result} basePath="/promotions" searchParams={sp} />

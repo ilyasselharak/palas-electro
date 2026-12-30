@@ -33,7 +33,7 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
 
   if (!images.length) {
     return (
-      <div className="relative flex aspect-square flex-col items-center justify-center gap-2 overflow-hidden rounded-xl stage ring-1 ring-border text-sm text-muted-foreground">
+      <div className="relative flex aspect-square flex-col items-center justify-center gap-2 overflow-hidden rounded-lg border stage text-sm text-muted-foreground">
         <StoreImage imageKey={null} alt={name} />
         <span className="absolute bottom-6">{t.product.noImage}</span>
       </div>
@@ -52,7 +52,7 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
               onClick={() => goTo(i)}
               aria-label={fmt(t.product.imageN, { n: i + 1 })}
               aria-current={i === index}
-              className={cn("relative size-16 shrink-0 overflow-hidden rounded-xl border-2 stage transition-opacity sm:size-20", i === index ? "border-foreground" : "border-transparent opacity-70 hover:opacity-100")}
+              className={cn("relative size-16 shrink-0 overflow-hidden rounded-md border stage transition-colors sm:size-[72px]", i === index ? "border-primary ring-1 ring-primary" : "border-border hover:border-foreground/40")}
             >
               <StoreImage imageKey={img.key} alt="" fill sizes="80px" className="object-contain p-1" />
             </button>
@@ -67,7 +67,7 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
             const i = Math.round(Math.abs(el.scrollLeft) / el.clientWidth);
             if (i !== index) setIndex(i);
           }}
-          className="flex aspect-square snap-x snap-mandatory overflow-x-auto overflow-y-hidden rounded-xl stage ring-1 ring-border scrollbar-none"
+          className="flex aspect-square snap-x snap-mandatory overflow-x-auto overflow-y-hidden rounded-lg border stage scrollbar-none"
         >
           {images.map((img, i) => (
             <button key={img.key} type="button" onClick={() => { setIndex(i); setZoom(true); }} className="relative size-full shrink-0 cursor-zoom-in snap-center" aria-label={t.product.zoom}>
@@ -75,19 +75,19 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
             </button>
           ))}
         </div>
-        <span className="pointer-events-none absolute end-3 top-3 flex size-9 items-center justify-center rounded-full border bg-background/90 text-muted-foreground" aria-hidden>
+        <span className="pointer-events-none absolute end-3 top-3 flex size-9 items-center justify-center rounded-md border bg-background text-muted-foreground" aria-hidden>
           <Expand className="size-4" />
         </span>
         {images.length > 1 ? (
           <>
-            <button type="button" onClick={() => goTo(index - 1)} className="absolute start-3 top-1/2 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full border bg-background/90 shadow-sm hover:bg-background sm:flex" aria-label={t.product.prevImage}>
+            <button type="button" onClick={() => goTo(index - 1)} className="absolute start-3 top-1/2 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full border bg-background hover:border-foreground/40 sm:flex" aria-label={t.product.prevImage}>
               <ChevronLeft className="size-5 rtl:-scale-x-100" />
             </button>
-            <button type="button" onClick={() => goTo(index + 1)} className="absolute end-3 top-1/2 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full border bg-background/90 shadow-sm hover:bg-background sm:flex" aria-label={t.product.nextImage}>
+            <button type="button" onClick={() => goTo(index + 1)} className="absolute end-3 top-1/2 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full border bg-background hover:border-foreground/40 sm:flex" aria-label={t.product.nextImage}>
               <ChevronRight className="size-5 rtl:-scale-x-100" />
             </button>
             <div className="absolute inset-x-0 bottom-3 flex justify-center gap-1.5 sm:hidden" aria-hidden>
-              {images.map((img, i) => <span key={img.key} className={cn("h-1.5 rounded-full transition-all", i === index ? "w-5 bg-foreground" : "w-1.5 bg-foreground/20")} />)}
+              {images.map((img, i) => <span key={img.key} className={cn("h-1.5 rounded-full transition-all", i === index ? "w-5 bg-primary" : "w-1.5 bg-foreground/20")} />)}
             </div>
           </>
         ) : null}

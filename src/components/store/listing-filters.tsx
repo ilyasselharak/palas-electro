@@ -113,12 +113,12 @@ export function ListingToolbar({ total, facets }: { total: number; facets: Listi
       <div className="flex items-center gap-2">
         <Sheet>
           <SheetTrigger asChild>
-            <Button variant="outline" className="h-11 rounded-xl px-4 lg:hidden">
+            <Button variant="outline" className="h-11 rounded-lg px-4 lg:hidden">
               <SlidersHorizontal /> {t.listing.filters}
               {activeCount ? <span className="ms-0.5 flex size-5 items-center justify-center rounded-full bg-primary text-[11px] text-primary-foreground">{activeCount}</span> : null}
             </Button>
           </SheetTrigger>
-          <SheetContent side="bottom" className="flex max-h-[88dvh] flex-col gap-0 rounded-t-3xl p-0">
+          <SheetContent side="bottom" className="flex max-h-[88dvh] flex-col gap-0 rounded-t-xl p-0">
             <SheetHeader className="border-b px-5 py-4">
               <SheetTitle>{t.listing.filters}</SheetTitle>
               <SheetDescription className="sr-only">{t.listing.filterResults}</SheetDescription>
@@ -126,16 +126,16 @@ export function ListingToolbar({ total, facets }: { total: number; facets: Listi
             <div className="flex-1 overflow-y-auto px-5 py-5"><FilterPanel facets={facets} /></div>
             <SheetFooter className="flex-row gap-2 border-t p-4">
               {activeCount ? (
-                <Button variant="ghost" className="h-12 rounded-xl" onClick={() => update(Object.fromEntries(FILTER_KEYS.map((k) => [k, null])))}>{t.listing.clearAll}</Button>
+                <Button variant="ghost" className="h-12 rounded-lg" onClick={() => update(Object.fromEntries(FILTER_KEYS.map((k) => [k, null])))}>{t.listing.clearAll}</Button>
               ) : null}
               <SheetClose asChild>
-                <Button className="h-12 flex-1 rounded-xl text-base">{pending ? <Loader2 className="animate-spin" /> : null} {plural(locale, total, t.listing.showResults)}</Button>
+                <Button className="h-12 flex-1 rounded-lg text-base font-semibold">{pending ? <Loader2 className="animate-spin" /> : null} {plural(locale, total, t.listing.showResults)}</Button>
               </SheetClose>
             </SheetFooter>
           </SheetContent>
         </Sheet>
         <Select value={sp.get("tri") ?? "pertinence"} onValueChange={(v) => update({ tri: v === "pertinence" ? null : v })} dir={locale === "ar" ? "rtl" : "ltr"}>
-          <SelectTrigger className="h-11 w-auto min-w-40 rounded-xl bg-card" aria-label={t.listing.sortBy}>
+          <SelectTrigger className="h-11 w-auto min-w-44 rounded-lg bg-card" aria-label={t.listing.sortBy}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent align="end">
@@ -151,7 +151,7 @@ export function ListingSidebar({ facets }: { facets: ListingResult["facets"] }) 
   const { t } = useI18n();
   return (
     <aside className="hidden lg:block" aria-label={t.listing.filters}>
-      <div className="sticky top-40 rounded-xl bg-card p-5 shadow-card ring-1 ring-border/70"><FilterPanel facets={facets} /></div>
+      <div className="sticky top-36 rounded-lg border bg-card p-5"><p className="mb-4 text-base font-semibold">{t.listing.filters}</p><FilterPanel facets={facets} /></div>
     </aside>
   );
 }
@@ -171,7 +171,7 @@ export function ActiveFilters({ brands }: { brands: { slug: string; name: string
   return (
     <div className="flex flex-wrap items-center gap-2">
       {chips.map((c) => (
-        <button key={c.label} type="button" onClick={() => update(c.clear)} className="inline-flex h-9 items-center gap-1.5 rounded-lg border bg-card px-3 text-xs font-medium hover:bg-muted" aria-label={`${c.label} — ${t.common.close}`}>
+        <button key={c.label} type="button" onClick={() => update(c.clear)} className="inline-flex h-9 items-center gap-1.5 rounded-md border border-primary/30 bg-brand-tint px-3 text-xs font-medium text-accent-foreground hover:border-primary" aria-label={`${c.label} — ${t.common.close}`}>
           {c.label} <X className="size-3" aria-hidden />
         </button>
       ))}
@@ -188,13 +188,13 @@ export function EmptyResults({ basePath }: { basePath: string }) {
   const { sp, update } = useUrlState();
   const filtered = FILTER_KEYS.some((k) => sp.get(k));
   return (
-    <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed bg-card px-6 py-16 text-center">
+    <div className="flex flex-col items-center gap-3 rounded-lg border bg-surface px-6 py-16 text-center">
       <p className="font-semibold">{t.listing.empty}</p>
       <p className="max-w-sm text-sm text-muted-foreground">{t.listing.emptyHint}</p>
       {filtered ? (
-        <Button variant="outline" className="mt-2 rounded-full" onClick={() => update(Object.fromEntries(FILTER_KEYS.map((k) => [k, null])))}>{t.listing.resetFilters}</Button>
+        <Button variant="outline" className="mt-2 rounded-lg bg-background" onClick={() => update(Object.fromEntries(FILTER_KEYS.map((k) => [k, null])))}>{t.listing.resetFilters}</Button>
       ) : basePath !== "/recherche" ? (
-        <Button asChild variant="outline" className="mt-2 rounded-full"><Link href="/recherche">{t.listing.browseAll}</Link></Button>
+        <Button asChild variant="outline" className="mt-2 rounded-lg bg-background"><Link href="/recherche">{t.listing.browseAll}</Link></Button>
       ) : null}
     </div>
   );

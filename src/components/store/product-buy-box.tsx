@@ -45,7 +45,7 @@ export function ProductBuyBox({ product, whatsapp, url }: Props) {
               <AddToCartButton product={product} quantity={qty} className="flex-1" />
               <WishlistButton productId={product.productId} name={product.name} size="lg" />
             </div>
-            <Button type="button" onClick={buyNow} variant="outline" className="h-12 w-full rounded-lg border-brand-strong/40 bg-transparent text-base font-semibold text-foreground hover:bg-accent">
+            <Button type="button" onClick={buyNow} variant="outline" className="h-12 w-full rounded-lg border-primary bg-background text-base font-semibold text-brand-strong hover:bg-brand-tint hover:text-brand-strong">
               {t.product.buyNow}
             </Button>
           </>
@@ -62,13 +62,13 @@ export function ProductBuyBox({ product, whatsapp, url }: Props) {
 
       {/* Sticky purchase bar on mobile (the floating WhatsApp bubble hides while it is present). */}
       {!outOfStock ? (
-        <div className="has-sticky-cta fixed inset-x-0 bottom-0 z-40 !m-0 border-t bg-popover/90 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-16px_40px_-16px_rgb(0_0_0/0.8)] backdrop-blur lg:hidden">
+        <div className="has-sticky-cta fixed inset-x-0 bottom-0 z-40 !m-0 border-t bg-background p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_-12px_rgb(15_23_42/0.18)] lg:hidden">
           <div className="flex items-center gap-2">
             <div className="min-w-0 flex-1">
               <p className="truncate text-xs text-muted-foreground">{product.name}</p>
-              <p className="price text-lg font-extrabold">{price(product.price)}</p>
+              <p className="price text-lg font-bold">{price(product.price)}</p>
             </div>
-            <a href={waHref(qty)} target="_blank" rel="noopener noreferrer" aria-label={t.product.orderWhatsapp} className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-success-strong text-white">
+            <a href={waHref(qty)} target="_blank" rel="noopener noreferrer" aria-label={t.product.orderWhatsapp} className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-success-strong text-white">
               <WhatsAppIcon className="size-5" />
             </a>
             <AddToCartButton product={product} quantity={qty} className="h-12 shrink-0 px-5" />

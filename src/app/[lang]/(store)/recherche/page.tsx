@@ -32,9 +32,9 @@ export default async function SearchPage({ searchParams }: PageProps<"/[lang]/re
   // Out-of-range pagination is a real 404, not an empty 200 page.
   if ((listing.page ?? 1) > result.pageCount) notFound();
   return (
-    <div className="container-page space-y-6 py-6 sm:py-8">
+    <div className="container-page space-y-6 py-4 sm:py-6">
       <Breadcrumbs items={[{ name: listing.q ? t.listing.search : t.listing.allProductsTitle, path: "/recherche" }]} />
-      <h1 className="text-3xl font-extrabold sm:text-4xl">{listing.q ? fmt(t.listing.searchTitle, { q: listing.q }) : t.listing.allProductsTitle}</h1>
+      <h1 className="text-[1.625rem] font-bold tracking-[-0.02em] sm:text-[2rem]">{listing.q ? fmt(t.listing.searchTitle, { q: listing.q }) : t.listing.allProductsTitle}</h1>
       <ProductListing result={result} basePath="/recherche" searchParams={sp} />
     </div>
   );

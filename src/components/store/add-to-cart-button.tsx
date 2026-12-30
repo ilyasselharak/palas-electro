@@ -58,7 +58,7 @@ export function AddToCartButton({ product, quantity = 1, variant = "full", class
         onClick={onClick}
         disabled={outOfStock}
         aria-label={outOfStock ? t.common.outOfStock : fmt(t.product.addNamed, { name: product.name })}
-        className={cn("size-10 rounded-lg bg-primary text-primary-foreground shadow-none hover:bg-primary/90 disabled:bg-muted disabled:text-muted-foreground", className)}
+        className={cn("size-10 rounded-md bg-primary text-primary-foreground shadow-none hover:bg-brand-hover disabled:bg-muted disabled:text-muted-foreground", className)}
       >
         <SwapIcon added={added} idle={<ShoppingCart />} />
       </Button>
@@ -73,7 +73,7 @@ export function AddToCartButton({ product, quantity = 1, variant = "full", class
         onClick={onClick}
         disabled={outOfStock}
         aria-label={outOfStock ? t.common.outOfStock : fmt(t.product.addNamed, { name: product.name })}
-        className={cn("h-11 w-full rounded-lg bg-primary text-sm font-bold text-primary-foreground shadow-none hover:bg-primary/90 disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100", className)}
+        className={cn("h-10 w-full rounded-md bg-primary text-[13px] font-semibold sm:h-11 sm:text-sm text-primary-foreground shadow-none hover:bg-brand-hover disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100", className)}
       >
         <SwapIcon added={added} idle={<ShoppingCart />} />
         <span aria-live="polite">{outOfStock ? t.common.outOfStock : added ? t.product.added : t.product.addShort}</span>
@@ -82,7 +82,7 @@ export function AddToCartButton({ product, quantity = 1, variant = "full", class
   }
 
   return (
-    <Button type="button" onClick={onClick} disabled={outOfStock} className={cn("h-12 rounded-lg bg-primary text-base font-bold text-primary-foreground hover:bg-primary/90 disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100", className)}>
+    <Button type="button" onClick={onClick} disabled={outOfStock} className={cn("h-12 rounded-lg bg-primary text-base font-semibold text-primary-foreground hover:bg-brand-hover disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100", className)}>
       <SwapIcon added={added} idle={<ShoppingBag />} />
       {outOfStock ? t.common.outOfStock : added ? t.product.added : t.product.addToCart}
     </Button>
