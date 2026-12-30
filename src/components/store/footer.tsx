@@ -71,7 +71,7 @@ export async function Footer() {
       <div className="container-page grid gap-x-10 py-8 md:grid-cols-2 md:gap-y-10 md:py-12 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
         <div className="space-y-4 pb-6 md:pb-0">
           <Logo />
-          <p className="max-w-xs text-sm text-muted-foreground">{locale === "fr" ? settings.tagline : t.trust.deliveryTitle}</p>
+          <p className="max-w-xs text-sm text-muted-foreground">{locale === "fr" ? settings.tagline : t.home.heroEyebrow}</p>
           <div className="flex flex-wrap gap-4 text-sm">
             {settings.facebookUrl ? <a href={settings.facebookUrl} target="_blank" rel="noopener noreferrer" className={link}>Facebook</a> : null}
             {settings.instagramUrl ? <a href={settings.instagramUrl} target="_blank" rel="noopener noreferrer" className={link}>Instagram</a> : null}
