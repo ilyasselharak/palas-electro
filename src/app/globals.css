@@ -10,7 +10,6 @@
   --font-sans: var(--font-body);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-heading: var(--font-body);
-  --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
   --color-brass: var(--brass);
@@ -19,7 +18,12 @@
   --color-success-strong: var(--success-strong);
   --color-brand-strong: var(--brand-strong);
   --color-promo: var(--promo);
-  --color-glow: var(--glow);
+  --color-surface: var(--surface);
+  --color-sale: var(--sale);
+  --color-sale-foreground: var(--sale-foreground);
+  --color-warning: var(--warning);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-tint: var(--brand-tint);
   --shadow-card: var(--shadow-card);
   --shadow-lift: var(--shadow-lift);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -60,82 +64,86 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* ─── Palas Electro brand tokens ───────────────────────────
-   Design system: design-system/palas-electro/MASTER.md (Minimal / Swiss, subtle motion).
-   Navy #142B50 carries the header strip, hero, footer and headings' weight.
-   Blue #2563EB is the action colour (add to cart, main CTA, links): white on it is 5.2:1.
-   Amber #F59E0B is promotional only (discount tags, promo banners) and ALWAYS takes dark text:
-   white on amber is 2.1:1 and fails WCAG.
-   Green means "available" and WhatsApp. Cool #F5F7FA canvas, white cards, #111827 text.
-   --orange / --brass are legacy names kept so older components and the admin colour override
-   (Admin → Vitrine) still work: --orange is the action colour, --brass the promo colour. */
+/* ─── Palas Electro design tokens (redesign 2026-12-30) ─────────────────
+   Plan: proposals/2026-12-30-redesign.md. One brand colour (Palas blue) + a neutral grey scale.
+   White and very light grey surfaces, 1px borders instead of shadows, 8px radius.
+   Semantic colours only where they carry meaning: red = discount badge, green = in stock / WhatsApp,
+   amber text = low stock. Never use raw hex in components.
+   --orange / --navy / --brass / --promo / --ink are legacy names kept so older components and the
+   admin colour override (Admin → Vitrine) still work: --orange is the action colour. */
 :root {
-  --navy: #142b50;
-  --orange: #2563eb;
-  --promo: #f59e0b;
-  --brand-strong: #1d4ed8; /* blue text and icons on white (6.7:1) */
-  --background: #f5f7fa;
-  --foreground: #111827;
+  --navy: #0f172a;
+  --orange: #1d4ed8;
+  --promo: #c81e1e;
+  --brand: var(--orange);
+  --brand-hover: #1e40af;
+  --brand-tint: #eff4ff;
+  --brand-strong: #1d4ed8; /* brand text and icons on white (6.7:1) */
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --surface: #f6f7f9; /* page bands, footer, utility bar */
   --card: #ffffff;
-  --card-foreground: #111827;
+  --card-foreground: #0f172a;
   --popover: #ffffff;
-  --popover-foreground: #111827;
+  --popover-foreground: #0f172a;
   --primary: var(--orange);
   --primary-foreground: #ffffff;
-  --secondary: #e8edf4;
-  --secondary-foreground: #142b50;
-  --muted: #eef2f7;
-  --muted-foreground: #4b5563;
-  --accent: #eaf1ff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --accent: var(--brand-tint);
   --accent-foreground: #1e3a8a;
   --ink: var(--navy);
   --ink-foreground: #f8fafc;
-  --brass: var(--promo);
-  --brass-foreground: #111827;
-  --success: #16a34a;
-  --success-strong: #15803d; /* green text and the WhatsApp button (white label, 5:1) */
-  --destructive: #dc2626;
-  --border: #e3e8ef;
+  --brass: #b45309; /* low-stock text and admin counters */
+  --brass-foreground: #ffffff;
+  --sale: #c81e1e;
+  --sale-foreground: #ffffff;
+  --warning: #b45309;
+  --success: #047857;
+  --success-strong: #047857; /* green text and the WhatsApp button (white label, 5.5:1) */
+  --destructive: #c81e1e;
+  --border: #e2e8f0;
   --input: #cbd5e1;
-  --ring: #2563eb;
-  --chart-1: #2563eb;
-  --chart-2: #142b50;
-  --chart-3: #16a34a;
-  --chart-4: #f59e0b;
-  --chart-5: #dc2626;
-  --radius: 0.75rem;
-  --shadow-card: 0 1px 2px rgb(20 43 80 / 0.04), 0 4px 16px -8px rgb(20 43 80 / 0.10);
-  --shadow-lift: 0 2px 4px rgb(20 43 80 / 0.05), 0 16px 32px -16px rgb(20 43 80 / 0.24);
+  --ring: #1d4ed8;
+  --chart-1: #1d4ed8;
+  --chart-2: #0f172a;
+  --chart-3: #047857;
+  --chart-4: #b45309;
+  --chart-5: #c81e1e;
+  --radius: 0.5rem;
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04);
+  --shadow-lift: 0 12px 32px -12px rgb(15 23 42 / 0.18);
   --sidebar: #ffffff;
-  --sidebar-foreground: #111827;
+  --sidebar-foreground: #0f172a;
   --sidebar-primary: var(--orange);
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #eef2f7;
-  --sidebar-accent-foreground: #142b50;
-  --sidebar-border: #e3e8ef;
-  --sidebar-ring: #2563eb;
-  --logo-tile: var(--navy);
+  --sidebar-accent: #f1f5f9;
+  --sidebar-accent-foreground: #0f172a;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #1d4ed8;
+  --logo-tile: var(--orange);
   --logo-mark: #ffffff;
-  --logo-dot: var(--promo);
 }
 
 .dark {
-  --background: #0a1528;
+  --background: #0b1220;
   --foreground: #e5e7eb;
-  --card: #10203b;
+  --card: #111a2b;
   --card-foreground: #e5e7eb;
-  --popover: #10203b;
+  --popover: #111a2b;
   --popover-foreground: #e5e7eb;
   --primary: #3b82f6;
   --primary-foreground: #ffffff;
-  --secondary: #1b2d4d;
+  --secondary: #1b2537;
   --secondary-foreground: #e5e7eb;
-  --muted: #1b2d4d;
+  --muted: #1b2537;
   --muted-foreground: #9ca3af;
-  --accent: #142a52;
+  --accent: #16223a;
   --accent-foreground: #bfdbfe;
   --brand-strong: #93c5fd;
-  --ink: #050d1c;
+  --ink: #050b16;
   --ink-foreground: #f8fafc;
   --brass: #fbbf24;
   --brass-foreground: #111827;
@@ -145,76 +153,14 @@
   --border: rgb(255 255 255 / 10%);
   --input: rgb(255 255 255 / 16%);
   --ring: #60a5fa;
-  --sidebar: #0a1528;
+  --sidebar: #0b1220;
   --sidebar-foreground: #e5e7eb;
   --sidebar-primary: #3b82f6;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #1b2d4d;
+  --sidebar-accent: #1b2537;
   --sidebar-accent-foreground: #e5e7eb;
   --sidebar-border: rgb(255 255 255 / 10%);
   --sidebar-ring: #60a5fa;
-}
-
-
-/* ─── Palas 2030 — "The future of home technology" ─────────────────────
-   design-system/palas-electro-2030/MASTER.md. Applied to the storefront, checkout and account
-   (.theme-2030 on their layouts); the admin keeps the light tokens above.
-   Midnight surfaces layered by light; electric cyan for buying actions only (dark text on it, 11:1);
-   amber for genuine discounts; metallic hairlines; product photos stand on a lit "stage". */
-.theme-2030 {
-  color-scheme: dark;
-  --navy: #050b18;
-  --orange: #22d3ee;
-  --glow: #22d3ee;
-  --promo: #f59e0b;
-  --brand-strong: #67e8f9;
-  --background: #050b18;
-  --foreground: #f2f6fc;
-  --card: #0a1427;
-  --card-foreground: #f2f6fc;
-  --popover: #0f1c35;
-  --popover-foreground: #f2f6fc;
-  --primary: var(--orange);
-  --primary-foreground: #04111f;
-  --secondary: #13233f;
-  --secondary-foreground: #dbe6f5;
-  --muted: #111f3a;
-  --muted-foreground: #9fb0c8;
-  --accent: #0b2a3a;
-  --accent-foreground: #a5f3fc;
-  --ink: #030812;
-  --ink-foreground: #f2f6fc;
-  --brass: var(--promo);
-  --brass-foreground: #111827;
-  --success: #34d399;
-  --success-strong: #15803d;
-  --destructive: #f87171;
-  --border: rgb(148 180 220 / 14%);
-  --input: rgb(148 180 220 / 22%);
-  --ring: #22d3ee;
-  --radius: 0.625rem;
-  --shadow-card: 0 1px 0 rgb(255 255 255 / 4%) inset, 0 12px 32px -20px rgb(0 0 0 / 70%);
-  --shadow-lift: 0 1px 0 rgb(255 255 255 / 6%) inset, 0 24px 48px -24px rgb(0 0 0 / 80%), 0 0 0 1px rgb(103 232 249 / 18%);
-  --metal: linear-gradient(135deg, #e6edf7 0%, #8ea1bc 42%, #f4f7fb 58%, #7d8fa9 100%);
-  --stage: radial-gradient(120% 90% at 50% 30%, #ffffff 0%, #f1f5fa 48%, #dbe3ee 100%);
-  --logo-tile: #f2f6fc;
-  --logo-mark: #050b18;
-  --logo-dot: #22d3ee;
-  background: var(--background);
-  color: var(--foreground);
-}
-body:has(.theme-2030) {
-  background: #050b18;
-}
-.theme-2030 :is(h1, h2) {
-  font-family: var(--font-display);
-  letter-spacing: -0.02em;
-}
-html:lang(ar) .theme-2030 :is(h1, h2, h3, .font-display) {
-  font-family: var(--font-arabic-display), var(--font-arabic), var(--font-body), sans-serif;
-}
-.theme-2030 ::selection {
-  background: rgb(34 211 238 / 28%);
 }
 
 @layer base {
@@ -233,7 +179,7 @@ html:lang(ar) .theme-2030 :is(h1, h2, h3, .font-display) {
 }
 @layer base {
   h1, h2, h3, h4 {
-    @apply font-heading tracking-tight;
+    @apply font-heading tracking-[-0.011em];
   }
   ::selection {
     background: color-mix(in oklch, var(--orange) 22%, transparent);
@@ -245,7 +191,7 @@ html:lang(ar) .theme-2030 :is(h1, h2, h3, .font-display) {
 }
 
 @utility container-page {
-  @apply mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-8;
+  @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8;
 }
 
 /* Prices: tabular figures so columns of prices line up. */
@@ -275,7 +221,8 @@ html:lang(ar) .theme-2030 :is(h1, h2, h3, .font-display) {
 .prose-store h2, .prose-store h3 { @apply mt-6 mb-3 font-semibold text-foreground; }
 
 /* ─── Arabic (RTL) ─────────────────────────────────────────
-   Cairo for body and headings; Latin words (brands, models) fall back to Manrope. Letter-spacing breaks joined Arabic letterforms. */
+   IBM Plex Sans Arabic for body and headings; Latin words (brands, models) fall back to Inter.
+   Letter-spacing breaks joined Arabic letterforms. */
 html:lang(ar) {
   font-family: var(--font-arabic), var(--font-body), ui-sans-serif, system-ui, sans-serif;
 }
@@ -294,109 +241,16 @@ html:lang(ar) * {
   }
 }
 
-/* ─── Palas 2030 utilities ───────────────────────────────────────────── */
-/* Selective glass: sticky header, hero panel, buy box, menus. Never on product grids. */
-@utility glass {
-  background: rgb(10 20 39 / 62%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  backdrop-filter: blur(16px) saturate(140%);
-  border: 1px solid rgb(148 180 220 / 16%);
-}
-/* 1px metallic hairline drawn with a masked gradient border. */
-@utility metal-edge {
-  position: relative;
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: var(--metal);
-    opacity: 0.35;
-    pointer-events: none;
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-  }
-}
-/* Lit plinth for white-background product photos. */
+/* Product photo surface: pure white so white-background packshots sit cleanly. */
 @utility stage {
-  background: var(--stage, #ffffff);
+  background: #ffffff;
 }
-/* Product photos are white-background cut-outs: multiply melts the white into the lit plinth. */
-.stage img {
-  mix-blend-mode: multiply;
-}
-/* Showroom floor grid (CSS fallback for the WebGL scene). */
-@utility showroom-grid {
-  background-image:
-    radial-gradient(60% 50% at 70% 35%, rgb(34 211 238 / 16%), transparent 70%),
-    radial-gradient(40% 40% at 15% 80%, rgb(56 120 255 / 10%), transparent 70%),
-    linear-gradient(rgb(148 180 220 / 7%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(148 180 220 / 7%) 1px, transparent 1px);
-  background-size: auto, auto, 56px 56px, 56px 56px;
-}
-@utility font-display {
-  font-family: var(--font-display);
-}
+
+/* Small uppercase label above section titles (Latin only; Arabic ignores the case/tracking). */
 @utility eyebrow {
-  font-family: var(--font-body);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--brand-strong);
-}
-@utility text-metal {
-  background: var(--metal);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Intro/reveal elements are visible without JS. With JS, the hero intro hides them until GSAP plays;
-   the failsafe animation shows them anyway after 2.5s if a script fails. */
-@keyframes intro-failsafe {
-  to { opacity: 1; transform: none; }
-}
-html.js [data-intro] {
-  opacity: 0;
-  animation: intro-failsafe 0.01s 2.5s forwards;
-}
-html.js [data-intro].is-animated {
-  animation: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  html.js [data-intro] {
-    opacity: 1;
-    animation: none;
-  }
-}
-
-/* Brand marquee: CSS only; reverses in RTL, pauses on hover/focus, static under reduced motion. */
-@keyframes marquee-x {
-  to { transform: translateX(-50%); }
-}
-@keyframes marquee-x-rtl {
-  to { transform: translateX(50%); }
-}
-.marquee-track {
-  animation: marquee-x 40s linear infinite;
-}
-[dir="rtl"] .marquee-track {
-  animation-name: marquee-x-rtl;
-}
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track {
-  animation-play-state: paused;
-}
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
-    flex-wrap: wrap;
-    width: auto !important;
-  }
-  .marquee-track [aria-hidden="true"] {
-    display: none;
-  }
+  color: var(--muted-foreground);
 }
