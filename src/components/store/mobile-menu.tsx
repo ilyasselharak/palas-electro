@@ -15,7 +15,7 @@ export type MenuCategory = { id: string; slug: string; icon: string | null; labe
 
 function Thumb({ c }: { c: MenuCategory }) {
   return (
-    <span className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border stage">
+    <span className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-md border stage">
       {c.cover ? <StoreImage imageKey={c.cover.key} alt="" fill sizes="40px" className="object-contain p-1" /> : <CategoryIcon name={c.icon} className="size-5 text-muted-foreground" />}
     </span>
   );
@@ -26,10 +26,10 @@ export function MobileMenu({ categories, phone }: { categories: MenuCategory[]; 
   const open = useStoreUi((s) => s.menuOpen);
   const setOpen = useStoreUi((s) => s.setMenuOpen);
   const close = () => setOpen(false);
-  const row = "flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 text-[15px] hover:bg-muted";
+  const row = "flex min-h-12 items-center gap-3 rounded-lg px-3 py-2 text-[15px] font-medium hover:bg-muted";
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger className="-ms-2 inline-flex size-11 items-center justify-center rounded-full hover:bg-muted lg:hidden" aria-label={t.header.openMenu}>
+      <SheetTrigger className="-ms-2 inline-flex size-11 items-center justify-center rounded-lg hover:bg-muted lg:hidden" aria-label={t.header.openMenu}>
         <Menu className="size-5.5" />
       </SheetTrigger>
       <SheetContent side={locale === "ar" ? "right" : "left"} className="flex w-[88%] max-w-sm flex-col gap-0 p-0">
@@ -40,12 +40,12 @@ export function MobileMenu({ categories, phone }: { categories: MenuCategory[]; 
           <SheetDescription className="sr-only">{t.header.mainMenu}</SheetDescription>
         </SheetHeader>
         <nav className="flex-1 overflow-y-auto p-2" aria-label={t.header.mainMenu}>
-          <p className="px-3 pb-1 pt-3 text-xs font-semibold text-muted-foreground">{t.header.categories}</p>
+          <p className="eyebrow px-3 pb-1 pt-3">{t.header.categories}</p>
           <Accordion type="single" collapsible>
             {categories.map((c) =>
               c.children.length ? (
                 <AccordionItem key={c.id} value={c.id} className="border-none">
-                  <AccordionTrigger className="min-h-12 rounded-xl px-3 py-2 text-[15px] hover:bg-muted hover:no-underline">
+                  <AccordionTrigger className="min-h-12 rounded-lg px-3 py-2 text-[15px] font-medium hover:bg-muted hover:no-underline">
                     <span className="flex items-center gap-3"><Thumb c={c} /> {c.label}</span>
                   </AccordionTrigger>
                   <AccordionContent className="pb-1 ps-11">
@@ -79,9 +79,9 @@ export function MobileMenu({ categories, phone }: { categories: MenuCategory[]; 
           ))}
           <LanguageSwitch className={`${row} w-full`} />
         </nav>
-        <a href={`tel:${phone.replace(/\s/g, "")}`} className="m-3 flex h-12 items-center justify-center gap-2 rounded-xl bg-foreground text-sm font-semibold text-background">
+        {phone ? <a href={`tel:${phone.replace(/\s/g, "")}`} className="m-3 flex h-12 items-center justify-center gap-2 rounded-lg bg-primary text-sm font-semibold text-primary-foreground hover:bg-brand-hover">
           <Phone className="size-4" aria-hidden /> <span dir="ltr">{phone}</span>
-        </a>
+        </a> : null}
       </SheetContent>
     </Sheet>
   );

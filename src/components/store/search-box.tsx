@@ -132,7 +132,7 @@ export function SearchBox({ className, autoFocus, onNavigate, id }: { className?
               setActive((a) => Math.max(-1, a - 1));
             } else if (e.key === "Escape") setOpen(false);
           }}
-          className="h-12 w-full rounded-xl border border-input bg-muted/60 ps-11 pe-24 text-[15px] outline-none transition placeholder:text-muted-foreground focus:border-brand-strong/60 focus:bg-card focus:ring-3 focus:ring-[rgb(34_211_238/0.18)] focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
+          className="h-11 w-full rounded-lg border border-input bg-background ps-11 pe-24 text-[15px] outline-none transition-[border-color,box-shadow] placeholder:text-muted-foreground/90 focus:border-primary focus:ring-3 focus:ring-primary/15 focus-visible:outline-none lg:h-12 [&::-webkit-search-cancel-button]:hidden"
         />
         {isFetching ? (
           <Loader2 className="absolute end-16 top-1/2 size-4 -translate-y-1/2 animate-spin text-muted-foreground" />
@@ -141,12 +141,12 @@ export function SearchBox({ className, autoFocus, onNavigate, id }: { className?
             <X className="size-4" />
           </button>
         ) : null}
-        <button type="submit" className="absolute end-1.5 top-1/2 flex h-9 w-11 -translate-y-1/2 items-center justify-center rounded-lg bg-primary text-primary-foreground transition-colors hover:bg-primary/90" aria-label={t.header.searchLabel}>
+        <button type="submit" className="absolute end-1 top-1/2 flex h-9 w-11 -translate-y-1/2 items-center justify-center rounded-md bg-primary text-primary-foreground transition-colors hover:bg-brand-hover lg:end-1.5 lg:w-12" aria-label={t.header.searchLabel}>
           <Search className="size-4.5" aria-hidden />
         </button>
       </form>
       {open && items.length > 0 ? (
-        <ul id={listId} role="listbox" className="absolute inset-x-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border bg-popover p-1.5 shadow-xl">
+        <ul id={listId} role="listbox" className="absolute inset-x-0 top-full z-50 mt-1.5 overflow-hidden rounded-lg border bg-popover p-1.5 shadow-lift">
           {items.map((it, i) => (
             <li key={it.id} role="option" aria-selected={i === active}>
               <Link
@@ -156,9 +156,9 @@ export function SearchBox({ className, autoFocus, onNavigate, id }: { className?
                   setOpen(false);
                   onNavigate?.();
                 }}
-                className={cn("flex items-center gap-3 rounded-xl p-2 hover:bg-muted", i === active && "bg-muted")}
+                className={cn("flex items-center gap-3 rounded-md p-2 hover:bg-muted", i === active && "bg-muted")}
               >
-                <span className="size-11 shrink-0 overflow-hidden rounded-lg border stage">
+                <span className="size-11 shrink-0 overflow-hidden rounded-md border stage">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   {it.image ? <img src={it.image} alt="" className="size-full object-contain p-0.5" loading="lazy" /> : null}
                 </span>
@@ -171,14 +171,14 @@ export function SearchBox({ className, autoFocus, onNavigate, id }: { className?
             </li>
           ))}
           <li>
-            <button type="button" onClick={() => searchFor(q.trim())} className="w-full rounded-xl p-2.5 text-center text-sm font-semibold text-brand-strong hover:bg-muted">
+            <button type="button" onClick={() => searchFor(q.trim())} className="w-full rounded-md p-2.5 text-center text-sm font-semibold text-brand-strong hover:bg-muted">
               {fmt(t.header.seeAllResults, { q: q.trim() })}
             </button>
           </li>
         </ul>
       ) : null}
       {open && (showIdle || showEmpty) ? (
-        <div id={listId} className="absolute inset-x-0 top-full z-50 mt-2 space-y-4 rounded-2xl border bg-popover p-4 shadow-xl">
+        <div id={listId} className="absolute inset-x-0 top-full z-50 mt-1.5 space-y-4 rounded-lg border bg-popover p-4 shadow-lift">
           {showEmpty ? (
             <div>
               <p className="text-sm font-semibold">{fmt(t.header.noResults, { q: debounced })}</p>
@@ -203,7 +203,7 @@ export function SearchBox({ className, autoFocus, onNavigate, id }: { className?
               <ul className="flex flex-wrap gap-2">
                 {recent.map((r) => (
                   <li key={r}>
-                    <button type="button" onClick={() => searchFor(r)} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border bg-card px-3 text-sm hover:border-foreground/30 hover:bg-muted">
+                    <button type="button" onClick={() => searchFor(r)} className="inline-flex min-h-9 items-center gap-1.5 rounded-md border bg-card px-3 text-sm hover:border-foreground/30 hover:bg-muted">
                       <Clock className="size-3.5 text-muted-foreground" aria-hidden /> {r}
                     </button>
                   </li>
@@ -216,7 +216,7 @@ export function SearchBox({ className, autoFocus, onNavigate, id }: { className?
             <ul className="flex flex-wrap gap-2">
               {popular.map((term) => (
                 <li key={term}>
-                  <button type="button" onClick={() => searchFor(term)} className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-accent px-3 text-sm font-medium text-accent-foreground hover:bg-accent/70">
+                  <button type="button" onClick={() => searchFor(term)} className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-transparent bg-accent px-3 text-sm font-medium text-accent-foreground hover:border-primary/30">
                     <TrendingUp className="size-3.5" aria-hidden /> {term}
                   </button>
                 </li>

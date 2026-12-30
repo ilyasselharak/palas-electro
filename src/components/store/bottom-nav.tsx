@@ -38,7 +38,7 @@ export function BottomNav() {
   const tone = (active: boolean) => (active ? "text-foreground" : "text-muted-foreground");
 
   return (
-    <nav aria-label={t.header.mainMenu} className="fixed inset-x-0 bottom-0 z-40 border-t bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden [body:has(.has-sticky-cta)_&]:hidden">
+    <nav aria-label={t.header.mainMenu} className="fixed inset-x-0 bottom-0 z-40 border-t bg-background pb-[env(safe-area-inset-bottom)] lg:hidden [body:has(.has-sticky-cta)_&]:hidden">
       <ul className="flex h-16 items-stretch">
         <li className="relative flex flex-1 justify-center">
           <Dot active={path === "/"} />

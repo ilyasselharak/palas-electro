@@ -26,13 +26,13 @@ export async function TrustBar({ freeShippingThreshold, codEnabled, className }:
     { icon: Headset, title: t.trust.supportTitle, text: t.trust.supportText, href: "/contact" },
   ];
   return (
-    <ul className={`grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-3 lg:grid-cols-5 ${className ?? ""}`}>
+    <ul className={`grid grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-border rtl:lg:divide-x-reverse ${className ?? ""}`}>
       {items.map(({ icon: Icon, title, text, href }) => (
-        <li key={title}>
-          <Link href={href} className="group flex min-h-11 items-center gap-3 rounded-lg">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent text-brand-strong"><Icon className="size-5" strokeWidth={1.9} aria-hidden /></span>
+        <li key={title} className="lg:px-5 lg:first:ps-0 lg:last:pe-0">
+          <Link href={href} className="group flex min-h-11 items-center gap-3 rounded-md">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-brand-tint text-brand-strong"><Icon className="size-5" strokeWidth={1.8} aria-hidden /></span>
             <span className="min-w-0">
-              <span className="block text-sm font-semibold leading-5 group-hover:underline underline-offset-4">{title}</span>
+              <span className="block text-[13px] font-semibold leading-5 underline-offset-4 group-hover:underline sm:text-sm">{title}</span>
               <span className="block text-xs leading-5 text-muted-foreground">{text}</span>
             </span>
           </Link>
@@ -46,15 +46,15 @@ function Column({ title, children }: { title: string; children: React.ReactNode 
   // Collapsed <details> on mobile (short footer); plain open column from md up.
   return (
     <>
-      <details className="group border-b border-white/10 md:hidden">
-        <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-sm font-semibold text-white/60 [&::-webkit-details-marker]:hidden">
+      <details className="group border-b md:hidden">
+        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between py-3 text-sm font-semibold [&::-webkit-details-marker]:hidden">
           {title}
           <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden />
         </summary>
         <div className="pb-5">{children}</div>
       </details>
       <div className="hidden md:block">
-        <h2 className="mb-4 text-sm font-semibold text-white/60">{title}</h2>
+        <h2 className="mb-4 text-sm font-semibold">{title}</h2>
         {children}
       </div>
     </>
@@ -65,13 +65,13 @@ export async function Footer() {
   const [settings, categories, locale] = await Promise.all([getSettings(), getNavCategories(), getLocale()]);
   const t = await getDictionary(locale);
   const year = new Date().getFullYear();
-  const link = "opacity-80 transition-opacity hover:opacity-100";
+  const link = "text-muted-foreground transition-colors hover:text-brand-strong";
   return (
-    <footer className="mt-10 bg-ink text-ink-foreground">
-      <div className="container-page grid gap-x-10 py-10 md:grid-cols-2 md:gap-y-10 md:py-14 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
+    <footer className="mt-6 border-t bg-surface text-foreground">
+      <div className="container-page grid gap-x-10 py-8 md:grid-cols-2 md:gap-y-10 md:py-12 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
         <div className="space-y-4 pb-6 md:pb-0">
-          <Logo tone="inverse" />
-          <p className="max-w-xs text-sm opacity-80">{locale === "fr" ? settings.tagline : t.trust.deliveryTitle}</p>
+          <Logo />
+          <p className="max-w-xs text-sm text-muted-foreground">{locale === "fr" ? settings.tagline : t.trust.deliveryTitle}</p>
           <div className="flex flex-wrap gap-4 text-sm">
             {settings.facebookUrl ? <a href={settings.facebookUrl} target="_blank" rel="noopener noreferrer" className={link}>Facebook</a> : null}
             {settings.instagramUrl ? <a href={settings.instagramUrl} target="_blank" rel="noopener noreferrer" className={link}>Instagram</a> : null}
@@ -103,19 +103,19 @@ export async function Footer() {
         </Column>
         <Column title={t.footer.contact}>
           <ul className="space-y-3 text-sm">
-            <li className="flex gap-2.5"><Phone className="mt-0.5 size-4 shrink-0 opacity-70" aria-hidden /><a href={`tel:${settings.phone.replace(/\s/g, "")}`} className={link} dir="ltr">{settings.phone}</a></li>
-            <li className="flex gap-2.5"><WhatsAppIcon className="mt-0.5 size-4 shrink-0 opacity-70" /><a href={`https://wa.me/${settings.whatsapp}`} target="_blank" rel="noopener noreferrer" className={link}>{t.footer.whatsapp}</a></li>
-            <li className="flex gap-2.5"><Mail className="mt-0.5 size-4 shrink-0 opacity-70" aria-hidden /><a href={`mailto:${settings.email}`} className={link}>{settings.email}</a></li>
-            <li className="flex gap-2.5"><MapPin className="mt-0.5 size-4 shrink-0 opacity-70" aria-hidden /><span className="opacity-80">{settings.address}</span></li>
+            {settings.phone ? <li className="flex gap-2.5"><Phone className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden /><a href={`tel:${settings.phone.replace(/\s/g, "")}`} className={link} dir="ltr">{settings.phone}</a></li> : null}
+            {settings.whatsapp ? <li className="flex gap-2.5"><WhatsAppIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" /><a href={`https://wa.me/${settings.whatsapp}`} target="_blank" rel="noopener noreferrer" className={link}>{t.footer.whatsapp}</a></li> : null}
+            {settings.email ? <li className="flex gap-2.5"><Mail className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden /><a href={`mailto:${settings.email}`} className={link}>{settings.email}</a></li> : null}
+            {settings.address ? <li className="flex gap-2.5"><MapPin className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden /><span className="capitalize text-muted-foreground">{settings.address}</span></li> : null}
           </ul>
         </Column>
       </div>
-      <div className="border-t border-white/10">
-        <div className="container-page flex flex-col items-center justify-between gap-3 py-5 text-xs opacity-75 sm:flex-row">
+      <div className="border-t bg-background">
+        <div className="container-page flex flex-col items-center justify-between gap-3 py-5 text-xs text-muted-foreground sm:flex-row">
           <p>© {year} {settings.storeName}. {t.footer.rights}</p>
           <div className="flex items-center gap-5">
             <p>{t.footer.pricesNote}</p>
-            <LanguageSwitch withIcon={false} className="underline-offset-4 hover:underline" />
+            <LanguageSwitch withIcon={false} className="underline-offset-4 hover:text-foreground hover:underline" />
           </div>
         </div>
       </div>

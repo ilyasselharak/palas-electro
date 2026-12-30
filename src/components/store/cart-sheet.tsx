@@ -12,6 +12,7 @@ import { useMounted } from "@/hooks/use-mounted";
 import { Link, useI18n } from "@/i18n/client";
 import { fmt, plural } from "@/i18n/fmt";
 import { cn } from "@/lib/utils";
+import { headerAction, headerBadge, headerLabel } from "@/components/store/header-actions";
 
 export function CartButton() {
   const { t, locale } = useI18n();
@@ -20,15 +21,16 @@ export function CartButton() {
   const mounted = useMounted();
   const count = mounted ? cartCount(lines) : 0;
   return (
-    <button type="button" onClick={open} className="relative inline-flex size-11 items-center justify-center rounded-full hover:bg-muted" aria-label={plural(locale, count, t.header.cartCount)}>
-      <ShoppingBag className="size-5.5" />
+    <button type="button" onClick={open} className={headerAction} aria-label={plural(locale, count, t.header.cartCount)}>
+      <ShoppingBag className="size-5.5" strokeWidth={1.8} aria-hidden />
+      <span className={headerLabel} aria-hidden>{t.header.cart}</span>
       {count > 0 ? (
         <m.span
           key={count}
           initial={{ scale: 0.5, opacity: 0.4 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ type: "spring", stiffness: 520, damping: 22 }}
-          className="absolute end-0.5 top-0.5 flex min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[11px] font-bold leading-5 text-primary-foreground"
+          className={headerBadge}
         >
           {count}
         </m.span>
@@ -40,12 +42,12 @@ export function CartButton() {
 export function QuantityStepper({ value, max, onChange, size = "md" }: { value: number; max: number; onChange: (v: number) => void; size?: "sm" | "md" }) {
   const { t } = useI18n();
   return (
-    <div className={cn("inline-flex items-center rounded-full border bg-background", size === "sm" ? "h-9" : "h-12")}>
-      <button type="button" className="flex h-full w-10 items-center justify-center rounded-s-full hover:bg-muted disabled:opacity-40" onClick={() => onChange(value - 1)} disabled={value <= 1} aria-label={t.product.decrease}>
+    <div className={cn("inline-flex items-center rounded-lg border border-input bg-background", size === "sm" ? "h-9" : "h-12")}>
+      <button type="button" className="flex h-full w-10 items-center justify-center rounded-s-lg hover:bg-muted disabled:opacity-40" onClick={() => onChange(value - 1)} disabled={value <= 1} aria-label={t.product.decrease}>
         <Minus className="size-3.5" />
       </button>
       <span className="w-7 text-center text-sm font-semibold tabular-nums" aria-live="polite" aria-label={t.product.quantity}>{value}</span>
-      <button type="button" className="flex h-full w-10 items-center justify-center rounded-e-full hover:bg-muted disabled:opacity-40" onClick={() => onChange(value + 1)} disabled={value >= Math.min(max, 20)} aria-label={t.product.increase}>
+      <button type="button" className="flex h-full w-10 items-center justify-center rounded-e-lg hover:bg-muted disabled:opacity-40" onClick={() => onChange(value + 1)} disabled={value >= Math.min(max, 20)} aria-label={t.product.increase}>
         <Plus className="size-3.5" />
       </button>
     </div>
@@ -77,7 +79,7 @@ export function FreeShippingProgress({ subtotal, threshold }: { subtotal: number
         {remaining > 0 ? <span>{fmt(t.cart.freeShippingLeft, { amount: price(remaining) })}</span> : <strong>{t.cart.freeShippingReached}</strong>}
       </p>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(Math.min(100, (subtotal / threshold) * 100))}>
-        <div className="h-full rounded-full bg-brass transition-[width] duration-500" style={{ width: `${Math.min(100, (subtotal / threshold) * 100)}%` }} />
+        <div className="h-full rounded-full bg-primary transition-[width] duration-500" style={{ width: `${Math.min(100, (subtotal / threshold) * 100)}%` }} />
       </div>
     </div>
   );
@@ -105,7 +107,7 @@ export function CartSheet({ freeShippingThreshold, whatsapp }: { freeShippingThr
             <div className="flex size-16 items-center justify-center rounded-full bg-muted"><ShoppingBag className="size-7 text-muted-foreground" /></div>
             <p className="font-semibold">{t.cart.empty}</p>
             <p className="max-w-60 text-sm text-muted-foreground">{t.cart.emptyText}</p>
-            <Button asChild variant="outline" className="mt-2 h-11 rounded-full px-5" onClick={close}>
+            <Button asChild variant="outline" className="mt-2 h-11 rounded-lg px-5" onClick={close}>
               <Link href="/recherche">{t.cart.discover}</Link>
             </Button>
           </div>
@@ -117,7 +119,7 @@ export function CartSheet({ freeShippingThreshold, whatsapp }: { freeShippingThr
             <ul className="flex-1 divide-y overflow-y-auto px-5">
               {lines.map((l) => (
                 <li key={l.productId} className="flex gap-3 py-4">
-                  <Link href={`/produit/${l.slug}`} onClick={close} className="relative size-20 shrink-0 overflow-hidden rounded-xl border stage">
+                  <Link href={`/produit/${l.slug}`} onClick={close} className="relative size-20 shrink-0 overflow-hidden rounded-md border stage">
                     <StoreImage imageKey={l.imageKey} alt={l.name} fill sizes="80px" className="object-contain p-1.5" />
                   </Link>
                   <div className="flex min-w-0 flex-1 flex-col gap-2">
@@ -135,7 +137,7 @@ export function CartSheet({ freeShippingThreshold, whatsapp }: { freeShippingThr
                 </li>
               ))}
             </ul>
-            <SheetFooter className="gap-3 border-t bg-muted/40 p-5">
+            <SheetFooter className="gap-3 border-t bg-surface p-5">
               <dl className="space-y-1.5 text-sm">
                 <div className="flex items-center justify-between">
                   <dt>{t.cart.subtotal}</dt>
@@ -146,14 +148,14 @@ export function CartSheet({ freeShippingThreshold, whatsapp }: { freeShippingThr
                   <dd>{subtotal >= freeShippingThreshold && freeShippingThreshold > 0 ? t.cart.free : t.cart.shippingAtCheckout}</dd>
                 </div>
               </dl>
-              <Button asChild className="h-12 rounded-xl text-base" onClick={close}>
+              <Button asChild className="h-12 rounded-lg text-base font-semibold hover:bg-brand-hover" onClick={close}>
                 <Link href="/commande">{t.cart.checkout}</Link>
               </Button>
               <div className="grid grid-cols-2 gap-2">
-                <Button asChild variant="outline" className="h-11 rounded-xl" onClick={close}>
+                <Button asChild variant="outline" className="h-11 rounded-lg bg-background" onClick={close}>
                   <Link href="/panier">{t.cart.viewCart}</Link>
                 </Button>
-                <Button asChild variant="outline" className="h-11 rounded-xl border-[#25D366]/50 text-success hover:bg-[#25D366]/10 hover:text-success">
+                <Button asChild variant="outline" className="h-11 rounded-lg border-success/40 bg-background text-success hover:bg-success/5 hover:text-success">
                   <a href={waLink(lines)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon className="size-4" /> WhatsApp</a>
                 </Button>
               </div>

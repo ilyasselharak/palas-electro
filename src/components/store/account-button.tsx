@@ -6,6 +6,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 import { signOut, useSession } from "@/lib/auth-client";
 import NextLink from "next/link";
 import { Link, useI18n } from "@/i18n/client";
+import { headerAction, headerLabel } from "@/components/store/header-actions";
 
 export function AccountButton() {
   const { t } = useI18n();
@@ -15,18 +16,20 @@ export function AccountButton() {
 
   if (!user) {
     return (
-      <Link href="/connexion" className="inline-flex size-11 items-center justify-center rounded-full hover:bg-muted" aria-label={t.header.signIn}>
-        <User className="size-5.5" />
+      <Link href="/connexion" className={`${headerAction} max-sm:hidden`} aria-label={t.header.signIn}>
+        <User className="size-5.5" strokeWidth={1.8} aria-hidden />
+        <span className={headerLabel} aria-hidden>{t.header.account}</span>
       </Link>
     );
   }
   const isStaff = user.role === "ADMIN" || user.role === "STAFF";
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="inline-flex size-11 items-center justify-center rounded-full hover:bg-muted" aria-label={t.header.account}>
-        <span className="flex size-8 items-center justify-center rounded-full bg-primary text-sm font-bold uppercase text-primary-foreground">
+      <DropdownMenuTrigger className={`${headerAction} max-sm:hidden`} aria-label={t.header.account}>
+        <span className="flex size-6 items-center justify-center rounded-full bg-primary text-xs font-semibold uppercase text-primary-foreground">
           {user.name?.[0] ?? "?"}
         </span>
+        <span className={headerLabel} aria-hidden>{t.header.account}</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
         <DropdownMenuLabel className="truncate">{user.name}</DropdownMenuLabel>
